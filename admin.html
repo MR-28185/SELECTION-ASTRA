@@ -1,0 +1,469 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d16">
+<title>Admin Panel | SELECTION ASTRA</title>
+
+<style>
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ font-family:Arial,sans-serif;
+}
+
+:root{
+ --bg:#f4f5f8;
+ --card:#fff;
+ --text:#172033;
+ --muted:#7b8495;
+ --line:#e5e7eb;
+ --gold:#d5a83e;
+ --glass:rgba(255,255,255,.8);
+}
+
+body.dark-mode{
+ --bg:#090d16;
+ --card:#111827;
+ --text:#f3f4f6;
+ --muted:#a2aabd;
+ --line:#293448;
+ --glass:rgba(17,24,39,.85);
+}
+
+body{
+ background:var(--bg);
+ color:var(--text);
+ min-height:100vh;
+ transition:.25s;
+}
+
+header{
+ height:68px;
+ padding:0 17px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ background:var(--glass);
+ backdrop-filter:blur(20px);
+ border-bottom:1px solid var(--line);
+ position:sticky;
+ top:0;
+ z-index:10;
+}
+
+.logo{
+ font-size:17px;
+ font-weight:900;
+}
+
+.logo span{
+ color:var(--gold);
+}
+
+.header-right{
+ display:flex;
+ align-items:center;
+ gap:10px;
+}
+
+.theme-btn{
+ border:1px solid var(--line);
+ background:var(--card);
+ color:var(--text);
+ padding:9px 12px;
+ border-radius:11px;
+ cursor:pointer;
+}
+
+.admin-tag{
+ font-size:10px;
+ color:var(--gold);
+ font-weight:800;
+}
+
+.container{
+ max-width:1100px;
+ margin:auto;
+ padding:20px 15px 40px;
+}
+
+.welcome{
+ margin-bottom:22px;
+}
+
+.welcome h2{
+ font-size:22px;
+ margin-bottom:7px;
+}
+
+.welcome p{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.6;
+}
+
+.section-title{
+ font-size:14px;
+ font-weight:900;
+ margin:23px 0 13px;
+}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+
+.stat-card{
+ padding:17px;
+ border:1px solid var(--line);
+ border-radius:16px;
+ background:var(--card);
+ box-shadow:0 4px 15px #00000005;
+}
+
+.stat-icon{
+ font-size:23px;
+ margin-bottom:10px;
+}
+
+.stat-number{
+ font-size:23px;
+ font-weight:900;
+}
+
+.stat-name{
+ color:var(--muted);
+ font-size:11px;
+ margin-top:5px;
+}
+
+.menu-grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+}
+
+.menu-card{
+ text-align:left;
+ padding:17px 14px;
+ border:1px solid var(--line);
+ border-radius:16px;
+ background:var(--glass);
+ color:var(--text);
+ backdrop-filter:blur(15px);
+ cursor:pointer;
+ transition:.2s;
+}
+
+.menu-card:active{
+ transform:scale(.97);
+ border-color:var(--gold);
+}
+
+.menu-icon{
+ font-size:25px;
+ margin-bottom:12px;
+}
+
+.menu-card h3{
+ font-size:13px;
+ margin-bottom:5px;
+}
+
+.menu-card p{
+ color:var(--muted);
+ font-size:10px;
+ line-height:1.5;
+}
+
+.menu-arrow{
+ display:block;
+ color:var(--gold);
+ font-size:18px;
+ margin-top:10px;
+}
+
+.quick-actions{
+ display:flex;
+ flex-wrap:wrap;
+ gap:9px;
+}
+
+.action-btn{
+ padding:11px 14px;
+ border-radius:12px;
+ border:1px solid var(--line);
+ background:var(--glass);
+ color:var(--text);
+ font-size:11px;
+ font-weight:700;
+ cursor:pointer;
+}
+
+.action-btn:active{
+ border-color:var(--gold);
+}
+
+.notice{
+ margin-top:22px;
+ padding:15px;
+ border-radius:15px;
+ background:var(--card);
+ border:1px solid var(--line);
+}
+
+.notice h3{
+ font-size:13px;
+ margin-bottom:7px;
+}
+
+.notice p{
+ color:var(--muted);
+ font-size:11px;
+ line-height:1.7;
+}
+
+.footer{
+ text-align:center;
+ color:var(--muted);
+ font-size:10px;
+ padding:25px 10px;
+}
+
+.toast{
+ position:fixed;
+ bottom:22px;
+ left:50%;
+ transform:translateX(-50%);
+ background:#172033;
+ color:white;
+ padding:12px 18px;
+ border-radius:12px;
+ font-size:12px;
+ opacity:0;
+ pointer-events:none;
+ transition:.25s;
+ z-index:20;
+ white-space:nowrap;
+}
+
+.toast.show{
+ opacity:1;
+}
+
+@media(min-width:650px){
+ .stats{
+  grid-template-columns:repeat(4,1fr);
+ }
+ .menu-grid{
+  grid-template-columns:repeat(3,1fr);
+ }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">SELECTION <span>ASTRA</span></div>
+
+ <div class="header-right">
+  <span class="admin-tag">ADMIN PANEL</span>
+  <button class="theme-btn" onclick="toggleTheme()">🌙</button>
+ </div>
+</header>
+
+<main class="container">
+
+ <section class="welcome">
+  <h2>Admin Dashboard 👋</h2>
+  <p>
+   स्वागत है! / Welcome Admin
+   <br>
+   अपने Education Platform को यहाँ से Manage करें।
+  </p>
+ </section>
+
+ <h3 class="section-title">
+  Dashboard Overview / डैशबोर्ड
+ </h3>
+
+ <section class="stats">
+
+  <div class="stat-card">
+   <div class="stat-icon">👨‍🎓</div>
+   <div class="stat-number">--</div>
+   <div class="stat-name">Total Students / कुल छात्र</div>
+  </div>
+
+  <div class="stat-card">
+   <div class="stat-icon">📚</div>
+   <div class="stat-number">--</div>
+   <div class="stat-name">Total Courses / कुल कोर्स</div>
+  </div>
+
+  <div class="stat-card">
+   <div class="stat-icon">📝</div>
+   <div class="stat-number">--</div>
+   <div class="stat-name">Total Tests / कुल टेस्ट</div>
+  </div>
+
+  <div class="stat-card">
+   <div class="stat-icon">💬</div>
+   <div class="stat-number">--</div>
+   <div class="stat-name">Messages / संदेश</div>
+  </div>
+
+ </section>
+
+ <h3 class="section-title">
+  Manage Platform / प्लेटफॉर्म मैनेज करें
+ </h3>
+
+ <section class="menu-grid">
+
+  <button class="menu-card" onclick="openSection('Courses')">
+   <div class="menu-icon">📚</div>
+   <h3>Manage Courses</h3>
+   <p>कोर्स जोड़ें, बदलें और हटाएँ / Add, edit and remove courses</p>
+   <span class="menu-arrow">→</span>
+  </button>
+
+  <button class="menu-card" onclick="openSection('Videos')">
+   <div class="menu-icon">🎬</div>
+   <h3>Manage Videos</h3>
+   <p>वीडियो लेसन मैनेज करें / Manage video lessons</p>
+   <span class="menu-arrow">→</span>
+  </button>
+
+  <button class="menu-card" onclick="openSection('Test Series')">
+   <div class="menu-icon">📝</div>
+   <h3>Test Series</h3>
+   <p>टेस्ट और प्रश्न मैनेज करें / Manage tests and questions</p>
+   <span class="menu-arrow">→</span>
+  </button>
+
+  <button class="menu-card" onclick="openSection('Student Messages')">
+   <div class="menu-icon">💬</div>
+   <h3>Student Messages</h3>
+   <p>छात्रों के संदेश देखें / View student messages</p>
+   <span class="menu-arrow">→</span>
+  </button>
+
+  <button class="menu-card" onclick="openSection('Students')">
+   <div class="menu-icon">👨‍🎓</div>
+   <h3>Students</h3>
+   <p>छात्रों की जानकारी देखें / Manage student details</p>
+   <span class="menu-arrow">→</span>
+  </button>
+
+  <button class="menu-card" onclick="openSection('Notifications')">
+   <div class="menu-icon">🔔</div>
+   <h3>Notifications</h3>
+   <p>नोटिफिकेशन भेजें / Send notifications</p>
+   <span class="menu-arrow">→</span>
+  </button>
+
+  <button class="menu-card" onclick="openSection('Downloads')">
+   <div class="menu-icon">📥</div>
+   <h3>Downloads</h3>
+   <p>PDF और Notes मैनेज करें / Manage PDFs and notes</p>
+   <span class="menu-arrow">→</span>
+  </button>
+
+  <button class="menu-card" onclick="openSection('Settings')">
+   <div class="menu-icon">⚙️</div>
+   <h3>Settings</h3>
+   <p>एप्लिकेशन सेटिंग / Application settings</p>
+   <span class="menu-arrow">→</span>
+  </button>
+
+ </section>
+
+ <h3 class="section-title">
+  Quick Actions / जल्दी काम करें
+ </h3>
+
+ <div class="quick-actions">
+  <button class="action-btn" onclick="openSection('Add Course')">
+   ＋ Add Course
+  </button>
+
+  <button class="action-btn" onclick="openSection('Add Test')">
+   ＋ Add Test
+  </button>
+
+  <button class="action-btn" onclick="openSection('Send Notification')">
+   🔔 Send Notification
+  </button>
+ </div>
+
+ <section class="notice">
+  <h3>⚡ Admin Information / जरूरी सूचना</h3>
+  <p>
+   यह Dashboard अभी Frontend Demo है।
+   <br>
+   अभी कोई वास्तविक Student Data या Messages Database से नहीं जुड़े हैं।
+   <br><br>
+   This dashboard is currently a frontend demo.
+   Backend and secure Admin Login will be connected next.
+  </p>
+ </section>
+
+</main>
+
+<div class="footer">
+ SELECTION ASTRA · Admin Dashboard
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+function applyTheme(){
+ const saved=localStorage.getItem("selectionAstraTheme");
+ const dark=saved==="dark" || saved==="true" || saved==="1";
+
+ document.body.classList.toggle("dark-mode",dark);
+ document.querySelector(".theme-btn").textContent=
+  dark?"☀️":"🌙";
+
+ document.querySelector('meta[name="theme-color"]').content=
+  dark?"#090d16":"#f4f5f8";
+}
+
+function toggleTheme(){
+ const dark=!document.body.classList.contains("dark-mode");
+ localStorage.setItem("selectionAstraTheme",dark?"dark":"light");
+ applyTheme();
+}
+
+window.addEventListener("storage",function(e){
+ if(e.key==="selectionAstraTheme") applyTheme();
+});
+
+function showToast(message){
+ const toast=document.getElementById("toast");
+ toast.textContent=message;
+ toast.classList.add("show");
+
+ setTimeout(()=>{
+  toast.classList.remove("show");
+ },2200);
+}
+
+function openSection(name){
+ showToast(name+" / जल्द जोड़ा जाएगा");
+}
+
+applyTheme();
+
+</script>
+
+</body>
+</html>
