@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>My Learning | SELECTION ASTRA</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+
+:root{
+ --gold:#c9a23f;
+ --bg:#f4f5f8;
+ --card:#ffffff;
+ --text:#171717;
+ --muted:#777;
+ --border:#e5e5e5;
+}
+
+body{
+ background:var(--bg);
+ color:var(--text);
+ min-height:100vh;
+ padding-bottom:105px;
+ transition:.25s;
+}
+
+body.dark-mode{
+ --bg:#090d16;
+ --card:#111827;
+ --text:#ffffff;
+ --muted:#aab2c0;
+ --border:#263244;
+}
+
+button{font-family:inherit;cursor:pointer}
+
+.header{
+ display:flex;
+ align-items:center;
+ padding:19px 17px;
+ background:var(--card);
+ border-bottom:1px solid var(--border);
+}
+
+.brand{
+ font-size:17px;
+ font-weight:800;
+ letter-spacing:.5px;
+}
+
+.brand span{color:var(--gold)}
+
+.container{
+ max-width:650px;
+ margin:auto;
+ padding:22px 16px;
+}
+
+.heading{margin-bottom:20px}
+.heading h1{font-size:25px;margin-bottom:6px}
+.heading p{color:var(--muted);font-size:13px}
+
+.stats{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+ margin-bottom:24px;
+}
+
+.stat-card{
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:17px;
+ padding:16px;
+ box-shadow:0 5px 18px #00000008;
+}
+
+.stat-icon{font-size:22px;margin-bottom:9px}
+.stat-card h2{font-size:25px;color:var(--gold);margin-bottom:4px}
+.stat-card p{font-size:12px;color:var(--muted)}
+
+.tabs{
+ display:flex;
+ gap:9px;
+ margin-bottom:20px;
+ padding:5px;
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:14px;
+}
+
+.tab{
+ flex:1;
+ padding:12px 8px;
+ border:1px solid transparent;
+ border-radius:10px;
+ background:transparent;
+ color:var(--muted);
+ font-size:13px;
+ font-weight:bold;
+}
+
+.tab.active{
+ background:linear-gradient(135deg,#e4c46d,#c9a23f);
+ color:#171717;
+}
+
+.panel{display:none}
+.panel.active{display:block}
+
+.section-title{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin-bottom:14px;
+}
+
+.section-title h2{font-size:18px}
+.section-title span{color:var(--gold);font-size:12px;font-weight:bold}
+
+.course-card{
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:18px;
+ overflow:hidden;
+ margin-bottom:16px;
+ box-shadow:0 5px 20px #00000008;
+}
+
+.course-image{
+ height:155px;
+ background:#202938;
+ overflow:hidden;
+}
+
+.course-image img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ display:block;
+}
+
+.course-info{padding:15px}
+
+.course-tag{
+ display:inline-block;
+ font-size:10px;
+ font-weight:bold;
+ color:#a77e20;
+ background:#c9a23f18;
+ padding:6px 9px;
+ border-radius:20px;
+ margin-bottom:10px;
+}
+
+.course-info h3{font-size:16px;margin-bottom:7px}
+.course-info p{font-size:12px;color:var(--muted);line-height:1.5}
+
+.progress-area{margin-top:17px}
+.progress-head{
+ display:flex;
+ justify-content:space-between;
+ font-size:12px;
+ margin-bottom:8px;
+}
+.progress-head span:last-child{color:var(--gold);font-weight:bold}
+
+.progress-bar{
+ width:100%;
+ height:7px;
+ background:var(--border);
+ border-radius:20px;
+ overflow:hidden;
+}
+
+.progress-fill{
+ height:100%;
+ width:35%;
+ background:linear-gradient(90deg,#c9a23f,#f0d17b);
+ border-radius:20px;
+}
+
+.course-actions{display:flex;gap:10px;margin-top:17px}
+
+.primary-btn{
+ flex:1;
+ padding:12px;
+ border:1px solid var(--gold);
+ border-radius:11px;
+ background:linear-gradient(135deg,#e4c46d,#c9a23f);
+ color:#171717;
+ font-size:12px;
+ font-weight:bold;
+}
+
+.secondary-btn{
+ padding:12px 15px;
+ border:1px solid var(--gold);
+ border-radius:11px;
+ background:rgba(201,162,63,.09);
+ color:var(--gold);
+ font-size:12px;
+ font-weight:bold;
+}
+
+.test-card{
+ display:flex;
+ align-items:center;
+ gap:13px;
+ padding:15px;
+ margin-bottom:12px;
+ background:var(--card);
+ border:1px solid var(--border);
+ border-radius:16px;
+}
+
+.test-icon{
+ width:48px;
+ height:48px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ border-radius:14px;
+ background:rgba(201,162,63,.13);
+ font-size:23px;
+ flex-shrink:0;
+}
+
+.test-details{flex:1;min-width:0}
+.test-details h3{font-size:14px;margin-bottom:6px}
+.test-details p{font-size:11px;color:var(--muted)}
+
+.test-btn{
+ padding:9px 12px;
+ border:1px solid var(--gold);
+ border-radius:10px;
+ background:rgba(201,162,63,.10);
+ color:var(--gold);
+ font-size:11px;
+ font-weight:bold;
+}
+
+.empty{
+ padding:25px 15px;
+ text-align:center;
+ color:var(--muted);
+ background:var(--card);
+ border:1px dashed var(--border);
+ border-radius:16px;
+ font-size:13px;
+ line-height:1.7;
+ margin-top:15px;
+}
+
+/* BOTTOM NAV - SAME AS INDEX.HTML */
+.bottom-nav{
+ position:fixed;bottom:12px;left:20px;right:20px;height:72px;
+ padding:6px 3px;background:rgba(255,255,255,.80);
+ backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+ border:1px solid rgba(213,168,62,.5);border-radius:23px;
+ box-shadow:0 8px 28px rgba(0,0,0,.12),inset 0 1px 1px #fff;
+ display:flex;justify-content:space-around;align-items:center;z-index:20
+}
+.nav-item{
+ flex:1;height:100%;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;gap:4px;
+ color:#777;font-size:10px;font-weight:700;cursor:pointer;
+ text-decoration:none
+}
+.nav-icon{
+ width:36px;height:36px;display:flex;align-items:center;
+ justify-content:center;border-radius:50%;background:#ffffffa8;
+ border:1px solid rgba(213,168,62,.2);transition:.25s
+}
+.nav-icon svg{
+ width:21px;height:21px;stroke:currentColor;fill:none;
+ stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round
+}
+.nav-item.active{color:#111;font-weight:800}
+.nav-item.active .nav-icon{
+ background:linear-gradient(135deg,#b88927,#edc65f);
+ color:#111;border-color:#d5a83e;
+ box-shadow:0 4px 12px #0003;transform:translateY(-3px)
+}
+
+/* DARK MODE NAV */
+body.dark-mode .bottom-nav{
+ background:rgba(25,25,25,.91);
+ border-color:#66501e;
+ box-shadow:0 8px 28px #0009,inset 0 1px 1px #ffffff12
+}
+body.dark-mode .nav-item{color:#999}
+body.dark-mode .nav-item.active{color:#fff}
+body.dark-mode .nav-icon{
+ background:#292929;border-color:#66501e
+}
+body.dark-mode .nav-item.active .nav-icon{
+ background:linear-gradient(135deg,#b88927,#edc65f);
+ color:#111;border-color:#e3b94f
+}
+
+.toast{
+ position:fixed;
+ bottom:95px;
+ left:50%;
+ transform:translateX(-50%);
+ background:#202938;
+ color:white;
+ padding:12px 18px;
+ border-radius:12px;
+ font-size:12px;
+ display:none;
+ z-index:30;
+ white-space:nowrap;
+ box-shadow:0 5px 20px #0003;
+}
+
+@media(min-width:600px){
+ .container{padding-top:28px}
+ .bottom-nav{
+  max-width:610px;left:50%;right:auto;width:calc(100% - 40px);
+  transform:translateX(-50%)
+ }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+ <div class="brand">SELECTION <span>ASTRA</span></div>
+</header>
+
+<main class="container">
+
+ <div class="heading">
+  <h1>My Learning</h1>
+  <p>आपकी पढ़ाई और टेस्ट की पूरी जानकारी</p>
+ </div>
+
+ <div class="stats">
+  <div class="stat-card">
+   <div class="stat-icon">📚</div>
+   <h2>01</h2>
+   <p>My Courses</p>
+  </div>
+
+  <div class="stat-card">
+   <div class="stat-icon">📝</div>
+   <h2>03</h2>
+   <p>My Tests</p>
+  </div>
+ </div>
+
+ <div class="tabs">
+  <button class="tab active" onclick="switchTab('courses',this)">
+   📚 My Courses
+  </button>
+  <button class="tab" onclick="switchTab('tests',this)">
+   📝 My Tests
+  </button>
+ </div>
+
+ <!-- MY COURSES -->
+ <section class="panel active" id="courses">
+
+  <div class="section-title">
+   <h2>My Courses</h2>
+   <span>01 COURSE</span>
+  </div>
+
+  <div class="course-card">
+   <div class="course-image">
+    <img
+     src="https://i.postimg.cc/NGCXHB4p/file-000000006f8c8210a52c68341d2da6ac.png"
+     alt="Reasoning Course"
+     onerror="this.style.display='none'">
+   </div>
+
+   <div class="course-info">
+    <span class="course-tag">REASONING</span>
+    <h3>Reasoning Complete Course</h3>
+    <p>Railway NTPC • SSC GD • Competitive Exams</p>
+
+    <div class="progress-area">
+     <div class="progress-head">
+      <span>Course Progress</span>
+      <span>35%</span>
+     </div>
+     <div class="progress-bar">
+      <div class="progress-fill"></div>
+     </div>
+    </div>
+
+    <div class="course-actions">
+     <button class="primary-btn" onclick="continueCourse()">
+      Continue Learning →
+     </button>
+     <button class="secondary-btn" onclick="showMessage('Course Details')">
+      Details
+     </button>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- MY TESTS -->
+ <section class="panel" id="tests">
+
+  <div class="section-title">
+   <h2>My Tests</h2>
+   <span>03 TESTS</span>
+  </div>
+
+  <div class="test-card">
+   <div class="test-icon">🚆</div>
+   <div class="test-details">
+    <h3>Railway NTPC Test</h3>
+    <p>Railway Exam • Practice Test</p>
+   </div>
+   <button class="test-btn" onclick="openTest('Railway NTPC')">Open →</button>
+  </div>
+
+  <div class="test-card">
+   <div class="test-icon">🎖️</div>
+   <div class="test-details">
+    <h3>SSC GD Test</h3>
+    <p>SSC Exam • Practice Test</p>
+   </div>
+   <button class="test-btn" onclick="openTest('SSC GD')">Open →</button>
+  </div>
+
+  <div class="test-card">
+   <div class="test-icon">📖</div>
+   <div class="test-details">
+    <h3>General Practice Test</h3>
+    <p>General Studies • Practice Test</p>
+   </div>
+   <button class="test-btn" onclick="openTest('General Practice')">Open →</button>
+  </div>
+
+  <div class="empty">
+   📊 Test History<br>
+   आपके दिए गए टेस्ट का रिकॉर्ड यहाँ दिखाई देगा।
+  </div>
+
+ </section>
+
+</main>
+
+<!-- BOTTOM NAVIGATION -->
+<nav class="bottom-nav">
+
+ <a href="index.html" class="nav-item">
+  <span class="nav-icon">
+   <svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-7h6v7"/></svg>
+  </span>
+  Home
+ </a>
+
+ <a href="my-course.html" class="nav-item active">
+  <span class="nav-icon">
+   <svg viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20"/><path d="M8 6h8M8 9h7"/></svg>
+  </span>
+  My Course
+ </a>
+
+ <a href="chat.html" class="nav-item">
+  <span class="nav-icon">
+   <svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.4L3 21l1.2-4.3A8.5 8.5 0 1 1 21 11.5z"/><path d="M8 10h8M8 14h5"/></svg>
+  </span>
+  Chat
+ </a>
+
+ <a href="download.html" class="nav-item">
+  <span class="nav-icon">
+   <svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19v2h16v-2"/></svg>
+  </span>
+  Download
+ </a>
+
+ <a href="profile.html" class="nav-item">
+  <span class="nav-icon">
+   <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+  </span>
+  Profile
+ </a>
+
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// SHARED THEME
+function applyTheme(){
+ const theme=localStorage.getItem("selectionAstraTheme");
+ document.body.classList.toggle("dark-mode",theme==="dark");
+
+ const meta=document.querySelector('meta[name="theme-color"]');
+ if(meta)meta.content=theme==="dark"?"#090d16":"#ffffff";
+}
+applyTheme();
+
+window.addEventListener("storage",function(e){
+ if(e.key==="selectionAstraTheme")applyTheme();
+});
+
+// TABS
+function switchTab(tab,button){
+ document.querySelectorAll(".panel").forEach(function(panel){
+  panel.classList.remove("active");
+ });
+
+ document.querySelectorAll(".tab").forEach(function(btn){
+  btn.classList.remove("active");
+ });
+
+ document.getElementById(tab).classList.add("active");
+ button.classList.add("active");
+}
+
+// TOAST
+function showMessage(message){
+ const toast=document.getElementById("toast");
+ toast.innerText=message+" सुविधा जल्द जोड़ी जाएगी।";
+ toast.style.display="block";
+
+ clearTimeout(window.toastTimer);
+ window.toastTimer=setTimeout(function(){
+  toast.style.display="none";
+ },2500);
+}
+
+// COURSE
+function continueCourse(){
+ window.location.href="course-detail.html";
+}
+
+// TEST
+function openTest(name){
+ showMessage(name+" Test");
+}
+</script>
+
+</body>
+</html>
