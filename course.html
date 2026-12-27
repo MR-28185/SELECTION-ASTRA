@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111827">
+<title>All Courses | SELECTION ASTRA</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+:root{--bg:#f4f5f8;--card:#fff;--text:#172033;--muted:#7b8495;--line:#e8eaf0;--navy:#111827;--gold:#d5a83e;--gold2:#f0cc72;--soft:#fff5dc;--shadow:0 5px 18px #17203310}
+body{background:var(--bg);color:var(--text);padding-bottom:25px;transition:.2s}
+body.dark-mode{--bg:#090d16;--card:#111827;--text:#f3f4f6;--muted:#a2aabd;--line:#273247;--navy:#080d18;--gold:#e3b94f;--gold2:#f5d77e;--soft:#302817;--shadow:0 5px 18px #0003}
+header{height:62px;background:var(--navy);color:white;display:flex;align-items:center;padding:0 16px;gap:14px;border-bottom:2px solid var(--gold);position:sticky;top:0;z-index:5}
+.back{font-size:28px;color:var(--gold2);text-decoration:none}
+.logo{font-size:18px;font-weight:900;letter-spacing:.4px}
+.logo span{color:var(--gold2)}
+.container{max-width:650px;margin:auto;padding:18px 15px}
+.heading{font-size:23px;font-weight:800}
+.sub{font-size:12px;color:var(--muted);margin:6px 0 18px}
+.feature{background:linear-gradient(120deg,#111827,#253550,#8d6a28);border:1px solid var(--gold);border-radius:15px;padding:21px;color:white;margin-bottom:20px;position:relative;overflow:hidden}
+.feature:after{content:"✦";position:absolute;right:17px;top:5px;font-size:90px;color:#ffffff16}
+.feature small{font-size:10px;color:#f3cf76;letter-spacing:1.5px;font-weight:bold}
+.feature h2{font-size:24px;line-height:1.25;margin:12px 0 7px}
+.feature p{font-size:12px;color:#e5e7eb;line-height:1.6}
+.gold-line{height:3px;width:55px;background:var(--gold2);margin-top:15px;border-radius:5px}
+.course-card{background:var(--card);border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:var(--shadow)}
+
+.thumbnail{
+ height:175px;
+ background:
+ linear-gradient(#0002,#0002),
+ url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTZ33W0z2nnNL46tTMRnl8OknmbeoYjK-MlYt9_m15Dg&s=10');
+ background-size:cover;
+ background-position:center;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ color:white;
+ position:relative;
+ overflow:hidden;
+}
+.thumbnail:before{content:"";position:absolute;inset:10px;border:1px solid #e8c15b99;border-radius:9px}
+.thumbnail:after{content:"✦";position:absolute;right:24px;top:10px;font-size:75px;color:#ffffff20}
+.thumb-tag{position:absolute;top:19px;left:20px;background:#e5b94e;color:#172033;padding:5px 9px;border-radius:20px;font-size:9px;font-weight:bold}
+.thumb-title{font-size:30px;font-weight:900;letter-spacing:2px;color:#f3cf76;z-index:1}
+.thumb-sub{font-size:10px;letter-spacing:2px;margin-top:9px;z-index:1}
+.details{padding:16px}
+.label{display:inline-block;background:var(--soft);color:#a47b25;padding:6px 10px;border-radius:20px;font-size:10px;font-weight:bold}
+body.dark-mode .label{color:#f1ce78}
+.details h3{font-size:18px;margin:12px 0 7px}
+.details p{font-size:12px;color:var(--muted);line-height:1.6}
+.meta{display:flex;gap:17px;flex-wrap:wrap;margin:14px 0;color:var(--muted);font-size:11px}
+.btn{display:block;text-align:center;text-decoration:none;background:linear-gradient(100deg,#b88927,#edc65f);color:#172033;padding:13px;border-radius:9px;font-size:12px;font-weight:900;letter-spacing:.6px}
+.footer{text-align:center;color:var(--muted);font-size:10px;margin-top:23px}
+</style>
+</head>
+<body>
+<header>
+<a class="back" href="index.html">‹</a>
+<div class="logo">SELECTION <span>ASTRA</span></div>
+</header>
+
+<main class="container">
+<div class="heading">All Courses</div>
+<div class="sub">Choose your course and start learning.</div>
+
+<div class="feature">
+<small>✦ SELECTION ASTRA LEARNING</small>
+<h2>Learn Today.<br>Achieve Tomorrow.</h2>
+<p>अपनी परीक्षा की तैयारी को एक नई दिशा दें।</p>
+<div class="gold-line"></div>
+</div>
+
+<div class="course-card">
+<div class="thumbnail">
+<span class="thumb-tag">FEATURED COURSE</span>
+<div class="thumb-title">REASONING</div>
+<div class="thumb-sub">LEARN • PRACTICE • IMPROVE</div>
+</div>
+
+<div class="details">
+<span class="label">REASONING COURSE</span>
+<h3>Reasoning Complete Course</h3>
+<p>रीजनिंग के महत्वपूर्ण टॉपिक्स को आसान तरीके से सीखें और अपनी तैयारी बेहतर बनाएं।</p>
+<div class="meta">
+<span>▶ 2 Demo Videos</span>
+<span>📚 Learning</span>
+</div>
+<a class="btn" href="course-detail.html">VIEW COURSE →</a>
+</div>
+</div>
+
+<div class="footer">© SELECTION ASTRA | Study Smart. Learn More. Grow More.</div>
+</main>
+
+<script>
+(function(){
+ const t=localStorage.getItem("selectionAstraTheme");
+ if(t==="dark"||t==="true"||t==="1")document.body.classList.add("dark-mode");
+ window.addEventListener("storage",function(e){
+  if(e.key==="selectionAstraTheme"){
+   document.body.classList.toggle("dark-mode",e.newValue==="dark"||e.newValue==="true"||e.newValue==="1");
+  }
+ });
+})();
+</script>
+</body>
+</html>
