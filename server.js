@@ -455,44 +455,39 @@ function requireAdmin(req, res, next) {
    EMAIL SERVICE
 ========================= */
 
+
 async function sendVerificationEmail(email, code) {
-  const {
-    SMTP_HOST,
-    SMTP_PORT,
-    SMTP_USER,
-    SMTP_PASS,
-    SMTP_FROM
-  } = process.env;
+  const apiKey = process.env.RESEND_API_KEY;
+  const from = process.env.RESEND_FROM;
 
-  if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) {
-    if (!PRODUCTION) return false;
-
-    throw new Error(
-      "SMTP email settings are missing on the server."
-    );
+  if (!apiKey || !from) {
+    throw new Error("Resend email settings are missing.");
   }
 
-  const transporter = nodemailer.createTransport({
-    host: SMTP_HOST,
-    port: Number(SMTP_PORT || 587),
-    secure: Number(SMTP_PORT || 587) === 465,
-
-    auth: {
-      user: SMTP_USER,
-      pass: SMTP_PASS
-    }
+  const response = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      "Authorization": `Bearer ${apiKey}`,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      from,
+      to: [email],
+      subject: "SELECTION ASTRA - Email Verification",
+      text: `Your verification code is ${code}. It expires in 10 minutes.`
+    })
   });
 
-  await transporter.sendMail({
-    from: SMTP_FROM || SMTP_USER,
-    to: email,
-    subject: "SELECTION ASTRA - Email Verification",
+  const data = await response.json();
 
-    text: `Your verification code is ${code}. It expires in 10 minutes.`
-  });
+  if (!response.ok) {
+    console.error("Resend email error:", data);
+    throw new Error("Resend could not send verification email.");
+  }
 
   return true;
 }
+
 
 
 /* =========================
