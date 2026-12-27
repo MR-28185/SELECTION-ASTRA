@@ -1,0 +1,525 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111827">
+<title>Student Chat | SELECTION ASTRA</title>
+
+<style>
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ font-family:Arial,sans-serif;
+}
+
+:root{
+ --bg:#f4f5f8;
+ --card:rgba(255,255,255,.78);
+ --text:#172033;
+ --muted:#7b8495;
+ --line:rgba(210,215,225,.8);
+ --gold:#d5a83e;
+ --gold2:#f0cc72;
+ --glass:rgba(255,255,255,.72);
+}
+
+body{
+ background:var(--bg);
+ color:var(--text);
+ height:100vh;
+ height:100dvh;
+ display:flex;
+ flex-direction:column;
+ overflow:hidden;
+ transition:.25s;
+}
+
+body.dark-mode{
+ --bg:#090d16;
+ --card:rgba(17,24,39,.88);
+ --text:#f3f4f6;
+ --muted:#a2aabd;
+ --line:rgba(55,65,85,.8);
+ --gold:#e3b94f;
+ --gold2:#f5d77e;
+ --glass:rgba(25,34,49,.82);
+}
+
+/* HEADER */
+header{
+ min-height:70px;
+ display:flex;
+ align-items:center;
+ gap:13px;
+ padding:0 15px;
+ background:var(--glass);
+ backdrop-filter:blur(20px);
+ -webkit-backdrop-filter:blur(20px);
+ border-bottom:1px solid var(--line);
+ position:relative;
+ z-index:5;
+}
+
+.back-btn{
+ display:flex;
+ align-items:center;
+ gap:6px;
+ padding:10px 14px;
+ border-radius:12px;
+ border:1px solid var(--line);
+ background:var(--glass);
+ color:var(--text);
+ text-decoration:none;
+ font-size:12px;
+ font-weight:800;
+ box-shadow:0 3px 12px #0000000a;
+}
+
+.back-btn span{
+ color:var(--gold);
+ font-size:19px;
+}
+
+.header-info{
+ flex:1;
+ min-width:0;
+}
+
+.brand{
+ font-size:15px;
+ font-weight:900;
+}
+
+.brand span{
+ color:var(--gold);
+}
+
+.status{
+ font-size:10px;
+ color:var(--muted);
+ margin-top:5px;
+}
+
+.online-dot{
+ display:inline-block;
+ width:7px;
+ height:7px;
+ background:#25c875;
+ border-radius:50%;
+ margin-right:4px;
+}
+
+/* CHAT AREA */
+.chat-area{
+ flex:1;
+ overflow-y:auto;
+ padding:17px 13px 25px;
+ width:100%;
+ max-width:700px;
+ margin:auto;
+ scrollbar-width:thin;
+}
+
+.date-label{
+ text-align:center;
+ margin-bottom:17px;
+}
+
+.date-label span{
+ display:inline-block;
+ padding:7px 14px;
+ border-radius:20px;
+ background:var(--glass);
+ border:1px solid var(--line);
+ color:var(--muted);
+ font-size:10px;
+ font-weight:700;
+}
+
+/* WELCOME CARD */
+.welcome{
+ padding:19px 15px;
+ text-align:center;
+ border-radius:17px;
+ background:var(--glass);
+ backdrop-filter:blur(18px);
+ -webkit-backdrop-filter:blur(18px);
+ border:1px solid var(--line);
+ box-shadow:0 5px 20px #00000008;
+ margin-bottom:20px;
+}
+
+.welcome-icon{
+ width:49px;
+ height:49px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ margin:0 auto 11px;
+ border-radius:16px;
+ background:linear-gradient(135deg,#b88927,#f0cc72);
+ color:#172033;
+ font-size:24px;
+ box-shadow:0 5px 15px #d5a83e35;
+}
+
+.welcome h3{
+ font-size:16px;
+ margin-bottom:7px;
+}
+
+.welcome p{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.8;
+}
+
+/* MESSAGES */
+.message-row{
+ display:flex;
+ margin:13px 0;
+}
+
+.message-row.mine{
+ justify-content:flex-end;
+}
+
+.bubble{
+ max-width:84%;
+ padding:12px 14px;
+ border-radius:15px;
+ background:var(--card);
+ border:1px solid var(--line);
+ box-shadow:0 3px 12px #00000008;
+ font-size:13px;
+ line-height:1.7;
+ overflow-wrap:anywhere;
+}
+
+.message-row:not(.mine) .bubble{
+ border-bottom-left-radius:4px;
+}
+
+.mine .bubble{
+ background:linear-gradient(120deg,#bd912e,#f0ca67);
+ color:#172033;
+ border:0;
+ border-bottom-right-radius:4px;
+}
+
+.message-time{
+ display:block;
+ text-align:right;
+ font-size:9px;
+ margin-top:5px;
+ opacity:.65;
+}
+
+/* QUICK QUESTIONS */
+.quick-title{
+ font-size:11px;
+ font-weight:900;
+ letter-spacing:.5px;
+ color:var(--muted);
+ margin:24px 0 11px;
+}
+
+.quick-list{
+ display:flex;
+ flex-wrap:wrap;
+ gap:9px;
+}
+
+.quick-btn{
+ padding:10px 13px;
+ border:1px solid var(--line);
+ border-radius:12px;
+ background:var(--glass);
+ color:var(--text);
+ font-size:11px;
+ font-weight:700;
+ box-shadow:0 3px 10px #00000008;
+ cursor:pointer;
+ transition:.2s;
+}
+
+.quick-btn:active{
+ transform:scale(.96);
+ border-color:var(--gold);
+}
+
+/* INPUT AREA */
+.chat-footer{
+ padding:12px 12px max(12px,env(safe-area-inset-bottom));
+ background:var(--glass);
+ backdrop-filter:blur(22px);
+ -webkit-backdrop-filter:blur(22px);
+ border-top:1px solid var(--line);
+}
+
+.input-area{
+ max-width:700px;
+ margin:auto;
+ display:flex;
+ align-items:flex-end;
+ gap:9px;
+}
+
+#messageInput{
+ flex:1;
+ min-height:46px;
+ max-height:110px;
+ resize:none;
+ outline:none;
+ border:1px solid var(--line);
+ border-radius:14px;
+ padding:13px;
+ background:var(--card);
+ color:var(--text);
+ font-size:13px;
+}
+
+#messageInput::placeholder{
+ color:var(--muted);
+ opacity:1;
+}
+
+#messageInput:focus{
+ border-color:var(--gold);
+}
+
+.send-btn{
+ width:46px;
+ height:46px;
+ flex-shrink:0;
+ border:1px solid #d4a63d;
+ border-radius:14px;
+ background:linear-gradient(130deg,#b88927,#f0cc72);
+ color:#172033;
+ font-size:21px;
+ font-weight:900;
+ cursor:pointer;
+ box-shadow:0 4px 13px #d5a83e35;
+}
+
+.send-btn:active{
+ transform:scale(.94);
+}
+
+@media(min-width:600px){
+ .chat-area{
+  padding-left:20px;
+  padding-right:20px;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+ <a href="index.html" class="back-btn">
+  <span><</span> Back
+ </a>
+
+ <div class="header-info">
+  <div class="brand">SELECTION <span>ASTRA</span></div>
+  <div class="status">
+   <span class="online-dot"></span>
+   Student Help Chat / छात्र सहायता
+  </div>
+ </div>
+
+</header>
+
+<main class="chat-area" id="chatArea">
+
+ <div class="date-label">
+  <span>STUDENT SUPPORT / छात्र सहायता</span>
+ </div>
+
+ <div class="welcome">
+  <div class="welcome-icon">🎓</div>
+  <h3>How can we help you?</h3>
+  <p>
+   आपको किस चीज में सहायता चाहिए?<br>
+   पढ़ाई, Course या Test से जुड़ा सवाल पूछें।
+   <br><br>
+   Need help with your studies, courses or tests?
+   Ask your question here.
+  </p>
+ </div>
+
+ <div class="message-row">
+  <div class="bubble">
+   नमस्ते! 👋
+   <br>
+   SELECTION ASTRA Student Support में आपका स्वागत है।
+   बताइए, आपको किस चीज में सहायता चाहिए?
+   <br><br>
+   Hello! Welcome to SELECTION ASTRA Student Support.
+   How can we help you today?
+   <span class="message-time">Support</span>
+  </div>
+ </div>
+
+ <div id="messages"></div>
+
+ <div class="quick-title">
+  QUICK QUESTIONS / तुरंत सहायता
+ </div>
+
+ <div class="quick-list">
+
+  <button class="quick-btn"
+   onclick="quickMessage('मुझे Course से जुड़ी जानकारी चाहिए। / I need information about courses.')">
+   📚 Course Help / कोर्स
+  </button>
+
+  <button class="quick-btn"
+   onclick="quickMessage('मुझे Test Series में समस्या आ रही है। / I have a problem with Test Series.')">
+   📝 Test Help / टेस्ट
+  </button>
+
+  <button class="quick-btn"
+   onclick="quickMessage('मुझे पढ़ाई से जुड़ी सहायता चाहिए। / I need study help.')">
+   🎓 Study Help / पढ़ाई
+  </button>
+
+  <button class="quick-btn"
+   onclick="quickMessage('मुझे Technical Support चाहिए। / I need technical support.')">
+   ⚙️ Technical Help / तकनीकी सहायता
+  </button>
+
+ </div>
+
+</main>
+
+<footer class="chat-footer">
+
+ <div class="input-area">
+
+  <textarea
+   id="messageInput"
+   placeholder="अपना सवाल लिखें... / Type your question here..."
+   rows="1"
+   maxlength="1000"></textarea>
+
+  <button class="send-btn"
+   onclick="sendMessage()"
+   aria-label="Send Message">
+   ➤
+  </button>
+
+ </div>
+
+</footer>
+
+<script>
+
+/* SHARED DARK / LIGHT THEME */
+
+function applyTheme(){
+
+ const saved=localStorage.getItem("selectionAstraTheme");
+
+ const isDark=
+  saved==="dark" ||
+  saved==="true" ||
+  saved==="1";
+
+ document.body.classList.toggle("dark-mode",isDark);
+
+ document.querySelector('meta[name="theme-color"]').content=
+  isDark?"#090d16":"#f4f5f8";
+}
+
+applyTheme();
+
+window.addEventListener("storage",function(e){
+ if(e.key==="selectionAstraTheme"){
+  applyTheme();
+ }
+});
+
+/* CHAT */
+
+const input=document.getElementById("messageInput");
+const messages=document.getElementById("messages");
+const chatArea=document.getElementById("chatArea");
+
+function getTime(){
+ return new Date().toLocaleTimeString("en-IN",{
+  hour:"2-digit",
+  minute:"2-digit"
+ });
+}
+
+function addMessage(text,type){
+
+ const row=document.createElement("div");
+ row.className="message-row "+(type==="mine"?"mine":"");
+
+ const bubble=document.createElement("div");
+ bubble.className="bubble";
+
+ const content=document.createElement("span");
+ content.textContent=text;
+
+ const time=document.createElement("span");
+ time.className="message-time";
+ time.textContent=getTime();
+
+ bubble.appendChild(content);
+ bubble.appendChild(time);
+
+ row.appendChild(bubble);
+ messages.appendChild(row);
+
+ chatArea.scrollTo({
+  top:chatArea.scrollHeight,
+  behavior:"smooth"
+ });
+}
+
+function sendMessage(){
+
+ const text=input.value.trim();
+
+ if(!text)return;
+
+ addMessage(text,"mine");
+
+ input.value="";
+ input.style.height="46px";
+}
+
+function quickMessage(text){
+ input.value=text;
+ sendMessage();
+}
+
+input.addEventListener("keydown",function(e){
+
+ if(e.key==="Enter" && !e.shiftKey){
+  e.preventDefault();
+  sendMessage();
+ }
+
+});
+
+input.addEventListener("input",function(){
+
+ this.style.height="46px";
+ this.style.height=Math.min(this.scrollHeight,110)+"px";
+
+});
+
+</script>
+
+</body>
+</html>
