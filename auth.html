@@ -66,20 +66,25 @@ input:focus{border-color:#bd9134;box-shadow:0 0 0 3px #bd91341a}
       <p class="subtitle">Login to continue your learning journey.</p>
 
       <form id="loginForm">
-        <div class="field">
-          <label>Email Address</label>
-          <input id="loginEmail" type="email"
-          placeholder="Enter your email" autocomplete="email" required>
-        </div>
+  <div class="field">
+    <label>Email Address or Mobile Number</label>
+    <input id="loginEmail" type="text"
+    placeholder="Enter email or mobile number"
+    autocomplete="username"
+    autocapitalize="off" required>
+  </div>
 
-        <div class="field">
-          <label>Password</label>
-          <input id="loginPassword" type="password"
-          placeholder="Enter password" autocomplete="current-password" required>
-        </div>
+  <div class="field">
+    <label>Password</label>
+    <input id="loginPassword" type="password"
+    placeholder="Enter password"
+    autocomplete="current-password" required>
+  </div>
 
-        <button class="primary" id="loginButton">Login to Account</button>
-      </form>
+  <button class="primary" id="loginButton">
+    Login to Account
+  </button>
+</form>
 
       <div class="switch">
         Don't have an account?
