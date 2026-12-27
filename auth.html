@@ -174,7 +174,7 @@ input:focus{border-color:#bd9134;box-shadow:0 0 0 3px #bd91341a}
 </div>
 
 <script>
-const API = "";
+const API = "https://selection-astra-api.onrender.com";
 const TOKEN_KEY = "sa_auth_token";
 const USER_KEY = "sa_auth_user";
 
@@ -235,7 +235,7 @@ function saveSession(result){
   if(!token)return;
 
   try{
-    const response=await fetch("/api/auth/me",{
+    const response=await fetch(`${API}/api/auth/me`,{
       headers:{Authorization:"Bearer "+token}
     });
 
