@@ -1,0 +1,1333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FAF8F3">
+<title>SELECTION ASTRA — Login & Account Setup</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#FAF8F3;
+--surface:#FFFFFF;
+--surface-subtle:#F3EFE4;
+--ink:#141310;
+--muted:#5C574B;
+--hairline:rgba(184,137,39,.26);
+--hairline-strong:rgba(184,137,39,.52);
+--gold:#b88927;
+--gold-mid:#d5a83e;
+--gold-bright:#edc65f;
+--shadow:0 24px 60px -26px rgba(20,19,16,.16);
+--sheet-bg:#151412;
+--sheet-surface:#201E1A;
+--sheet-ink:#F7F4EC;
+--sheet-muted:#B8B1A1;
+}
+
+body.dark-mode{
+--bg:#0B0A09;
+--surface:#131210;
+--surface-subtle:#1A1815;
+--ink:#F6F3EB;
+--muted:#A9A293;
+--hairline:rgba(213,168,62,.22);
+--hairline-strong:rgba(237,198,95,.48);
+--shadow:0 28px 65px -28px rgba(0,0,0,.72);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Plus Jakarta Sans",sans-serif;
+-webkit-tap-highlight-color:transparent;
+}
+
+body{
+min-height:100vh;
+min-height:100dvh;
+background:
+radial-gradient(circle at 12% 0%,rgba(237,198,95,.16),transparent 44%),
+radial-gradient(circle at 92% 100%,rgba(184,137,39,.11),transparent 46%),
+var(--bg);
+color:var(--ink);
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px 16px;
+transition:.3s;
+overflow-x:hidden;
+}
+
+.app-shell{
+width:100%;
+max-width:436px;
+background:var(--surface);
+border:1px solid var(--hairline);
+border-radius:28px;
+box-shadow:var(--shadow);
+overflow:hidden;
+position:relative;
+}
+
+header{
+padding:16px 20px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+border-bottom:1px solid var(--hairline);
+background:var(--surface);
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:11px;
+min-width:0;
+}
+
+.logo-wrap{
+width:38px;
+height:38px;
+border-radius:12px;
+border:1px solid var(--hairline-strong);
+background:#141310;
+overflow:hidden;
+flex-shrink:0;
+}
+
+.logo-wrap img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.brand-title{
+font-size:13px;
+font-weight:800;
+letter-spacing:.08em;
+white-space:nowrap;
+}
+
+.brand-sub{
+font-size:11px;
+color:var(--muted);
+margin-top:2px;
+}
+
+.header-actions{
+display:flex;
+align-items:center;
+gap:8px;
+}
+
+.theme-btn{
+height:32px;
+padding:0 11px;
+border-radius:999px;
+border:1px solid var(--hairline);
+background:var(--surface-subtle);
+color:var(--ink);
+font-size:11px;
+font-weight:700;
+cursor:pointer;
+}
+
+.skip-link{
+border:0;
+background:transparent;
+color:var(--muted);
+font-size:12px;
+font-weight:700;
+cursor:pointer;
+padding:6px;
+}
+
+main{
+padding:24px 22px 26px;
+}
+
+.view{display:none}
+.view.active{
+display:block;
+animation:viewFade .28s ease;
+}
+
+@keyframes viewFade{
+from{opacity:0;transform:translateY(6px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+.slide-card{
+border:1px solid var(--hairline);
+border-radius:22px;
+padding:22px 20px;
+background:var(--surface-subtle);
+margin-bottom:16px;
+}
+
+.slide-meta{
+display:flex;
+justify-content:space-between;
+margin-bottom:14px;
+}
+
+.slide-pill{
+font-size:10.5px;
+font-weight:800;
+letter-spacing:.1em;
+text-transform:uppercase;
+color:var(--gold);
+}
+
+.slide-metric{
+font-size:11px;
+font-weight:700;
+color:var(--muted);
+padding:3px 9px;
+border-radius:999px;
+border:1px solid var(--hairline);
+background:var(--surface);
+}
+
+.slide-visual{
+border-radius:16px;
+background:linear-gradient(150deg,#181612,#262118);
+color:#F7F4EC;
+padding:18px;
+border:1px solid rgba(237,198,95,.24);
+margin-bottom:18px;
+}
+
+.slide-visual-top{
+display:flex;
+justify-content:space-between;
+gap:8px;
+font-size:10px;
+color:var(--gold-bright);
+font-weight:700;
+margin-bottom:8px;
+}
+
+.slide-visual-main{
+font-family:"Fraunces",Georgia,serif;
+font-size:20px;
+line-height:1.25;
+margin-bottom:12px;
+}
+
+.slide-tags{
+display:flex;
+flex-wrap:wrap;
+gap:6px;
+}
+
+.slide-tag{
+font-size:10.5px;
+padding:4px 9px;
+border-radius:999px;
+background:rgba(237,198,95,.12);
+color:var(--gold-bright);
+border:1px solid rgba(237,198,95,.28);
+}
+
+.slide-title{
+font-family:"Fraunces",Georgia,serif;
+font-size:23px;
+line-height:1.22;
+margin-bottom:8px;
+}
+
+.slide-desc{
+font-size:13.5px;
+color:var(--muted);
+line-height:1.6;
+}
+
+.dots{
+display:flex;
+justify-content:center;
+gap:7px;
+margin:14px 0 18px;
+}
+
+.dot{
+width:7px;
+height:7px;
+border-radius:999px;
+background:rgba(184,137,39,.25);
+border:0;
+cursor:pointer;
+}
+
+.dot.active{
+width:24px;
+background:linear-gradient(90deg,var(--gold),var(--gold-bright));
+}
+
+.btn-row{
+display:flex;
+gap:10px;
+align-items:center;
+}
+
+.btn-gold{
+flex:1;
+padding:13px 18px;
+border-radius:14px;
+border:1px solid rgba(237,198,95,.65);
+background:linear-gradient(120deg,var(--gold),var(--gold-mid),var(--gold-bright));
+color:#141310;
+font-size:13.5px;
+font-weight:800;
+cursor:pointer;
+}
+
+.btn-gold:active{transform:scale(.985)}
+
+.btn-outline{
+padding:12px 15px;
+border-radius:14px;
+border:1px solid var(--hairline-strong);
+background:transparent;
+color:var(--ink);
+font-size:12px;
+font-weight:700;
+cursor:pointer;
+white-space:nowrap;
+}
+
+.btn-outline:disabled{
+opacity:.55;
+cursor:not-allowed;
+}
+
+.secondary-action{
+width:100%;
+margin-top:11px;
+padding:11px 14px;
+border-radius:14px;
+border:1px solid var(--hairline);
+background:transparent;
+color:var(--ink);
+font-size:12.5px;
+font-weight:700;
+cursor:pointer;
+}
+
+.auth-header{margin-bottom:18px}
+
+.auth-heading{
+font-family:"Fraunces",Georgia,serif;
+font-size:24px;
+margin-bottom:4px;
+}
+
+.auth-copy{
+font-size:13px;
+color:var(--muted);
+}
+
+.segmented{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:4px;
+padding:4px;
+border-radius:14px;
+background:var(--surface-subtle);
+border:1px solid var(--hairline);
+margin-bottom:18px;
+}
+
+.seg-btn{
+border:0;
+background:transparent;
+color:var(--muted);
+padding:10px;
+border-radius:10px;
+font-size:12.5px;
+font-weight:700;
+cursor:pointer;
+}
+
+.seg-btn.active{
+background:var(--surface);
+color:var(--ink);
+font-weight:800;
+box-shadow:0 2px 8px rgba(20,19,16,.08);
+}
+
+.field{margin-bottom:15px}
+
+.label-row{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:8px;
+margin-bottom:7px;
+}
+
+label{
+display:block;
+font-size:12px;
+font-weight:700;
+color:var(--ink);
+}
+
+.req{color:#c94a4a}
+
+.link-btn{
+border:0;
+background:transparent;
+color:var(--gold);
+font-size:12px;
+font-weight:700;
+cursor:pointer;
+text-decoration:underline;
+}
+
+.input-group{
+display:flex;
+gap:8px;
+align-items:center;
+}
+
+.prefix{
+padding:11px 13px;
+border-radius:12px;
+border:1px solid var(--hairline);
+background:var(--surface-subtle);
+color:var(--ink);
+font-size:13px;
+font-weight:800;
+}
+
+.input,.select{
+width:100%;
+min-width:0;
+padding:12px 13px;
+border-radius:12px;
+border:1px solid var(--hairline);
+background:var(--surface);
+color:var(--ink);
+font-size:13px;
+outline:none;
+transition:.2s;
+}
+
+.input:focus,.select:focus{
+border-color:var(--gold-mid);
+box-shadow:0 0 0 3px rgba(213,168,62,.18);
+}
+
+.helper{
+font-size:11px;
+color:var(--muted);
+margin-top:6px;
+line-height:1.5;
+}
+
+.error-text{
+font-size:11.5px;
+color:#d32f2f;
+font-weight:700;
+margin-top:6px;
+display:none;
+}
+
+.error-text.show{display:block}
+
+.divider{
+display:flex;
+align-items:center;
+gap:12px;
+margin:18px 0;
+color:var(--muted);
+font-size:11px;
+font-weight:700;
+}
+
+.divider:before,.divider:after{
+content:"";
+flex:1;
+height:1px;
+background:var(--hairline);
+}
+
+.google-btn{
+width:100%;
+padding:12px 14px;
+border-radius:14px;
+border:1px solid var(--hairline);
+background:var(--surface-subtle);
+color:var(--ink);
+font-size:13px;
+font-weight:700;
+cursor:pointer;
+display:flex;
+align-items:center;
+justify-content:center;
+gap:9px;
+}
+
+.existing-banner{
+display:none;
+margin-bottom:16px;
+padding:12px 14px;
+border-radius:16px;
+border:1px solid var(--hairline-strong);
+background:var(--surface-subtle);
+font-size:12px;
+}
+
+.existing-banner.show{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+}
+
+.password-create-box{
+padding:14px;
+border:1px solid var(--hairline);
+border-radius:15px;
+background:var(--surface-subtle);
+margin-bottom:16px;
+}
+
+.password-create-title{
+font-size:12px;
+font-weight:800;
+margin-bottom:12px;
+color:var(--gold);
+letter-spacing:.04em;
+}
+
+.password-wrap{position:relative}
+
+.password-wrap .input{padding-right:62px}
+
+.show-password{
+position:absolute;
+right:12px;
+top:50%;
+transform:translateY(-50%);
+border:0;
+background:transparent;
+color:var(--gold);
+font-size:11px;
+font-weight:800;
+cursor:pointer;
+}
+
+.sheet-backdrop{
+position:fixed;
+inset:0;
+background:rgba(10,9,7,.68);
+backdrop-filter:blur(6px);
+display:none;
+align-items:flex-end;
+justify-content:center;
+z-index:60;
+}
+
+.sheet-backdrop.show{display:flex}
+
+.sheet{
+width:100%;
+max-width:476px;
+max-height:92dvh;
+overflow-y:auto;
+background:var(--sheet-bg);
+color:var(--sheet-ink);
+border-top:1px solid rgba(237,198,95,.45);
+border-radius:26px 26px 0 0;
+padding:12px 20px 26px;
+transform:translateY(100%);
+transition:transform .32s cubic-bezier(.22,1,.36,1);
+}
+
+.sheet-backdrop.show .sheet{transform:translateY(0)}
+
+.sheet-handle{
+width:40px;
+height:4px;
+border-radius:999px;
+background:rgba(247,244,236,.25);
+margin:0 auto 16px;
+}
+
+.sheet-head{
+display:flex;
+justify-content:space-between;
+gap:12px;
+margin-bottom:16px;
+}
+
+.sheet-title{
+font-family:"Fraunces",Georgia,serif;
+font-size:21px;
+}
+
+.sheet-sub{
+font-size:12px;
+color:var(--sheet-muted);
+margin-top:4px;
+}
+
+.sheet-close{
+width:32px;
+height:32px;
+border-radius:999px;
+border:1px solid rgba(237,198,95,.22);
+background:var(--sheet-surface);
+color:var(--sheet-ink);
+font-size:18px;
+cursor:pointer;
+}
+
+.sheet label{color:var(--sheet-ink)}
+
+.sheet .input,.sheet .select{
+background:var(--sheet-surface);
+color:var(--sheet-ink);
+border-color:rgba(237,198,95,.28);
+}
+
+.sheet .btn-outline{
+background:var(--sheet-surface);
+color:var(--gold-bright);
+border-color:rgba(237,198,95,.45);
+}
+
+.sheet .helper{color:var(--sheet-muted)}
+
+.grid-2{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+
+.verified-badge{
+display:none;
+align-items:center;
+gap:4px;
+padding:3px 10px;
+border-radius:999px;
+background:rgba(16,185,129,.16);
+color:#34d399;
+border:1px solid rgba(52,211,153,.4);
+font-size:11px;
+font-weight:700;
+}
+
+.verified-badge.show{display:inline-flex}
+
+.sheet-footer-note{
+text-align:center;
+font-size:11px;
+color:var(--sheet-muted);
+margin-top:12px;
+}
+
+.toast{
+position:fixed;
+top:18px;
+left:50%;
+transform:translateX(-50%) translateY(-14px);
+background:#141310;
+color:#F7F4EC;
+border:1px solid rgba(237,198,95,.5);
+padding:10px 18px;
+border-radius:999px;
+font-size:12px;
+font-weight:700;
+z-index:90;
+opacity:0;
+pointer-events:none;
+transition:.25s;
+max-width:92%;
+text-align:center;
+}
+
+.toast.show{
+opacity:1;
+transform:translateX(-50%) translateY(0);
+}
+
+@media(max-width:360px){
+main{padding:20px 15px}
+header{padding:14px}
+.slide-title{font-size:21px}
+}
+</style>
+</head>
+
+<body>
+
+<div id="toast" class="toast" role="status"></div>
+
+<div class="app-shell">
+
+<header>
+<div class="brand">
+<div class="logo-wrap">
+<img src="https://i.postimg.cc/L5Sh8DwC/file-0000000094e49211ab201033173f73dd.png" alt="SELECTION ASTRA Logo">
+</div>
+<div style="min-width:0">
+<div class="brand-title">SELECTION ASTRA</div>
+<div class="brand-sub">Exam Prep Portal</div>
+</div>
+</div>
+
+<div class="header-actions">
+<button type="button" id="themeBtn" class="theme-btn" onclick="toggleTheme()">Dark</button>
+<button type="button" class="skip-link" onclick="goToDashboard()">Skip</button>
+</div>
+</header>
+
+<main>
+
+<!-- ONBOARDING -->
+<section id="view-onboarding" class="view active">
+
+<div class="slide-card">
+<div class="slide-meta">
+<span id="slideBadge" class="slide-pill">Slide 1 of 3</span>
+<span id="slideMetric" class="slide-metric">Mock Tests</span>
+</div>
+
+<div class="slide-visual">
+<div class="slide-visual-top">
+<span id="slideCategory">RAILWAY • SSC • POLICE • DEFENCE</span>
+</div>
+<div id="slideHeadline" class="slide-visual-main">Exam-Level Test Series</div>
+<div id="slideTags" class="slide-tags"></div>
+</div>
+
+<h1 id="slideTitle" class="slide-title">Practice with Real Exam Patterns</h1>
+<p id="slideDesc" class="slide-desc">
+Build speed and accuracy with structured mock tests and practice sets.
+</p>
+</div>
+
+<div class="dots">
+<button class="dot active" onclick="goSlide(0)"></button>
+<button class="dot" onclick="goSlide(1)"></button>
+<button class="dot" onclick="goSlide(2)"></button>
+</div>
+
+<div class="btn-row">
+<button id="prevSlideBtn" class="btn-outline" onclick="prevSlide()" style="visibility:hidden">Prev</button>
+<button id="nextSlideBtn" class="btn-gold" onclick="nextSlide()">Next →</button>
+</div>
+
+<button class="secondary-action" onclick="showAuthView('signup')">
+Continue to Login / Create Account
+</button>
+</section>
+
+<!-- AUTH -->
+<section id="view-auth" class="view">
+
+<div id="existingUserBanner" class="existing-banner">
+<div>
+<strong id="existingUserName">Aspirant</strong>
+<div class="helper">Profile saved on this device.</div>
+</div>
+<button class="btn-outline" onclick="goToDashboard()">Open Dashboard</button>
+</div>
+
+<div class="auth-header">
+<h2 class="auth-heading">Welcome to Selection Astra</h2>
+<p class="auth-copy">Your preparation journey starts here.</p>
+</div>
+
+<div class="segmented">
+<button id="tabSignup" class="seg-btn active" onclick="switchAuthTab('signup')">Create Account</button>
+<button id="tabLogin" class="seg-btn" onclick="switchAuthTab('login')">Login</button>
+</div>
+
+<div class="field">
+<label for="mobileInput">Mobile Number <span class="req">*</span></label>
+<div class="input-group">
+<span class="prefix">+91</span>
+<input id="mobileInput" type="tel" maxlength="10" inputmode="numeric" class="input" placeholder="Enter 10-digit mobile number" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,10)">
+</div>
+<div id="mobileError" class="error-text">Enter a valid 10-digit mobile number.</div>
+</div>
+
+<!-- SIGNUP OTP -->
+<div id="otpModeBox" class="field">
+<div class="label-row">
+<label for="otpInput">Mobile Verification OTP <span class="req">*</span></label>
+</div>
+<div class="input-group">
+<input id="otpInput" type="text" maxlength="6" inputmode="numeric" class="input" placeholder="Enter 6-digit OTP" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,6)">
+<button id="sendMobileOtpBtn" class="btn-outline" type="button" onclick="sendMobileOtp()">Send OTP</button>
+</div>
+<div class="helper">Frontend demo: use 482619 after selecting Send OTP. Real OTP needs backend.</div>
+</div>
+
+<!-- SIGNUP PASSWORD BOXES -->
+<div id="signupPasswordBox" class="password-create-box">
+
+<div class="password-create-title">CREATE YOUR ACCOUNT PASSWORD</div>
+
+<div class="field">
+<label for="createPassword">Create Password <span class="req">*</span></label>
+<div class="password-wrap">
+<input id="createPassword" type="password" class="input" minlength="8" placeholder="Create a strong password" autocomplete="new-password">
+<button type="button" class="show-password" onclick="toggleFieldPassword('createPassword',this)">SHOW</button>
+</div>
+<div class="helper">Password must be at least 8 characters.</div>
+</div>
+
+<div class="field" style="margin-bottom:0">
+<label for="confirmPassword">Confirm Password <span class="req">*</span></label>
+<div class="password-wrap">
+<input id="confirmPassword" type="password" class="input" minlength="8" placeholder="Enter password again" autocomplete="new-password">
+<button type="button" class="show-password" onclick="toggleFieldPassword('confirmPassword',this)">SHOW</button>
+</div>
+<div id="passwordError" class="error-text">Passwords do not match.</div>
+</div>
+
+</div>
+
+<!-- LOGIN PASSWORD -->
+<div id="passwordModeBox" class="field" style="display:none">
+<div class="label-row">
+<label for="passwordInput">Password</label>
+<button type="button" id="toggleModeBtn" class="link-btn" onclick="toggleAuthMode()">Use OTP instead</button>
+</div>
+<div class="password-wrap">
+<input id="passwordInput" type="password" class="input" placeholder="Enter your password">
+<button type="button" class="show-password" onclick="toggleFieldPassword('passwordInput',this)">SHOW</button>
+</div>
+</div>
+
+<div id="authCredentialError" class="error-text"></div>
+
+<button type="button" id="authSubmitBtn" class="btn-gold" style="width:100%" onclick="submitAuth()">
+Create Account & Continue
+</button>
+
+<div class="divider">OR</div>
+
+<button type="button" class="google-btn" onclick="continueWithGoogle()">
+<span style="font-size:17px;font-weight:800">G</span>
+<span>Continue with Google</span>
+</button>
+
+<button type="button" class="secondary-action" onclick="showOnboardingView()">
+← Back to Onboarding Slides
+</button>
+
+</section>
+</main>
+</div>
+
+<!-- PROFILE SHEET -->
+<div id="profileSheetBackdrop" class="sheet-backdrop" role="dialog" aria-modal="true">
+<div class="sheet" onclick="event.stopPropagation()">
+
+<div class="sheet-handle"></div>
+
+<div class="sheet-head">
+<div>
+<h2 class="sheet-title">Complete your profile</h2>
+<p class="sheet-sub">Add your details to finish account setup.</p>
+</div>
+<button class="sheet-close" onclick="closeProfileSheet()">&times;</button>
+</div>
+
+<form onsubmit="saveProfileAndRedirect(event)">
+
+<div class="field">
+<label for="fullName">Full Name <span class="req">*</span></label>
+<input id="fullName" type="text" required class="input" placeholder="Enter your full name">
+</div>
+
+<div class="field">
+<div class="label-row">
+<label for="emailAddress">Email Address <span class="req">*</span></label>
+<span id="emailVerifiedBadge" class="verified-badge">✓ Verified</span>
+</div>
+
+<div class="input-group">
+<input id="emailAddress" type="email" required class="input" placeholder="Enter your email address">
+<button type="button" id="sendEmailCodeBtn" class="btn-outline" onclick="sendEmailVerification()">Send</button>
+</div>
+</div>
+
+<div id="emailVerifyBox" class="field" style="display:none">
+<label for="emailCodeInput">Email Verification Code</label>
+<div class="input-group">
+<input id="emailCodeInput" type="text" maxlength="4" inputmode="numeric" class="input" placeholder="4-digit code" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,4)">
+<button type="button" class="btn-outline" onclick="verifyEmailCode()">Verify</button>
+</div>
+<div class="helper">Frontend demo code: 4826. Real email verification needs backend.</div>
+</div>
+
+<div class="grid-2 field">
+<div>
+<label for="stateSelect">State <span class="req">*</span></label>
+<select id="stateSelect" class="select" onchange="populateCities()">
+<option value="Bihar">Bihar</option>
+<option value="Uttar Pradesh">Uttar Pradesh</option>
+<option value="Delhi">Delhi</option>
+<option value="Rajasthan">Rajasthan</option>
+<option value="Madhya Pradesh">Madhya Pradesh</option>
+<option value="Jharkhand">Jharkhand</option>
+</select>
+</div>
+<div>
+<label for="citySelect">City <span class="req">*</span></label>
+<select id="citySelect" class="select"></select>
+</div>
+</div>
+
+<div class="field">
+<label for="pinCode">Pin Code <span class="req">*</span></label>
+<input id="pinCode" type="tel" maxlength="6" inputmode="numeric" required class="input" placeholder="Enter 6-digit Pin Code" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,6)">
+<div id="pinError" class="error-text">Enter a valid 6-digit Pin Code.</div>
+</div>
+
+<button type="submit" class="btn-gold" style="width:100%">Create Account & Open Dashboard →</button>
+<div class="sheet-footer-note">After completing setup, you will be redirected to index.html.</div>
+
+</form>
+</div>
+</div>
+
+<script>
+const THEME_KEY="selectionAstraTheme";
+const USER_KEY="selectionAstraUser";
+
+const slides=[
+{
+badge:"Slide 1 of 3",
+category:"RAILWAY • SSC • POLICE • DEFENCE",
+metric:"Mock Tests",
+headline:"Exam-Level Test Series",
+tags:["RRB NTPC","Group D","SSC GD","Agniveer"],
+title:"Practice with Real Exam Patterns",
+desc:"Build speed and accuracy with structured mock tests, sectional drills, and bilingual question sets."
+},
+{
+badge:"Slide 2 of 3",
+category:"PREVIOUS YEAR PAPERS",
+metric:"PYPs + PDFs",
+headline:"Solved PYPs & Study Notes",
+tags:["2018–2025 PYQs","Step Solutions","Revision Notes"],
+title:"Master Previous Year Questions",
+desc:"Review solved PYPs with clear explanations and high-yield notes tailored for competitive exams."
+},
+{
+badge:"Slide 3 of 3",
+category:"PERFORMANCE ANALYTICS",
+metric:"Insights",
+headline:"Accuracy, Rank & Weak Topics",
+tags:["Subject Mastery","Time Tracking","Streak Goals"],
+title:"Track Every Improvement",
+desc:"Spot weak areas early, monitor daily streaks, and enter your dashboard ready to learn."
+}
+];
+
+const citiesByState={
+"Bihar":["Gopalganj","Patna","Siwan","Muzaffarpur","Gaya","Bhagalpur","Hathuwa"],
+"Uttar Pradesh":["Lucknow","Gorakhpur","Varanasi","Prayagraj","Noida","Kanpur"],
+"Delhi":["New Delhi","North Delhi","South Delhi","East Delhi","West Delhi"],
+"Rajasthan":["Jaipur","Jodhpur","Kota","Udaipur","Ajmer"],
+"Madhya Pradesh":["Bhopal","Indore","Gwalior","Jabalpur"],
+"Jharkhand":["Ranchi","Jamshedpur","Dhanbad","Bokaro"]
+};
+
+let currentSlide=0;
+let authTab="signup";
+let authMode="otp";
+let mobileOtpSent=false;
+let emailCodeSent=false;
+let emailVerified=false;
+let mobileTimer=null;
+let emailTimer=null;
+
+function showToast(msg){
+const toast=document.getElementById("toast");
+toast.textContent=msg;
+toast.classList.add("show");
+clearTimeout(window._toastTimer);
+window._toastTimer=setTimeout(()=>toast.classList.remove("show"),2800);
+}
+
+function goToDashboard(){
+window.location.href="index.html";
+}
+
+function applyTheme(isDark){
+document.body.classList.toggle("dark-mode",isDark);
+const btn=document.getElementById("themeBtn");
+const meta=document.querySelector('meta[name="theme-color"]');
+btn.textContent=isDark?"Light":"Dark";
+btn.setAttribute("aria-pressed",String(isDark));
+meta.content=isDark?"#090909":"#FAF8F3";
+}
+
+function toggleTheme(){
+const next=!document.body.classList.contains("dark-mode");
+applyTheme(next);
+try{localStorage.setItem(THEME_KEY,next?"dark":"light")}catch(e){}
+}
+
+window.addEventListener("storage",e=>{
+if(e.key===THEME_KEY)applyTheme(e.newValue==="dark");
+});
+
+function renderSlide(){
+const s=slides[currentSlide];
+document.getElementById("slideBadge").textContent=s.badge;
+document.getElementById("slideCategory").textContent=s.category;
+document.getElementById("slideMetric").textContent=s.metric;
+document.getElementById("slideHeadline").textContent=s.headline;
+document.getElementById("slideTitle").textContent=s.title;
+document.getElementById("slideDesc").textContent=s.desc;
+
+document.getElementById("slideTags").innerHTML=
+s.tags.map(t=>`<span class="slide-tag">${t}</span>`).join("");
+
+document.querySelectorAll(".dots .dot").forEach((dot,i)=>{
+dot.classList.toggle("active",i===currentSlide);
+});
+
+document.getElementById("prevSlideBtn").style.visibility=
+currentSlide===0?"hidden":"visible";
+
+document.getElementById("nextSlideBtn").textContent=
+currentSlide===slides.length-1?"Get Started →":"Next →";
+}
+
+function goSlide(i){
+currentSlide=Math.max(0,Math.min(slides.length-1,i));
+renderSlide();
+}
+
+function nextSlide(){
+if(currentSlide<slides.length-1){
+currentSlide++;
+renderSlide();
+}else{
+showAuthView("signup");
+}
+}
+
+function prevSlide(){
+if(currentSlide>0){
+currentSlide--;
+renderSlide();
+}
+}
+
+function showOnboardingView(){
+document.getElementById("view-auth").classList.remove("active");
+document.getElementById("view-onboarding").classList.add("active");
+}
+
+function showAuthView(tab="signup"){
+document.getElementById("view-onboarding").classList.remove("active");
+document.getElementById("view-auth").classList.add("active");
+switchAuthTab(tab);
+}
+
+function switchAuthTab(tab){
+authTab=tab;
+document.getElementById("tabSignup").classList.toggle("active",tab==="signup");
+document.getElementById("tabLogin").classList.toggle("active",tab==="login");
+
+document.getElementById("authCredentialError").classList.remove("show");
+document.getElementById("passwordError").classList.remove("show");
+
+const signup=tab==="signup";
+
+document.getElementById("otpModeBox").style.display=
+signup||authMode==="otp"?"block":"none";
+
+document.getElementById("signupPasswordBox").style.display=
+signup?"block":"none";
+
+document.getElementById("passwordModeBox").style.display=
+!signup&&authMode==="password"?"block":"none";
+
+document.getElementById("toggleModeBtn").style.display=
+signup?"none":"inline";
+
+document.getElementById("authSubmitBtn").textContent=
+signup?"Create Account & Continue":"Login & Continue";
+}
+
+function toggleAuthMode(){
+authMode=authMode==="otp"?"password":"otp";
+document.getElementById("otpModeBox").style.display=
+authMode==="otp"?"block":"none";
+document.getElementById("passwordModeBox").style.display=
+authMode==="password"?"block":"none";
+document.getElementById("toggleModeBtn").textContent=
+authMode==="otp"?"Use Password":"Use OTP";
+document.getElementById("authCredentialError").classList.remove("show");
+}
+
+function toggleFieldPassword(id,btn){
+const input=document.getElementById(id);
+if(input.type==="password"){
+input.type="text";
+btn.textContent="HIDE";
+}else{
+input.type="password";
+btn.textContent="SHOW";
+}
+}
+
+function sendMobileOtp(){
+const mobile=document.getElementById("mobileInput").value.trim();
+
+if(!/^[6-9]\d{9}$/.test(mobile)){
+document.getElementById("mobileError").classList.add("show");
+showToast("Enter a valid 10-digit mobile number.");
+return;
+}
+
+document.getElementById("mobileError").classList.remove("show");
+mobileOtpSent=true;
+
+const btn=document.getElementById("sendMobileOtpBtn");
+startCountdown(btn,30,"Resend OTP");
+
+showToast("Demo OTP ready. Use 482619.");
+}
+
+function startCountdown(btn,seconds,label){
+clearInterval(btn._timer);
+btn.disabled=true;
+let left=seconds;
+btn.textContent=`Resend ${left}s`;
+
+btn._timer=setInterval(()=>{
+left--;
+if(left<=0){
+clearInterval(btn._timer);
+btn.disabled=false;
+btn.textContent=label;
+}else{
+btn.textContent=`Resend ${left}s`;
+}
+},1000);
+}
+
+function submitAuth(){
+const mobile=document.getElementById("mobileInput").value.trim();
+const error=document.getElementById("authCredentialError");
+
+if(!/^[6-9]\d{9}$/.test(mobile)){
+document.getElementById("mobileError").classList.add("show");
+showToast("Enter a valid mobile number.");
+return;
+}
+
+document.getElementById("mobileError").classList.remove("show");
+
+if(authTab==="signup"){
+const otp=document.getElementById("otpInput").value.trim();
+const password=document.getElementById("createPassword").value;
+const confirm=document.getElementById("confirmPassword").value;
+
+if(!mobileOtpSent){
+error.textContent="Please send the mobile OTP first.";
+error.classList.add("show");
+return;
+}
+
+if(otp!=="482619"){
+error.textContent="Enter the demo OTP 482619.";
+error.classList.add("show");
+return;
+}
+
+if(password.length<8){
+error.textContent="Password must contain at least 8 characters.";
+error.classList.add("show");
+return;
+}
+
+if(password!==confirm){
+error.textContent="Your passwords do not match.";
+error.classList.add("show");
+return;
+}
+
+error.classList.remove("show");
+openProfileSheet();
+return;
+}
+
+if(authMode==="otp"){
+const otp=document.getElementById("otpInput").value.trim();
+
+if(!mobileOtpSent||otp!=="482619"){
+error.textContent="Send OTP and enter the demo code 482619.";
+error.classList.add("show");
+return;
+}
+}else{
+const password=document.getElementById("passwordInput").value;
+if(password.length<4){
+error.textContent="Please enter your password.";
+error.classList.add("show");
+return;
+}
+}
+
+error.classList.remove("show");
+showToast("Login backend is not connected yet.");
+}
+
+function continueWithGoogle(){
+showToast("Google sign-in will work after backend integration.");
+}
+
+function populateCities(selected){
+const state=document.getElementById("stateSelect").value;
+const city=document.getElementById("citySelect");
+const list=citiesByState[state]||["Other"];
+
+city.innerHTML=list.map(c=>`<option value="${c}">${c}</option>`).join("");
+
+if(selected&&list.includes(selected))city.value=selected;
+}
+
+function openProfileSheet(){
+populateCities();
+document.getElementById("profileSheetBackdrop").classList.add("show");
+}
+
+function closeProfileSheet(){
+document.getElementById("profileSheetBackdrop").classList.remove("show");
+}
+
+function sendEmailVerification(){
+const email=document.getElementById("emailAddress").value.trim();
+
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+showToast("Enter a valid email address.");
+return;
+}
+
+emailCodeSent=true;
+document.getElementById("emailVerifyBox").style.display="block";
+document.getElementById("emailCodeInput").focus();
+
+const btn=document.getElementById("sendEmailCodeBtn");
+startCountdown(btn,30,"Resend");
+
+showToast("Demo email code ready. Use 4826.");
+}
+
+function verifyEmailCode(){
+const code=document.getElementById("emailCodeInput").value.trim();
+
+if(!emailCodeSent||code!=="4826"){
+showToast("Enter the demo verification code 4826.");
+return;
+}
+
+emailVerified=true;
+document.getElementById("emailVerifyBox").style.display="none";
+document.getElementById("sendEmailCodeBtn").style.display="none";
+document.getElementById("emailVerifiedBadge").classList.add("show");
+document.getElementById("emailAddress").readOnly=true;
+
+showToast("Demo email verification complete.");
+}
+
+function saveProfileAndRedirect(e){
+e.preventDefault();
+
+const fullName=document.getElementById("fullName").value.trim();
+const email=document.getElementById("emailAddress").value.trim();
+const state=document.getElementById("stateSelect").value;
+const city=document.getElementById("citySelect").value;
+const pinCode=document.getElementById("pinCode").value.trim();
+const mobile=document.getElementById("mobileInput").value.trim();
+
+if(fullName.length<2){
+showToast("Enter your full name.");
+return;
+}
+
+if(!emailVerified){
+showToast("Please complete email verification.");
+return;
+}
+
+if(!/^\d{6}$/.test(pinCode)){
+document.getElementById("pinError").classList.add("show");
+showToast("Enter a valid 6-digit Pin Code.");
+return;
+}
+
+document.getElementById("pinError").classList.remove("show");
+
+const userPayload={
+name:fullName,
+email:email,
+mobile:mobile,
+state:state,
+city:city,
+pinCode:pinCode,
+emailVerified:true,
+accountCreated:true,
+updatedAt:new Date().toISOString()
+};
+
+try{
+localStorage.setItem(USER_KEY,JSON.stringify(userPayload));
+}catch(err){
+showToast("Unable to save profile on this device.");
+return;
+}
+
+showToast("Account setup complete! Opening dashboard...");
+
+setTimeout(()=>{
+window.location.href="index.html";
+},900);
+}
+
+/* Initialization */
+renderSlide();
+populateCities("Gopalganj");
+
+try{
+applyTheme(localStorage.getItem(THEME_KEY)==="dark");
+
+const savedRaw=localStorage.getItem(USER_KEY);
+
+if(savedRaw){
+const saved=JSON.parse(savedRaw);
+
+if(saved&&saved.name){
+document.getElementById("existingUserName").textContent=saved.name;
+document.getElementById("existingUserBanner").classList.add("show");
+}
+}
+}catch(e){
+applyTheme(false);
+}
+</script>
+
+</body>
+</html>
