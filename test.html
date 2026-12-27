@@ -1,0 +1,339 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111827">
+<title>Test Series | SELECTION ASTRA</title>
+
+<style>
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ font-family:Arial,sans-serif;
+}
+
+/* THEME COLORS */
+:root{
+ --bg:#f4f5f8;
+ --card:#fff;
+ --text:#172033;
+ --muted:#7b8495;
+ --line:#e8eaf0;
+ --navy:#111827;
+ --gold:#d5a83e;
+ --soft:#fff5dc;
+ --shadow:0 4px 16px #17203310;
+}
+
+body{
+ background:var(--bg);
+ color:var(--text);
+ padding-bottom:25px;
+}
+
+/* DARK MODE */
+body.dark-mode{
+ --bg:#090d16;
+ --card:#111827;
+ --text:#f3f4f6;
+ --muted:#a2aabd;
+ --line:#273247;
+ --navy:#080d18;
+ --gold:#e3b94f;
+ --soft:#302817;
+ --shadow:0 4px 16px #0003;
+}
+
+/* HEADER */
+header{
+ height:62px;
+ background:var(--navy);
+ color:white;
+ display:flex;
+ align-items:center;
+ padding:0 16px;
+ gap:14px;
+ border-bottom:2px solid var(--gold);
+}
+
+.back{
+ font-size:28px;
+ color:#f3cf76;
+ text-decoration:none;
+}
+
+.logo{
+ font-size:18px;
+ font-weight:900;
+}
+
+.logo span{
+ color:#f3cf76;
+}
+
+/* MAIN CONTAINER */
+.container{
+ max-width:650px;
+ margin:auto;
+ padding:18px 15px;
+}
+
+.heading{
+ font-size:23px;
+ font-weight:800;
+}
+
+.sub{
+ font-size:12px;
+ color:var(--muted);
+ margin:6px 0 19px;
+}
+
+/* TEST CARD */
+.test-card{
+ background:var(--card);
+ border:1px solid var(--line);
+ border-radius:14px;
+ overflow:hidden;
+ margin-bottom:17px;
+ box-shadow:var(--shadow);
+}
+
+/* FULL THUMBNAIL - NO CROP */
+.thumbnail {
+ width: 100%;
+ height: auto;
+ position: relative;
+ overflow: hidden;
+ background: #111827;
+}
+
+.thumbnail img {
+ width: 100%;
+ height: auto;
+ display: block;
+ object-fit: contain;
+}
+
+/* IMAGE DARK OVERLAY */
+.thumbnail:after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(0deg,#0005,transparent 60%);
+ pointer-events:none;
+}
+
+/* CARD DETAILS */
+.details{
+ padding:15px;
+}
+
+.label{
+ display:inline-block;
+ background:var(--soft);
+ color:#a47b25;
+ padding:5px 9px;
+ border-radius:20px;
+ font-size:9px;
+ font-weight:bold;
+}
+
+body.dark-mode .label{
+ color:#f1ce78;
+}
+
+.details h3{
+ font-size:17px;
+ margin:10px 0 6px;
+}
+
+.details p{
+ font-size:12px;
+ color:var(--muted);
+ line-height:1.5;
+}
+
+.meta{
+ display:flex;
+ gap:17px;
+ margin:12px 0;
+ color:var(--muted);
+ font-size:11px;
+}
+
+.btn{
+ width:100%;
+ border:0;
+ border-radius:9px;
+ background:linear-gradient(100deg,#b88927,#edc65f);
+ color:#172033;
+ padding:12px;
+ font-weight:900;
+ font-size:12px;
+ letter-spacing:.5px;
+ cursor:pointer;
+}
+
+.footer{
+ text-align:center;
+ color:var(--muted);
+ font-size:10px;
+ margin-top:22px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+<a class="back" href="index.html">‹</a>
+<div class="logo">SELECTION <span>ASTRA</span></div>
+</header>
+
+<main class="container">
+
+<div class="heading">Test Series</div>
+<div class="sub">Practice regularly and improve your preparation.</div>
+
+
+<!-- TEST 1 : RAILWAY -->
+<div class="test-card">
+
+<div class="thumbnail">
+<!-- THUMBNAIL IMAGE URL - RAILWAY -->
+<img
+src="https://i.postimg.cc/NGCXHB4p/file-000000006f8c8210a52c68341d2da6ac.png"
+alt="Railway Test Thumbnail">
+</div>
+
+<div class="details">
+<span class="label">RAILWAY EXAMS</span>
+
+<h3>Railway Practice Test</h3>
+
+<p>Railway NTPC और Group D की तैयारी के लिए Practice Test.</p>
+
+<div class="meta">
+<span>📝 Practice</span>
+<span>🎯 Railway</span>
+</div>
+
+<button class="btn" onclick="demo()">
+VIEW TEST →
+</button>
+</div>
+</div>
+
+
+<!-- TEST 2 : SSC GD -->
+<div class="test-card">
+
+<div class="thumbnail">
+<!-- THUMBNAIL IMAGE URL - SSC GD -->
+<img
+src="https://i.postimg.cc/nzR1r7rY/file-0000000078b882109dd38095f626178f.png"
+alt="SSC GD Test Thumbnail">
+</div>
+
+<div class="details">
+<span class="label">SSC EXAMS</span>
+
+<h3>SSC GD Practice Test</h3>
+
+<p>SSC GD परीक्षा की तैयारी के लिए Practice Test.</p>
+
+<div class="meta">
+<span>📝 Practice</span>
+<span>🎯 SSC GD</span>
+</div>
+
+<button class="btn" onclick="demo()">
+VIEW TEST →
+</button>
+</div>
+</div>
+
+
+<!-- TEST 3 : GENERAL -->
+<div class="test-card">
+
+<div class="thumbnail">
+<!-- THUMBNAIL IMAGE URL - GENERAL -->
+<img
+src="https://i.postimg.cc/zX90Tnjb/file-0000000045b48210af19ab55e4d90817.png"
+alt="General Test Thumbnail">
+</div>
+
+<div class="details">
+<span class="label">ARMY COMPETITION</span>
+
+<h3>Army Practice Test.</h3>
+
+<p>विभिन्न प्रतियोगी परीक्षाओं के लिए Practice Test.</p>
+
+<div class="meta">
+<span>📝 Practice</span>
+<span>🎯 ARMY</span>
+</div>
+
+<button class="btn" onclick="window.location.href='Railway-test.html'">
+VIEW TEST →
+</button>
+</div>
+</div>
+
+
+<div class="footer">
+© SELECTION ASTRA | Study Smart. Learn More. Grow More.
+</div>
+
+</main>
+
+
+<script>
+
+/* DEMO TEST */
+function demo(){
+ alert("Test अभी Demo Mode में है। वास्तविक प्रश्न बाद में जोड़े जाएँगे।");
+}
+
+
+/* HOME PAGE THEME SYNC */
+(function(){
+
+ const theme = localStorage.getItem("selectionAstraTheme");
+
+ if(
+  theme === "dark" ||
+  theme === "true" ||
+  theme === "1"
+ ){
+  document.body.classList.add("dark-mode");
+ }
+
+ window.addEventListener("storage",function(e){
+
+  if(e.key === "selectionAstraTheme"){
+
+   document.body.classList.toggle(
+    "dark-mode",
+    e.newValue === "dark" ||
+    e.newValue === "true" ||
+    e.newValue === "1"
+   );
+
+  }
+
+ });
+
+})();
+
+</script>
+
+</body>
+</html>
