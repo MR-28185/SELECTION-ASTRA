@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>Admin Login | SELECTION ASTRA</title>
+
+<style>
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ font-family:Arial,sans-serif;
+}
+
+body{
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ background:#f4f5f8;
+ color:#171717;
+ transition:.3s;
+}
+
+body.dark-mode{
+ background:#090d16;
+ color:#fff;
+}
+
+.login-box{
+ width:100%;
+ max-width:390px;
+ padding:25px 22px;
+ border:1px solid #d6b45c66;
+ border-radius:24px;
+ background:rgba(255,255,255,.75);
+ box-shadow:0 15px 45px #00000012;
+ backdrop-filter:blur(18px);
+}
+
+.dark-mode .login-box{
+ background:rgba(17,24,39,.78);
+ border-color:#d6b45c55;
+ box-shadow:0 15px 45px #0005;
+}
+
+.logo{
+ width:72px;
+ height:72px;
+ margin:0 auto 15px;
+ border-radius:50%;
+ border:2px solid #c9a23f;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:30px;
+ background:linear-gradient(135deg,#171717,#343434);
+ color:#f1cf72;
+}
+
+h2{
+ text-align:center;
+ font-size:23px;
+ margin-bottom:7px;
+}
+
+.subtitle{
+ text-align:center;
+ color:#777;
+ font-size:13px;
+ margin-bottom:28px;
+}
+
+.dark-mode .subtitle{
+ color:#b7bdc9;
+}
+
+.field{
+ margin-bottom:19px;
+}
+
+label{
+ display:block;
+ font-size:13px;
+ font-weight:bold;
+ margin-bottom:9px;
+}
+
+.input-wrap{
+ position:relative;
+}
+
+input{
+ width:100%;
+ padding:15px;
+ border:1px solid #d7d7d7;
+ border-radius:13px;
+ outline:none;
+ background:#ffffffb8;
+ color:#111;
+ font-size:14px;
+}
+
+.dark-mode input{
+ background:#0b1220;
+ border-color:#374151;
+ color:#fff;
+}
+
+input:focus{
+ border-color:#c9a23f;
+ box-shadow:0 0 0 3px #c9a23f22;
+}
+
+.password-input{
+ padding-right:75px;
+}
+
+.show-btn{
+ position:absolute;
+ right:12px;
+ top:50%;
+ transform:translateY(-50%);
+ border:0;
+ background:none;
+ color:#b18a28;
+ font-weight:bold;
+ cursor:pointer;
+}
+
+.dark-mode .show-btn{
+ color:#e4c46d;
+}
+
+.forgot{
+ display:block;
+ text-align:right;
+ color:#b18a28;
+ font-size:13px;
+ text-decoration:none;
+ margin-top:-5px;
+ margin-bottom:22px;
+}
+
+.login-btn{
+ width:100%;
+ padding:15px;
+ border:1px solid #e0bd59;
+ border-radius:14px;
+ background:linear-gradient(135deg,#e4c46d,#b58b2d);
+ color:#171717;
+ font-size:15px;
+ font-weight:bold;
+ cursor:pointer;
+ box-shadow:0 7px 20px #c9a23f33;
+ transition:.2s;
+}
+
+.login-btn:active{
+ transform:scale(.98);
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+<div class="logo">🎓</div>
+
+<h2>Admin Login</h2>
+<p class="subtitle">SELECTION ASTRA · Admin Panel</p>
+
+<form id="loginForm">
+
+<div class="field">
+<label>Email or Mobile Number / ईमेल या मोबाइल नंबर</label>
+
+<div class="input-wrap">
+<input
+ type="text"
+ id="loginId"
+ placeholder="Enter Email or Mobile Number"
+ required
+ autocomplete="username">
+</div>
+</div>
+
+<div class="field">
+<label>Password / पासवर्ड</label>
+
+<div class="input-wrap">
+<input
+ type="password"
+ id="password"
+ class="password-input"
+ placeholder="Enter your password"
+ required
+ autocomplete="current-password">
+
+<button type="button" class="show-btn" onclick="togglePassword()">
+Show
+</button>
+</div>
+</div>
+
+<a href="#" class="forgot" onclick="forgotPassword(event)">
+Forgot Password?
+</a>
+
+<button type="submit" class="login-btn">
+Login to Dashboard
+</button>
+
+</form>
+</div>
+
+<script>
+
+// Main Menu se selected theme load hogi
+(function(){
+ const theme = localStorage.getItem("selectionAstraTheme");
+
+ if(theme === "dark"){
+  document.body.classList.add("dark-mode");
+ }
+})();
+
+// Password Show / Hide
+function togglePassword(){
+ const pass = document.getElementById("password");
+ const btn = document.querySelector(".show-btn");
+
+ if(pass.type === "password"){
+  pass.type = "text";
+  btn.innerText = "Hide";
+ }else{
+  pass.type = "password";
+  btn.innerText = "Show";
+ }
+}
+
+// Forgot Password
+function forgotPassword(event){
+ event.preventDefault();
+ alert("Password recovery सुविधा बाद में जोड़ी जाएगी।");
+}
+
+// Demo Login
+document.getElementById("loginForm").addEventListener("submit",function(event){
+ event.preventDefault();
+
+ const loginId = document.getElementById("loginId").value.trim();
+ const password = document.getElementById("password").value;
+
+ if(!loginId || !password){
+  alert("Email/Mobile Number और Password भरें।");
+  return;
+ }
+
+ // अभी केवल Dashboard का frontend preview खुलेगा
+ window.location.href = "admin.html";
+});
+
+</script>
+
+</body>
+</html>
