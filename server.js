@@ -820,12 +820,23 @@ app.patch(
    UPDATE PROFILE PHOTO
 ========================= */
 
+
 app.patch(
   "/api/profile/photo",
   requireAuth,
   asyncRoute(async (req, res) => {
-
     const photo = req.body.profilePhoto;
+
+    // Remove photo and restore default logo
+    if (photo === "") {
+      req.user.profilePhoto = "";
+      await req.user.save();
+
+      return res.json({
+        success: true,
+        user: publicUser(req.user)
+      });
+    }
 
     if (
       typeof photo !== "string" ||
@@ -843,7 +854,6 @@ app.patch(
     }
 
     req.user.profilePhoto = photo;
-
     await req.user.save();
 
     res.json({
@@ -852,6 +862,7 @@ app.patch(
     });
   })
 );
+
 
 /* =========================
    COURSES
