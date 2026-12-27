@@ -22,9 +22,14 @@
  --gold:#d5a83e;
  --border:#55451f;
  --input:#111;
- --nav:rgba(25,25,25,.94);
- --soft:#252525;
+ --nav:rgba(25,25,25,.91);
+ --soft:#292929;
  --toast:#292929;
+ --nav-border:#66501e;
+ --nav-item:#999;
+ --nav-active:#fff;
+ --nav-icon-border:#66501e;
+ --nav-shadow:0 8px 28px #0009,inset 0 1px 1px #ffffff12;
 }
 
 body{
@@ -41,9 +46,14 @@ body.light-theme{
  --muted:#666;
  --border:#e2d5b5;
  --input:#f5f5f5;
- --nav:rgba(255,255,255,.95);
- --soft:#eeeeee;
+ --nav:rgba(255,255,255,.80);
+ --soft:#ffffffa8;
  --toast:#222;
+ --nav-border:rgba(213,168,62,.5);
+ --nav-item:#777;
+ --nav-active:#111;
+ --nav-icon-border:rgba(213,168,62,.2);
+ --nav-shadow:0 8px 28px rgba(0,0,0,.12),inset 0 1px 1px #fff;
 }
 
 .container{
@@ -257,7 +267,7 @@ body.light-theme .profile-card p{
 }
 
 /* =========================
-   INDEX STYLE BOTTOM NAV
+   EXACT INDEX BOTTOM NAV
 ========================= */
 
 .bottom-nav{
@@ -266,44 +276,46 @@ body.light-theme .profile-card p{
  left:20px;
  right:20px;
  height:72px;
- padding:5px 7px;
+ padding:6px 3px;
 
  background:var(--nav);
  backdrop-filter:blur(20px);
  -webkit-backdrop-filter:blur(20px);
 
- border:1px solid #66501e;
- border-radius:24px;
+ border:1px solid var(--nav-border);
+ border-radius:23px;
+
+ box-shadow:var(--nav-shadow);
 
  display:flex;
  justify-content:space-around;
  align-items:center;
-
- z-index:100;
- box-shadow:0 8px 30px #0004;
+ z-index:20;
 }
 
 .nav-item{
  flex:1;
  height:100%;
+ min-width:0;
 
  display:flex;
  flex-direction:column;
  align-items:center;
  justify-content:center;
- gap:5px;
+ gap:4px;
 
- color:var(--muted);
+ color:var(--nav-item);
  font-size:10px;
  font-weight:700;
+ cursor:pointer;
  text-decoration:none;
 
  -webkit-tap-highlight-color:transparent;
 }
 
 .nav-icon{
- width:38px;
- height:38px;
+ width:36px;
+ height:36px;
 
  display:flex;
  align-items:center;
@@ -311,16 +323,16 @@ body.light-theme .profile-card p{
 
  border-radius:50%;
  background:var(--soft);
- border:1px solid #66501e;
+ border:1px solid var(--nav-icon-border);
 
+ transition:.25s;
  overflow:hidden;
- transition:.2s;
+ flex-shrink:0;
 }
 
 .nav-icon svg{
- width:20px;
- height:20px;
-
+ width:21px;
+ height:21px;
  stroke:currentColor;
  fill:none;
  stroke-width:1.8;
@@ -329,34 +341,31 @@ body.light-theme .profile-card p{
 }
 
 .nav-item.active{
- color:var(--gold);
+ color:var(--nav-active);
+ font-weight:800;
 }
 
 .nav-item.active .nav-icon{
  background:linear-gradient(135deg,#b88927,#edc65f);
  color:#111;
- border-color:#e3b94f;
- box-shadow:0 3px 12px #d5a83e44;
+ border-color:#d5a83e;
+ box-shadow:0 4px 12px #0003;
+ transform:translateY(-3px);
 }
 
+/* STUDENT PROFILE PHOTO */
+
 .nav-profile-photo{
- width:38px;
- height:38px;
- border-radius:50%;
- object-fit:cover;
- border:2px solid var(--gold);
+ width:100%;
+ height:100%;
  display:block;
+ object-fit:cover;
+ border-radius:50%;
+ border:2px solid #d5a83e;
 }
 
 .nav-item.active .nav-profile-photo{
- border:2px solid #e3b94f;
-}
-
-/* Profile photo container */
-.profile-nav-icon{
- background:transparent;
- border:0;
- overflow:visible;
+ border:2px solid #fff;
 }
 
 /* Toast */
@@ -402,25 +411,30 @@ button:disabled{
  }
 }
 
-@media(max-width:370px){
- .bottom-nav{
-  left:10px;
-  right:10px;
- }
+/* DARK MODE NAV */
+body:not(.light-theme) .bottom-nav{
+ background:rgba(25,25,25,.91);
+ border-color:#66501e;
+ box-shadow:0 8px 28px #0009,inset 0 1px 1px #ffffff12;
+}
 
- .nav-item{
-  font-size:9px;
- }
+body:not(.light-theme) .nav-item{
+ color:#999;
+}
 
- .nav-icon{
-  width:35px;
-  height:35px;
- }
+body:not(.light-theme) .nav-item.active{
+ color:#fff;
+}
 
- .nav-profile-photo{
-  width:35px;
-  height:35px;
- }
+body:not(.light-theme) .nav-icon{
+ background:#292929;
+ border-color:#66501e;
+}
+
+body:not(.light-theme) .nav-item.active .nav-icon{
+ background:linear-gradient(135deg,#b88927,#edc65f);
+ color:#111;
+ border-color:#e3b94f;
 }
 </style>
 </head>
@@ -565,7 +579,7 @@ button:disabled{
 </div>
 </div>
 
-<!-- INDEX STYLE BOTTOM NAV -->
+<!-- SAME INDEX NAVIGATION - PROFILE ACTIVE -->
 
 <nav class="bottom-nav">
 
@@ -585,6 +599,7 @@ button:disabled{
    <svg viewBox="0 0 24 24">
     <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 1 4 17.5z"/>
     <path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20"/>
+    <path d="M8 6h8M8 9h7"/>
    </svg>
   </span>
   My Course
@@ -594,6 +609,7 @@ button:disabled{
   <span class="nav-icon">
    <svg viewBox="0 0 24 24">
     <path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.4L3 21l1.2-4.3A8.5 8.5 0 1 1 21 11.5z"/>
+    <path d="M8 10h8M8 14h5"/>
    </svg>
   </span>
   Chat
@@ -611,12 +627,12 @@ button:disabled{
  </a>
 
  <a class="nav-item active" href="profile.html">
-  <span class="nav-icon profile-nav-icon">
+  <span class="nav-icon">
    <img
     class="nav-profile-photo"
     id="navProfilePhoto"
     src="https://i.postimg.cc/653tLFrq/file-000000008a3892118ca921ebaac9f63d.png"
-    alt="Profile"
+    alt="Student Profile"
    >
   </span>
   Profile
@@ -628,18 +644,14 @@ button:disabled{
 
 <script>
 
-/* =========================
-   API CONFIGURATION
-========================= */
+/* API CONFIGURATION */
 
 const API_BASE = "https://selection-astra-api.onrender.com";
 
 const DEFAULT_DP =
  "https://i.postimg.cc/653tLFrq/file-000000008a3892118ca921ebaac9f63d.png";
 
-/* =========================
-   THEME SYSTEM
-========================= */
+/* THEME SYSTEM */
 
 function applyTheme(){
 
@@ -660,16 +672,12 @@ function applyTheme(){
 applyTheme();
 
 window.addEventListener("storage",function(event){
-
  if(event.key==="selectionAstraTheme"){
   applyTheme();
  }
-
 });
 
-/* =========================
-   AUTHENTICATION
-========================= */
+/* AUTHENTICATION */
 
 function getToken(){
  return localStorage.getItem("sa_auth_token");
@@ -692,9 +700,7 @@ function checkLogin(){
  return true;
 }
 
-/* =========================
-   TOAST
-========================= */
+/* TOAST */
 
 function showToast(message){
 
@@ -710,9 +716,7 @@ function showToast(message){
  },2500);
 }
 
-/* =========================
-   PROFILE DATA
-========================= */
+/* PROFILE DATA */
 
 let currentProfile=null;
 
@@ -760,9 +764,7 @@ async function loadProfile(){
  }
 }
 
-/* =========================
-   DISPLAY PROFILE
-========================= */
+/* DISPLAY PROFILE */
 
 function displayProfile(user){
 
@@ -774,13 +776,30 @@ function displayProfile(user){
  const pin=user.pinCode || "Not added";
  const exam=user.selectedExam || "Not selected";
 
- const photo=user.profilePhoto || DEFAULT_DP;
+ const photo=
+  typeof user.profilePhoto==="string" &&
+  user.profilePhoto.startsWith("data:image/")
+   ? user.profilePhoto
+   : DEFAULT_DP;
 
  document.getElementById("displayName").textContent=name;
  document.getElementById("displayEmail").textContent=email;
 
- document.getElementById("avatar").src=photo;
- document.getElementById("navProfilePhoto").src=photo;
+ const avatar=document.getElementById("avatar");
+ const navPhoto=document.getElementById("navProfilePhoto");
+
+ avatar.onerror=function(){
+  this.onerror=null;
+  this.src=DEFAULT_DP;
+ };
+
+ navPhoto.onerror=function(){
+  this.onerror=null;
+  this.src=DEFAULT_DP;
+ };
+
+ avatar.src=photo;
+ navPhoto.src=photo;
 
  document.getElementById("infoName").textContent=name;
  document.getElementById("infoEmail").textContent=email;
@@ -799,9 +818,7 @@ function displayProfile(user){
  document.getElementById("examInput").value=user.selectedExam || "";
 }
 
-/* =========================
-   EDIT PROFILE
-========================= */
+/* EDIT PROFILE */
 
 function toggleEdit(){
 
@@ -824,9 +841,7 @@ function toggleEdit(){
  });
 }
 
-/* =========================
-   SAVE PROFILE
-========================= */
+/* SAVE PROFILE */
 
 async function saveProfile(){
 
@@ -916,9 +931,7 @@ async function saveProfile(){
  }
 }
 
-/* =========================
-   PHOTO PICKER
-========================= */
+/* PHOTO PICKER */
 
 function openPhotoPicker(){
 
@@ -927,9 +940,7 @@ function openPhotoPicker(){
  document.getElementById("photoInput").click();
 }
 
-/* =========================
-   IMAGE COMPRESSION
-========================= */
+/* IMAGE COMPRESSION */
 
 function compressPhoto(file){
 
@@ -991,9 +1002,7 @@ function compressPhoto(file){
  });
 }
 
-/* =========================
-   UPLOAD PROFILE PHOTO
-========================= */
+/* UPLOAD PROFILE PHOTO */
 
 async function uploadPhoto(event){
 
@@ -1075,9 +1084,7 @@ async function uploadPhoto(event){
  }
 }
 
-/* =========================
-   REMOVE PROFILE PHOTO
-========================= */
+/* REMOVE PROFILE PHOTO */
 
 async function removePhoto(){
 
@@ -1150,9 +1157,7 @@ async function removePhoto(){
  }
 }
 
-/* =========================
-   LOGOUT
-========================= */
+/* LOGOUT */
 
 function logout(ask=true){
 
@@ -1166,9 +1171,7 @@ function logout(ask=true){
  window.location.replace("auth.html");
 }
 
-/* =========================
-   START
-========================= */
+/* START */
 
 loadProfile();
 
