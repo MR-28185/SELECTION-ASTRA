@@ -119,7 +119,7 @@ const userSchema = new mongoose.Schema({
   selectedExam: {
     type: String,
     default: ""
-  }
+  },
 
   profilePhoto: {
     type: String,
