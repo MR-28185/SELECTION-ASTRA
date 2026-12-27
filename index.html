@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -28,6 +29,17 @@ document.documentElement.classList.add("auth-check");
     });
 
     if(response.ok){
+      const result = await response.json().catch(()=>null);
+      const freshUser = result?.user || result?.data?.user;
+
+      if(freshUser && typeof freshUser === "object"){
+        const oldUser = JSON.parse(localStorage.getItem("sa_auth_user") || "{}");
+        localStorage.setItem("sa_auth_user",JSON.stringify({
+          ...oldUser,
+          ...freshUser
+        }));
+      }
+
       document.documentElement.classList.remove("auth-check");
     }else{
       localStorage.removeItem("sa_auth_token");
@@ -123,7 +135,7 @@ header{
 .box-title{font-size:12px;font-weight:800;color:#111}
 .main-box:active{transform:scale(.96)}
 
-/* BOTTOM NAV */
+/* BOTTOM NAV - PROFILE PAGE DESIGN */
 .bottom-nav{
  position:fixed;bottom:12px;left:20px;right:20px;height:72px;
  padding:6px 3px;background:rgba(255,255,255,.80);
@@ -135,12 +147,14 @@ header{
 .nav-item{
  flex:1;height:100%;display:flex;flex-direction:column;
  align-items:center;justify-content:center;gap:4px;
- color:#777;font-size:10px;font-weight:700;cursor:pointer
+ color:#777;font-size:10px;font-weight:700;cursor:pointer;
+ text-decoration:none;min-width:0
 }
 .nav-icon{
  width:36px;height:36px;display:flex;align-items:center;
  justify-content:center;border-radius:50%;background:#ffffffa8;
- border:1px solid rgba(213,168,62,.2);transition:.25s
+ border:1px solid rgba(213,168,62,.2);transition:.25s;overflow:hidden;
+ flex-shrink:0
 }
 .nav-icon svg{
  width:21px;height:21px;stroke:currentColor;fill:none;
@@ -151,6 +165,20 @@ header{
  background:linear-gradient(135deg,#b88927,#edc65f);
  color:#111;border-color:#d5a83e;box-shadow:0 4px 12px #0003;
  transform:translateY(-3px)
+}
+
+/* STUDENT PROFILE DP IN NAV */
+.nav-profile-photo{
+ width:100%;height:100%;display:block;object-fit:cover;
+ border-radius:50%;border:2px solid #d5a83e
+}
+.nav-profile-fallback{
+ width:100%;height:100%;display:flex;align-items:center;
+ justify-content:center;font-size:19px;font-weight:900;
+ color:#111;background:#fff7e5;border-radius:50%
+}
+.nav-item.active .nav-profile-photo{
+ border-color:#fff
 }
 
 /* MENU */
@@ -270,6 +298,7 @@ body.dark-mode .nav-item.active .nav-icon{
  background:linear-gradient(135deg,#b88927,#edc65f);
  color:#111;border-color:#e3b94f
 }
+body.dark-mode .nav-profile-fallback{background:#292315;color:#f5d477}
 body.dark-mode .side-menu{background:rgba(17,17,17,.98);color:#fff;box-shadow:8px 0 30px #0009}
 body.dark-mode .menu-header{border-bottom-color:#333}
 body.dark-mode .menu-brand{color:#fff}
@@ -473,35 +502,85 @@ body.dark-mode .menu-footer{color:#777}
  </div>
 </main>
 
+<!-- SAME 5-ITEM BOTTOM NAVIGATION -->
 <nav class="bottom-nav">
  <div class="nav-item active" onclick="openPage('Home',this)">
-  <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-7h6v7"/></svg></span>Home
+  <span class="nav-icon">
+   <svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-7h6v7"/></svg>
+  </span>
+  Home
  </div>
+
  <div class="nav-item" onclick="window.location.href='my-course.html'">
-  <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20"/><path d="M8 6h8M8 9h7"/></svg></span>My Course
+  <span class="nav-icon">
+   <svg viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20"/><path d="M8 6h8M8 9h7"/></svg>
+  </span>
+  My Course
  </div>
+
  <div class="nav-item" onclick="window.location.href='chat.html'">
-  <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.4L3 21l1.2-4.3A8.5 8.5 0 1 1 21 11.5z"/><path d="M8 10h8M8 14h5"/></svg></span>Chat
+  <span class="nav-icon">
+   <svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.4L3 21l1.2-4.3A8.5 8.5 0 1 1 21 11.5z"/><path d="M8 10h8M8 14h5"/></svg>
+  </span>
+  Chat
  </div>
+
  <div class="nav-item" onclick="window.location.href='download.html'">
-  <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19v2h16v-2"/></svg></span>Download
+  <span class="nav-icon">
+   <svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19v2h16v-2"/></svg>
+  </span>
+  Download
  </div>
+
  <div class="nav-item" onclick="window.location.href='profile.html'">
-  <span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Profile
+  <span class="nav-icon" id="navProfileIcon">
+   <img
+    id="navProfilePhoto"
+    class="nav-profile-photo"
+    src="https://i.postimg.cc/653tLFrq/file-000000008a3892118ca921ebaac9f63d.png"
+    alt="Student Profile"
+   >
+  </span>
+  Profile
  </div>
 </nav>
 
 <script>
-/* LOAD STUDENT NAME */
-try{
- const savedUser=JSON.parse(localStorage.getItem("sa_auth_user")||"null");
- const studentName=document.getElementById("studentName");
- if(studentName){
-  studentName.textContent=savedUser?.name||"Student";
+/* DEFAULT LOGO */
+const DEFAULT_PROFILE_IMAGE =
+ "https://i.postimg.cc/653tLFrq/file-000000008a3892118ca921ebaac9f63d.png";
+
+/* LOAD STUDENT DETAILS AND PROFILE PHOTO */
+function loadStudentDetails(){
+ try{
+  const savedUser=JSON.parse(localStorage.getItem("sa_auth_user")||"null");
+  const studentName=document.getElementById("studentName");
+  const profilePhoto=document.getElementById("navProfilePhoto");
+
+  if(studentName){
+   studentName.textContent=savedUser?.name||"Student";
+  }
+
+  if(profilePhoto){
+   const photo=savedUser?.profilePhoto;
+
+   profilePhoto.onerror=function(){
+    this.onerror=null;
+    this.src=DEFAULT_PROFILE_IMAGE;
+   };
+
+   profilePhoto.src=
+    typeof photo==="string" && photo.startsWith("data:image/")
+      ? photo
+      : DEFAULT_PROFILE_IMAGE;
+  }
+ }catch(error){
+  const profilePhoto=document.getElementById("navProfilePhoto");
+  if(profilePhoto)profilePhoto.src=DEFAULT_PROFILE_IMAGE;
  }
-}catch(error){
- document.getElementById("studentName").textContent="Student";
 }
+
+loadStudentDetails();
 
 /* COURSE IMAGE LINKS */
 const courseImages={
@@ -581,8 +660,10 @@ try{
 
 window.addEventListener("storage",function(e){
  if(e.key==="selectionAstraTheme")applyTheme(e.newValue==="dark");
+ if(e.key==="sa_auth_user")loadStudentDetails();
 });
 
+/* SHARE APP */
 function shareApp(){
  const shareData={
   title:"SELECTION ASTRA",
@@ -611,6 +692,7 @@ function signOut(){
  }
 }
 
+/* PAGE NAVIGATION */
 function openPage(page,element){
  if(element){
   document.querySelectorAll(".nav-item").forEach(item=>item.classList.remove("active"));
