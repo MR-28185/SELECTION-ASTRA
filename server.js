@@ -121,6 +121,12 @@ const userSchema = new mongoose.Schema({
     default: ""
   }
 
+  profilePhoto: {
+    type: String,
+    default: "",
+    maxlength: 600000
+  },
+
 }, { timestamps: true });
 
 
@@ -384,6 +390,7 @@ function publicUser(user) {
     pinCode: user.pinCode,
     emailVerified: user.emailVerified,
     selectedExam: user.selectedExam,
+    profilePhoto: user.profilePhoto || "",
     role: user.role
   };
 }
@@ -808,6 +815,43 @@ app.patch(
   })
 );
 
+
+/* =========================
+   UPDATE PROFILE PHOTO
+========================= */
+
+app.patch(
+  "/api/profile/photo",
+  requireAuth,
+  asyncRoute(async (req, res) => {
+
+    const photo = req.body.profilePhoto;
+
+    if (
+      typeof photo !== "string" ||
+      !/^data:image\/(jpeg|png|webp);base64,/.test(photo)
+    ) {
+      return res.status(400).json({
+        error: "Invalid profile photo."
+      });
+    }
+
+    if (photo.length > 600000) {
+      return res.status(413).json({
+        error: "Photo is too large. Please select a smaller image."
+      });
+    }
+
+    req.user.profilePhoto = photo;
+
+    await req.user.save();
+
+    res.json({
+      success: true,
+      user: publicUser(req.user)
+    });
+  })
+);
 
 /* =========================
    COURSES
