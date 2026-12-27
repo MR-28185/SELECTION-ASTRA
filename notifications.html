@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<title>Notifications | SELECTION ASTRA</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+:root{
+ --bg:#f6f7fb;--card:#fff;--text:#171717;
+ --muted:#777;--gold:#c99b36;--border:#eadcb8;
+}
+body{background:var(--bg);color:var(--text);padding-bottom:110px;transition:.25s}
+body.dark-mode{--bg:#101010;--card:#1c1c1c;--text:#f5f5f5;--muted:#aaa;--border:#55451f}
+.container{max-width:650px;margin:auto;padding:18px}
+
+.header{display:flex;align-items:center;gap:14px;margin-bottom:23px}
+.back{
+ text-decoration:none;color:var(--text);font-size:13px;font-weight:700;
+ padding:10px 14px;border:1px solid var(--border);border-radius:13px;
+ background:#ffffff99;backdrop-filter:blur(15px);
+}
+body.dark-mode .back{background:#292929;color:white}
+.heading{font-size:19px;font-weight:900}
+.subheading{font-size:11px;color:var(--muted);margin-top:5px}
+
+.summary{
+ background:linear-gradient(135deg,#171717,#393126);
+ color:white;border:1px solid #b88927;border-radius:21px;
+ padding:21px;margin-bottom:21px;
+}
+.summary-top{display:flex;justify-content:space-between;align-items:center}
+.summary h2{font-size:19px}
+.summary p{font-size:12px;color:#ddd;margin-top:7px}
+.bell{font-size:29px}
+.summary-count{font-size:30px;font-weight:900;color:#edc65f;margin-top:12px}
+
+.filter{
+ display:flex;gap:9px;overflow-x:auto;padding:2px 0 13px;
+ scrollbar-width:none;
+}
+.filter button{
+ flex-shrink:0;border:1px solid var(--border);
+ background:var(--card);color:var(--text);
+ padding:10px 15px;border-radius:20px;font-size:12px;font-weight:700;
+ cursor:pointer;
+}
+.filter button.active{
+ background:linear-gradient(135deg,#b88927,#edc65f);
+ color:#171717;border-color:#d5a83e;
+}
+.section-row{display:flex;justify-content:space-between;align-items:center;margin:15px 0 12px}
+.section-row h3{font-size:15px}
+.mark-btn{border:0;background:none;color:var(--gold);font-size:11px;font-weight:800;cursor:pointer}
+
+.notification{
+ display:flex;gap:12px;padding:15px;margin-bottom:11px;
+ background:var(--card);border:1px solid var(--border);
+ border-radius:17px;position:relative;cursor:pointer;
+}
+.notification.unread{border-left:4px solid var(--gold)}
+.notify-icon{
+ width:43px;height:43px;flex-shrink:0;border-radius:14px;
+ display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(135deg,#f8edcf,#e8d19a);font-size:20px;
+}
+body.dark-mode .notify-icon{background:#3a301d}
+.notify-content{flex:1;min-width:0}
+.notify-content h4{font-size:13px;margin:2px 0 6px}
+.notify-content p{font-size:12px;line-height:1.5;color:var(--muted)}
+.notify-time{font-size:10px;color:var(--muted);display:block;margin-top:9px}
+.unread-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);margin-top:5px;flex-shrink:0}
+.empty{
+ display:none;text-align:center;padding:40px 15px;
+ background:var(--card);border:1px solid var(--border);
+ border-radius:18px;color:var(--muted);
+}
+.empty div{font-size:35px;margin-bottom:10px}
+.empty h3{font-size:15px;color:var(--text);margin-bottom:7px}
+.empty p{font-size:12px}
+.clear-btn{
+ width:100%;padding:13px;border:1px solid #d88b8b;
+ background:#fff0f0;color:#a52a2a;border-radius:14px;
+ font-weight:800;font-size:12px;margin-top:18px;cursor:pointer;
+}
+body.dark-mode .clear-btn{background:#351d1d;color:#ffaaaa}
+
+.bottom-nav{
+ position:fixed;bottom:12px;left:20px;right:20px;height:72px;
+ padding:6px 3px;background:rgba(255,255,255,.80);
+ backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+ border:1px solid rgba(213,168,62,.5);border-radius:23px;
+ box-shadow:0 8px 28px rgba(0,0,0,.12),inset 0 1px 1px #fff;
+ display:flex;justify-content:space-around;align-items:center;z-index:20
+}
+.nav-item{
+ flex:1;height:100%;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;gap:4px;
+ color:#777;font-size:10px;font-weight:700;text-decoration:none
+}
+.nav-icon{
+ width:36px;height:36px;display:flex;align-items:center;
+ justify-content:center;border-radius:50%;background:#ffffffa8;
+ border:1px solid rgba(213,168,62,.2);transition:.25s
+}
+.nav-icon svg{
+ width:21px;height:21px;stroke:currentColor;fill:none;
+ stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round
+}
+.nav-item.active{color:#111;font-weight:800}
+.nav-item.active .nav-icon{
+ background:linear-gradient(135deg,#b88927,#edc65f);
+ color:#111;border-color:#d5a83e;
+ box-shadow:0 4px 12px #0003;transform:translateY(-3px)
+}
+body.dark-mode .bottom-nav{
+ background:rgba(25,25,25,.91);border-color:#66501e;
+ box-shadow:0 8px 28px #0009,inset 0 1px 1px #ffffff12
+}
+body.dark-mode .nav-item{color:#999}
+body.dark-mode .nav-item.active{color:#fff}
+body.dark-mode .nav-icon{background:#292929;border-color:#66501e}
+body.dark-mode .nav-item.active .nav-icon{
+ background:linear-gradient(135deg,#b88927,#edc65f);
+ color:#111;border-color:#e3b94f
+}
+.toast{
+ position:fixed;bottom:100px;left:50%;transform:translateX(-50%);
+ background:#222;color:#fff;padding:11px 18px;border-radius:12px;
+ font-size:12px;display:none;z-index:50;white-space:nowrap
+}
+@media(min-width:600px){
+ .container{max-width:650px;margin:auto}
+ .bottom-nav{
+  max-width:610px;left:50%;right:auto;width:calc(100% - 40px);
+  transform:translateX(-50%)
+ }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+ <header class="header">
+  <a href="index.html" class="back">&lt; Back</a>
+  <div>
+   <div class="heading">Notifications</div>
+   <div class="subheading">Updates & Announcements</div>
+  </div>
+ </header>
+
+ <section class="summary">
+  <div class="summary-top">
+   <div>
+    <h2>Notification Centre</h2>
+    <p>आपके सभी जरूरी अपडेट एक जगह</p>
+   </div>
+   <div class="bell">🔔</div>
+  </div>
+  <div class="summary-count" id="unreadCount">03</div>
+  <p>Unread Notifications</p>
+ </section>
+
+ <div class="filter" id="filters">
+  <button class="active" data-filter="all">All</button>
+  <button data-filter="unread">Unread</button>
+  <button data-filter="course">Courses</button>
+  <button data-filter="test">Tests</button>
+  <button data-filter="announcement">Updates</button>
+ </div>
+
+ <div class="section-row">
+  <h3>Recent Notifications</h3>
+  <button class="mark-btn" onclick="markAllRead()">Mark all as read</button>
+ </div>
+
+ <div id="notificationList"></div>
+
+ <div class="empty" id="emptyState">
+  <div>🔔</div>
+  <h3>No Notifications</h3>
+  <p>अभी इस category में कोई notification नहीं है।</p>
+ </div>
+
+ <button class="clear-btn" onclick="clearNotifications()">Clear All Notifications</button>
+
+</div>
+
+<nav class="bottom-nav">
+ <a class="nav-item" href="index.html">
+  <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7"/><path d="M5 9v12h14V9"/><path d="M9 21v-7h6v7"/></svg></span>
+  Home
+ </a>
+ <a class="nav-item" href="my-course.html">
+  <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20"/><path d="M8 6h8M8 9h7"/></svg></span>
+  My Course
+ </a>
+ <a class="nav-item" href="chat.html">
+  <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.4L3 21l1.2-4.3A8.5 8.5 0 1 1 21 11.5z"/><path d="M8 10h8M8 14h5"/></svg></span>
+  Chat
+ </a>
+ <a class="nav-item" href="download.html">
+  <span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 19v2h16v-2"/></svg></span>
+  Download
+ </a>
+ <a class="nav-item" href="profile.html">
+  <span class="nav-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+  Profile
+ </a>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const theme=localStorage.getItem("selectionAstraTheme");
+if(theme==="dark")document.body.classList.add("dark-mode");
+
+window.addEventListener("storage",function(e){
+ if(e.key==="selectionAstraTheme"){
+  document.body.classList.toggle("dark-mode",e.newValue==="dark");
+ }
+});
+
+const defaultNotifications=[
+ {
+  id:1,type:"announcement",icon:"📢",
+  title:"Welcome to SELECTION ASTRA",
+  message:"SELECTION ASTRA में आपका स्वागत है। अपनी तैयारी को बेहतर बनाते रहें।",
+  time:"Just now",read:false
+ },
+ {
+  id:2,type:"course",icon:"📚",
+  title:"New Course Update",
+  message:"आपके लिए Reasoning Complete Course उपलब्ध है। My Course में जाकर देखें।",
+  time:"Today",read:false
+ },
+ {
+  id:3,type:"test",icon:"📝",
+  title:"Test Series Update",
+  message:"Railway, SSC GD और General Practice के demo tests उपलब्ध हैं।",
+  time:"Today",read:false
+ }
+];
+
+let notifications=JSON.parse(localStorage.getItem("selectionAstraNotifications")||"null")||defaultNotifications;
+let currentFilter="all";
+
+function saveData(){
+ localStorage.setItem("selectionAstraNotifications",JSON.stringify(notifications));
+}
+
+function render(){
+ const list=document.getElementById("notificationList");
+ list.innerHTML="";
+
+ let unread=notifications.filter(n=>!n.read).length;
+ document.getElementById("unreadCount").textContent=String(unread).padStart(2,"0");
+
+ let filtered=notifications.filter(n=>{
+  if(currentFilter==="all")return true;
+  if(currentFilter==="unread")return !n.read;
+  return n.type===currentFilter;
+ });
+
+ document.getElementById("emptyState").style.display=filtered.length?"none":"block";
+
+ filtered.forEach(n=>{
+  const item=document.createElement("div");
+  item.className="notification"+(n.read?"":" unread");
+
+  const icon=document.createElement("div");
+  icon.className="notify-icon";
+  icon.textContent=n.icon;
+
+  const content=document.createElement("div");
+  content.className="notify-content";
+
+  const title=document.createElement("h4");
+  title.textContent=n.title;
+
+  const message=document.createElement("p");
+  message.textContent=n.message;
+
+  const time=document.createElement("span");
+  time.className="notify-time";
+  time.textContent=n.time;
+
+  content.append(title,message,time);
+
+  item.append(icon,content);
+
+  if(!n.read){
+   const dot=document.createElement("span");
+   dot.className="unread-dot";
+   item.append(dot);
+  }
+
+  item.addEventListener("click",()=>markRead(n.id));
+  list.append(item);
+ });
+}
+
+function markRead(id){
+ notifications=notifications.map(n=>n.id===id?{...n,read:true}:n);
+ saveData();
+ render();
+}
+
+function markAllRead(){
+ notifications=notifications.map(n=>({...n,read:true}));
+ saveData();
+ render();
+ showToast("सभी notifications पढ़ लिए गए।");
+}
+
+function clearNotifications(){
+ if(!notifications.length){
+  showToast("कोई notification नहीं है।");
+  return;
+ }
+ if(confirm("क्या आप सभी notifications हटाना चाहते हैं?")){
+  notifications=[];
+  saveData();
+  render();
+  showToast("सभी notifications हटाए गए।");
+ }
+}
+
+document.querySelectorAll("#filters button").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll("#filters button").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  currentFilter=button.dataset.filter;
+  render();
+ });
+});
+
+function showToast(message){
+ const toast=document.getElementById("toast");
+ toast.textContent=message;
+ toast.style.display="block";
+ setTimeout(()=>toast.style.display="none",2200);
+}
+
+render();
+</script>
+</body>
+</html>
