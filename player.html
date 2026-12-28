@@ -4,107 +4,131 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b1220">
-<title>Video Learning | SELECTION ASTRA</title>
+<title>Learning Room | SELECTION ASTRA</title>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 
 :root{
- --bg:#f4f6fa;
- --card:#fff;
- --text:#172235;
- --muted:#788397;
- --line:#e5e9f0;
+ --bg:#f2f4f8;
+ --surface:#fff;
+ --surface2:#f7f8fb;
+ --text:#172238;
+ --muted:#8390a4;
+ --line:#e8ecf2;
  --navy:#0b1220;
- --gold:#e6bd60;
- --gold2:#bd8b2e;
- --soft:#fff7e5;
+ --gold:#e7bd62;
+ --gold-dark:#b98b36;
+ --green:#1c9c72;
+ --shadow:0 8px 28px rgba(17,31,54,.06);
+}
+
+body.dark-mode{
+ --bg:#080e19;
+ --surface:#111b2b;
+ --surface2:#172337;
+ --text:#f2f5fa;
+ --muted:#9aa9bd;
+ --line:#29364b;
+ --navy:#080e19;
+ --shadow:0 8px 28px rgba(0,0,0,.18);
 }
 
 body{
  background:var(--bg);
  color:var(--text);
- font-family:Arial,sans-serif;
- padding-bottom:40px;
+ font-family:Inter,Arial,sans-serif;
+ padding-bottom:90px;
 }
 
-body.dark-mode{
- --bg:#080e19;
- --card:#111b2b;
- --text:#f3f5fa;
- --muted:#9ba8bb;
- --line:#263449;
- --navy:#080e19;
- --soft:#292315;
-}
+button,a{font:inherit}
+button{cursor:pointer}
+a{text-decoration:none;color:inherit}
 
-header{
- height:65px;
+.topbar{
+ height:64px;
  background:var(--navy);
- border-bottom:1px solid #b98d3d;
+ border-bottom:1px solid #a9853c;
  display:flex;
  align-items:center;
- padding:0 15px;
+ padding:0 17px;
  gap:13px;
  position:sticky;
  top:0;
- z-index:10;
+ z-index:30;
 }
 
 .back{
- width:38px;
- height:38px;
+ width:37px;
+ height:37px;
  display:grid;
  place-items:center;
- border:1px solid #ffffff30;
- border-radius:11px;
  color:var(--gold);
+ border:1px solid #ffffff25;
+ border-radius:11px;
  font-size:24px;
- text-decoration:none;
 }
 
-.logo{
- color:white;
- font-size:15px;
+.brand{
+ color:#fff;
  font-weight:900;
+ font-size:15px;
  letter-spacing:1px;
 }
+.brand span{color:var(--gold)}
 
-.logo span{color:var(--gold)}
-
-.header-label{
+.live-label{
  margin-left:auto;
- color:#e7cf98;
+ display:flex;
+ align-items:center;
+ gap:6px;
  font-size:9px;
+ font-weight:800;
  letter-spacing:1px;
+ color:#e8d5a9;
+}
+.live-dot{
+ width:7px;height:7px;
+ border-radius:50%;
+ background:#39c98c;
+ box-shadow:0 0 10px #39c98c;
 }
 
-.container{
- max-width:850px;
+.page{
+ max-width:1100px;
  margin:auto;
- padding:17px 14px;
+ padding:17px 15px 30px;
 }
 
-.breadcrumb{
- color:var(--muted);
+.crumb{
  font-size:10px;
- margin:3px 0 15px;
+ color:var(--muted);
+ margin-bottom:14px;
+ letter-spacing:.4px;
 }
 
-.video-box{
+.layout{
+ display:grid;
+ grid-template-columns:minmax(0,1fr) 320px;
+ gap:17px;
+ align-items:start;
+}
+
+.main-column{min-width:0}
+
+.video-frame{
+ position:relative;
  width:100%;
  aspect-ratio:16/9;
- background:#000;
- border-radius:16px;
+ background:#02050a;
+ border-radius:17px;
  overflow:hidden;
- display:grid;
- place-items:center;
- border:1px solid #29354a;
- box-shadow:0 12px 30px #00000015;
+ border:1px solid #25334a;
+ box-shadow:0 15px 35px #00000015;
 }
 
-.video-box iframe,
-.video-box video{
+.video-frame iframe,
+.video-frame video{
  width:100%;
  height:100%;
  border:0;
@@ -112,177 +136,335 @@ header{
  background:#000;
 }
 
-.video-placeholder{
- color:#ddd;
+.video-empty{
+ width:100%;
+ height:100%;
+ display:grid;
+ place-items:center;
  text-align:center;
+ color:#fff;
  padding:20px;
- font-size:13px;
- line-height:1.8;
+ background:
+ radial-gradient(circle at center,#1d304b,#080e19 70%);
 }
 
-.video-placeholder strong{
- display:block;
- font-size:38px;
+.video-empty-icon{
+ width:65px;height:65px;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ background:#ffffff12;
+ border:1px solid #e7bd6260;
  color:var(--gold);
- margin-bottom:10px;
+ font-size:26px;
+ margin:0 auto 13px;
 }
 
-.video-details{
- background:var(--card);
- border:1px solid var(--line);
- border-radius:15px;
- padding:17px;
- margin-top:15px;
+.video-empty p{
+ font-size:12px;
+ color:#b7c1d1;
+ line-height:1.7;
 }
 
-.lesson-label{
- color:var(--gold2);
+.video-meta{
+ padding:17px 2px 16px;
+}
+
+.module-tag{
+ color:var(--gold-dark);
  font-size:9px;
  font-weight:900;
  letter-spacing:1.5px;
 }
 
-.video-details h1{
- font-size:20px;
- margin:9px 0;
+.video-meta h1{
+ font-size:21px;
  line-height:1.4;
+ margin:8px 0;
  overflow-wrap:anywhere;
 }
 
-.description{
+.video-description{
  font-size:12px;
- line-height:1.8;
  color:var(--muted);
+ line-height:1.8;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
 }
 
-.actions{
+.resource-row{
  display:flex;
- gap:10px;
+ gap:9px;
  flex-wrap:wrap;
- margin-top:16px;
+ margin-top:15px;
 }
 
-.action-btn{
+.resource-btn{
  display:inline-flex;
  align-items:center;
  justify-content:center;
  gap:7px;
- text-decoration:none;
- border:1px solid var(--line);
- background:var(--card);
- color:var(--text);
  padding:11px 14px;
+ border:1px solid var(--line);
  border-radius:10px;
- font-size:11px;
- font-weight:bold;
- cursor:pointer;
+ background:var(--surface);
+ color:var(--text);
+ font-size:10px;
+ font-weight:800;
 }
 
-.action-btn.gold{
- background:linear-gradient(135deg,#eac76f,#c99a3c);
+.resource-btn.primary{
  color:#172033;
+ background:linear-gradient(130deg,#f1d184,#c99a3c);
  border:0;
 }
 
-.section-title{
- font-size:17px;
+.panel{
+ background:var(--surface);
+ border:1px solid var(--line);
+ border-radius:16px;
+ overflow:hidden;
+ box-shadow:var(--shadow);
+}
+
+.panel-heading{
+ padding:16px;
+ border-bottom:1px solid var(--line);
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+}
+
+.panel-heading h2{
+ font-size:14px;
  font-weight:900;
- margin:27px 0 7px;
 }
 
-.section-sub{
- font-size:11px;
+.panel-heading small{
+ font-size:9px;
  color:var(--muted);
- margin-bottom:14px;
- line-height:1.6;
 }
 
-.comment-card{
- background:var(--card);
+.lesson-count{
+ background:var(--surface2);
+ border:1px solid var(--line);
+ padding:6px 9px;
+ border-radius:20px;
+ color:var(--gold-dark);
+ font-size:9px;
+ font-weight:900;
+ white-space:nowrap;
+}
+
+.lesson-list{
+ max-height:570px;
+ overflow-y:auto;
+ padding:8px;
+}
+
+.lesson-item{
+ width:100%;
+ border:1px solid transparent;
+ background:transparent;
+ border-radius:12px;
+ display:flex;
+ gap:11px;
+ align-items:center;
+ padding:12px 10px;
+ text-align:left;
+ color:var(--text);
+ margin-bottom:5px;
+}
+
+.lesson-item.active{
+ background:var(--surface2);
+ border-color:#d8b45b80;
+}
+
+.lesson-num{
+ width:36px;height:36px;
+ flex-shrink:0;
+ border-radius:10px;
+ display:grid;
+ place-items:center;
+ background:var(--surface2);
+ border:1px solid var(--line);
+ font-size:11px;
+ font-weight:900;
+ color:var(--muted);
+}
+
+.lesson-item.active .lesson-num{
+ background:linear-gradient(135deg,#f0d083,#c99a3c);
+ color:#182238;
+ border:0;
+}
+
+.lesson-info{min-width:0;flex:1}
+.lesson-info strong{
+ display:block;
+ font-size:11px;
+ line-height:1.5;
+ overflow-wrap:anywhere;
+}
+.lesson-info small{
+ display:block;
+ font-size:9px;
+ color:var(--muted);
+ margin-top:5px;
+}
+.lesson-arrow{
+ color:var(--gold-dark);
+ font-size:14px;
+}
+
+.tabs{
+ display:flex;
+ gap:5px;
+ padding:6px;
+ background:var(--surface);
+ border:1px solid var(--line);
+ border-radius:13px;
+ margin:23px 0 14px;
+}
+
+.tab{
+ flex:1;
+ min-width:0;
+ border:0;
+ background:transparent;
+ color:var(--muted);
+ border-radius:9px;
+ padding:12px 7px;
+ font-size:11px;
+ font-weight:800;
+}
+
+.tab.active{
+ color:#172238;
+ background:linear-gradient(130deg,#f1d184,#c99a3c);
+}
+
+.tab-content{
+ display:none;
+}
+.tab-content.active{display:block}
+
+.content-card{
+ background:var(--surface);
  border:1px solid var(--line);
  border-radius:15px;
- padding:16px;
+ padding:18px;
+ box-shadow:var(--shadow);
 }
 
-.comment-card textarea{
- width:100%;
- min-height:105px;
- resize:vertical;
+.content-card h2{
+ font-size:16px;
+ margin-bottom:12px;
+}
+
+.content-card p{
+ font-size:12px;
+ color:var(--muted);
+ line-height:1.9;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+
+.info-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:9px;
+ margin-top:17px;
+}
+
+.info-box{
+ background:var(--surface2);
  border:1px solid var(--line);
+ border-radius:11px;
+ padding:12px 9px;
+}
+.info-box small{
+ display:block;
+ font-size:9px;
+ color:var(--muted);
+ margin-bottom:6px;
+}
+.info-box strong{
+ font-size:12px;
+ overflow-wrap:anywhere;
+}
+
+.doubt-notice{
+ background:var(--surface2);
+ border:1px solid var(--line);
+ border-radius:11px;
+ padding:12px;
+ color:var(--muted);
+ font-size:11px;
+ line-height:1.8;
+ margin-bottom:14px;
+}
+
+textarea{
+ width:100%;
+ min-height:115px;
+ padding:14px;
  background:var(--bg);
+ border:1px solid var(--line);
  color:var(--text);
- border-radius:10px;
- padding:13px;
- font-size:13px;
+ border-radius:11px;
+ resize:vertical;
  outline:none;
+ font-size:13px;
  font-family:Arial,sans-serif;
 }
+textarea:focus{border-color:var(--gold)}
 
-.comment-card textarea:focus{
- border-color:var(--gold);
-}
-
-.comment-bottom{
+.doubt-bottom{
  display:flex;
- align-items:center;
  justify-content:space-between;
+ align-items:center;
  gap:10px;
  margin-top:12px;
 }
 
-.char-count{
- color:var(--muted);
+.counter{
  font-size:10px;
+ color:var(--muted);
 }
 
-.submit-btn{
- background:linear-gradient(135deg,#eac76f,#c99a3c);
+.send-btn{
  border:0;
+ background:linear-gradient(130deg,#f1d184,#c99a3c);
+ color:#172238;
  border-radius:9px;
- padding:12px 17px;
- color:#172033;
+ padding:12px 16px;
+ font-size:10px;
  font-weight:900;
- font-size:11px;
- cursor:pointer;
 }
 
-.submit-btn:disabled{
+.send-btn:disabled{
  opacity:.5;
- cursor:not-allowed;
-}
-
-.notice{
- background:var(--soft);
- border:1px solid #d8b45b55;
- border-radius:10px;
- padding:12px;
- font-size:11px;
- color:var(--text);
- line-height:1.7;
- margin-bottom:12px;
 }
 
 .status{
- font-size:11px;
- margin-top:12px;
  color:var(--muted);
- line-height:1.6;
+ font-size:11px;
+ line-height:1.7;
+ margin-top:12px;
 }
 
-.comment-list{
- display:grid;
- gap:11px;
- margin-top:15px;
-}
-
-.comment-item{
- background:var(--card);
- border:1px solid var(--line);
- border-radius:13px;
+.admin-comment{
  padding:14px;
+ background:var(--surface2);
+ border:1px solid var(--line);
+ border-radius:12px;
+ margin-top:10px;
 }
 
-.comment-user{
+.comment-head{
  display:flex;
  align-items:center;
  gap:10px;
@@ -290,12 +472,11 @@ header{
 }
 
 .avatar{
- width:38px;
- height:38px;
+ width:39px;height:39px;
  border-radius:50%;
- background:#172942;
- border:1px solid var(--gold);
  object-fit:cover;
+ background:#1b2c45;
+ border:1px solid var(--gold);
  display:grid;
  place-items:center;
  color:var(--gold);
@@ -303,201 +484,280 @@ header{
  flex-shrink:0;
 }
 
-.user-name{
- font-size:12px;
- font-weight:bold;
+.comment-name{
+ font-size:11px;
+ font-weight:900;
 }
-
 .comment-date{
  font-size:9px;
  color:var(--muted);
  margin-top:4px;
 }
-
-.comment-message{
+.comment-text{
  font-size:12px;
  line-height:1.8;
  white-space:pre-wrap;
  overflow-wrap:anywhere;
 }
 
-.lock-box{
- background:var(--card);
+.state{
+ text-align:center;
+ color:var(--muted);
+ background:var(--surface2);
+ border:1px dashed var(--line);
+ border-radius:12px;
+ padding:25px 13px;
+ font-size:12px;
+ line-height:1.8;
+}
+
+.locked{
+ background:var(--surface);
  border:1px solid var(--gold);
  border-radius:17px;
- padding:30px 18px;
+ padding:32px 18px;
  text-align:center;
 }
 
-.lock-icon{
- font-size:40px;
- margin-bottom:12px;
-}
-
-.lock-box h2{
- font-size:19px;
- margin-bottom:9px;
-}
-
-.lock-box p{
- color:var(--muted);
+.locked .lock-icon{font-size:37px}
+.locked h2{font-size:19px;margin:12px 0}
+.locked p{
  font-size:12px;
+ color:var(--muted);
  line-height:1.8;
 }
 
-.state{
- background:var(--card);
- border:1px solid var(--line);
- border-radius:13px;
- padding:25px 15px;
- text-align:center;
- color:var(--muted);
- font-size:12px;
- line-height:1.8;
+.bottom-nav{
+ display:none;
 }
 
 .hidden{display:none!important}
 
 .footer{
  text-align:center;
- padding:30px 10px;
  color:var(--muted);
  font-size:10px;
+ padding:25px 0 10px;
  line-height:1.8;
 }
 
-@media(min-width:600px){
- .container{padding:22px}
- .video-details{padding:22px}
+@media(max-width:800px){
+ .layout{grid-template-columns:1fr}
+ .side-column{grid-row:2}
+ .lesson-list{
+  max-height:340px;
+ }
+}
+
+@media(max-width:480px){
+ body{padding-bottom:85px}
+ .page{padding:13px 11px 25px}
+ .video-frame{border-radius:12px}
+ .video-meta h1{font-size:18px}
+ .tabs{margin-top:17px}
+ .tab{font-size:10px;padding:12px 4px}
+ .info-grid{gap:6px}
+ .info-box{padding:10px 7px}
+ .info-box strong{font-size:10px}
+ .bottom-nav{
+  display:flex;
+  position:fixed;
+  bottom:0;left:0;right:0;
+  height:67px;
+  background:var(--surface);
+  border-top:1px solid var(--line);
+  z-index:25;
+  justify-content:space-around;
+  align-items:center;
+  padding-bottom:env(safe-area-inset-bottom);
+ }
+ .bottom-nav button{
+  flex:1;
+  border:0;
+  background:none;
+  color:var(--muted);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+  font-size:9px;
+  font-weight:800;
+ }
+ .bottom-nav button span{font-size:19px}
+ .bottom-nav button.active{color:var(--gold-dark)}
 }
 </style>
 </head>
 
 <body>
 
-<header>
-<a href="javascript:history.back()" class="back">‹</a>
-<div class="logo">SELECTION <span>ASTRA</span></div>
-<div class="header-label">VIDEO CLASSROOM</div>
+<header class="topbar">
+<a class="back" href="course-detail.html" id="backButton">‹</a>
+<div class="brand">SELECTION <span>ASTRA</span></div>
+<div class="live-label">
+ <span class="live-dot"></span>
+ LEARNING ROOM
+</div>
 </header>
 
-<main class="container">
+<main class="page">
 
-<div class="breadcrumb">
-SELECTION ASTRA / VIDEO LEARNING
-</div>
+<div class="crumb">ACADEMY / MY LEARNING / CLASSROOM</div>
 
 <div id="loading" class="state">
-Video Lesson लोड हो रहा है...
+ आपकी Class तैयार हो रही है...
 </div>
 
 <div id="error" class="state hidden"></div>
 
 <div id="locked" class="hidden">
- <div class="lock-box">
+ <div class="locked">
   <div class="lock-icon">🔒</div>
-  <h2>Premium Course Locked</h2>
+  <h2>Premium Class Locked</h2>
   <p id="lockMessage">
-   इस Course को देखने के लिए खरीदारी और Access Verification जरूरी है।
+   इस Course का Access सत्यापित होने के बाद ही वीडियो खुलेगा।
   </p>
  </div>
 </div>
 
 <div id="content" class="hidden">
 
- <div class="video-box" id="videoBox">
-  <div class="video-placeholder">
-   <strong>▶</strong>
-   Video तैयार हो रहा है...
+<div class="layout">
+
+<section class="main-column">
+
+ <div class="video-frame" id="videoFrame">
+  <div class="video-empty">
+   <div>
+    <div class="video-empty-icon">▶</div>
+    <p>आपकी Class यहाँ चलेगी।</p>
+   </div>
   </div>
  </div>
 
- <section class="video-details">
-
-  <div class="lesson-label" id="lessonNumber">
+ <div class="video-meta">
+  <div class="module-tag" id="moduleTag">
    SELECTION ASTRA CLASS
   </div>
 
-  <h1 id="lessonTitle"></h1>
+  <h1 id="lessonTitle">Loading Lesson...</h1>
 
-  <p class="description" id="lessonDescription"></p>
+  <p class="video-description" id="lessonDescription"></p>
 
-  <div class="actions">
-   <a id="pdfButton"
-      class="action-btn gold hidden"
+  <div class="resource-row">
+   <a class="resource-btn primary hidden"
+      id="pdfButton"
       target="_blank"
       rel="noopener">
-      📄 PDF NOTES
+      📄 Study Notes
    </a>
 
-   <a id="youtubeButton"
-      class="action-btn hidden"
+   <a class="resource-btn hidden"
+      id="sourceButton"
       target="_blank"
       rel="noopener">
-      OPEN VIDEO SOURCE ↗
+      ↗ Open Video Source
    </a>
   </div>
+ </div>
 
- </section>
+</section>
 
- <div id="studentSection" class="hidden">
-
-  <div class="section-title">Ask Your Doubt</div>
-
-  <div class="section-sub">
-   अपना सवाल या Doubt Teacher के लिए लिखें।
-  </div>
-
-  <div class="comment-card">
-
-   <div class="notice">
-    🔒 आपका Comment केवल Teacher/Admin देख सकता है।
-    दूसरे Students आपके Comments नहीं देख पाएँगे।
+<aside class="side-column">
+ <div class="panel">
+  <div class="panel-heading">
+   <div>
+    <h2>Course Lessons</h2>
+    <small id="courseSideTitle">Learning Curriculum</small>
    </div>
+   <span class="lesson-count" id="lessonCount">0 LESSONS</span>
+  </div>
+  <div class="lesson-list" id="lessonList"></div>
+ </div>
+</aside>
 
-   <textarea
-    id="commentInput"
+</div>
+
+<div class="tabs">
+ <button class="tab active" data-tab="overview">Overview</button>
+ <button class="tab" data-tab="lessons">Lessons</button>
+ <button class="tab" data-tab="doubts">Doubts</button>
+</div>
+
+<section id="overview" class="tab-content active">
+ <div class="content-card">
+  <h2 id="overviewTitle">About this Course</h2>
+  <p id="overviewDescription"></p>
+
+  <div class="info-grid">
+   <div class="info-box">
+    <small>SUBJECT</small>
+    <strong id="examName">General</strong>
+   </div>
+   <div class="info-box">
+    <small>LESSONS</small>
+    <strong id="overviewCount">0</strong>
+   </div>
+   <div class="info-box">
+    <small>ACCESS</small>
+    <strong id="priceLabel">FREE</strong>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="lessons" class="tab-content">
+ <div class="content-card">
+  <h2>Learning Curriculum</h2>
+  <p>अपनी पढ़ाई जारी रखने के लिए नीचे दिए गए Lessons में से चुनें।</p>
+  <div class="lesson-list" id="mobileLessonList"
+       style="max-height:none;padding:8px 0 0">
+  </div>
+ </div>
+</section>
+
+<section id="doubts" class="tab-content">
+
+ <div class="content-card">
+  <h2 id="doubtHeading">Ask Your Doubt</h2>
+
+  <div class="doubt-notice" id="doubtNotice">
+   आपका सवाल केवल Teacher/Admin देख सकता है।
+   दूसरे Students आपके सवाल नहीं देख सकते।
+  </div>
+
+  <div id="studentDoubt" class="hidden">
+   <textarea id="commentInput"
     maxlength="1000"
-    placeholder="अपना सवाल यहाँ लिखें...">
-   </textarea>
+    placeholder="अपना सवाल या Doubt यहाँ लिखें..."></textarea>
 
-   <div class="comment-bottom">
-    <span class="char-count" id="charCount">0 / 1000</span>
-
-    <button
-     class="submit-btn"
-     id="submitComment"
-     type="button">
-     SEND COMMENT →
+   <div class="doubt-bottom">
+    <span class="counter" id="charCount">0 / 1000</span>
+    <button class="send-btn" id="sendButton">
+     SEND TO TEACHER →
     </button>
    </div>
-
    <div class="status" id="commentStatus"></div>
-
-  </div>
- </div>
-
- <div id="adminSection" class="hidden">
-
-  <div class="section-title">Student Questions</div>
-
-  <div class="section-sub">
-   इस Lesson पर विद्यार्थियों द्वारा भेजे गए Comments।
   </div>
 
-  <div id="adminStatus" class="state">
-   Comments लोड हो रहे हैं...
+  <div id="adminDoubts" class="hidden">
+   <div id="adminStatus" class="state">
+    Student Questions लोड हो रहे हैं...
+   </div>
+   <div id="adminCommentList"></div>
   </div>
 
-  <div id="commentList" class="comment-list"></div>
+  <div id="guestDoubt" class="hidden">
+   <div class="state">
+    Doubt भेजने के लिए Login करें।
+    <br><br>
+    <a href="auth.html" class="resource-btn primary">LOGIN NOW</a>
+   </div>
+  </div>
 
  </div>
 
- <div id="loginNotice" class="notice hidden">
-  Comment भेजने के लिए पहले Login करें।
-  <br>
-  <a href="auth.html">Login / Create Account</a>
- </div>
+</section>
 
 </div>
 
@@ -508,6 +768,18 @@ Learn Today. Lead Tomorrow.
 
 </main>
 
+<nav class="bottom-nav">
+ <button class="active" data-tab="overview">
+  <span>⌂</span>Overview
+ </button>
+ <button data-tab="lessons">
+  <span>▤</span>Lessons
+ </button>
+ <button data-tab="doubts">
+  <span>✉</span>Doubts
+ </button>
+</nav>
+
 <script>
 const API_BASE="https://selection-astra-api.onrender.com";
 
@@ -515,38 +787,22 @@ const params=new URLSearchParams(location.search);
 const courseId=params.get("courseId");
 const lessonId=params.get("lessonId");
 
-const $=id=>document.getElementById(id);
-
 const token=localStorage.getItem("sa_auth_token");
 
-let currentCourse=null;
-let currentLesson=null;
-let currentUser=null;
+const $=id=>document.getElementById(id);
+
+let course=null;
+let lessons=[];
+let currentIndex=-1;
+let isAdmin=false;
+let userAuthenticated=!!token;
 
 function safeUrl(value){
  try{
-  const url=new URL(String(value||""));
-
-  if(
-   url.protocol!=="https:" &&
-   url.protocol!=="http:"
-  )return "";
-
-  return url.href;
-
- }catch(e){
-  return "";
- }
-}
-
-function getUser(){
- try{
-  return JSON.parse(
-   localStorage.getItem("sa_auth_user")||"null"
-  );
- }catch(e){
-  return null;
- }
+  const u=new URL(String(value||""));
+  if(u.protocol!=="https:"&&u.protocol!=="http:")return "";
+  return u.href;
+ }catch(e){return ""}
 }
 
 function showError(message){
@@ -557,35 +813,50 @@ function showError(message){
  $("error").textContent=message;
 }
 
-function getVideoSource(value){
+function switchTab(name){
+ document.querySelectorAll(".tab").forEach(b=>{
+  b.classList.toggle("active",b.dataset.tab===name);
+ });
 
+ document.querySelectorAll(".bottom-nav button").forEach(b=>{
+  b.classList.toggle("active",b.dataset.tab===name);
+ });
+
+ document.querySelectorAll(".tab-content").forEach(s=>{
+  s.classList.toggle("active",s.id===name);
+ });
+}
+
+document.querySelectorAll("[data-tab]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  switchTab(button.dataset.tab);
+ });
+});
+
+function getVideoSource(value){
  const url=safeUrl(value);
  if(!url)return null;
 
  try{
-
   const parsed=new URL(url);
   const host=parsed.hostname.replace(/^www\./,"");
+  let id="";
 
   if(
    host==="youtube.com"||
    host==="m.youtube.com"||
    host==="youtube-nocookie.com"
   ){
-
-   let id=parsed.searchParams.get("v");
+   id=parsed.searchParams.get("v")||"";
 
    if(!id){
-
     const match=parsed.pathname.match(
      /^\/(embed|shorts|live)\/([^/]+)/
     );
-
     if(match)id=match[2];
    }
 
    if(id){
-
     return {
      type:"iframe",
      url:"https://www.youtube-nocookie.com/embed/"+
@@ -595,13 +866,8 @@ function getVideoSource(value){
   }
 
   if(host==="youtu.be"){
-
-   const id=parsed.pathname
-    .split("/")
-    .filter(Boolean)[0];
-
+   id=parsed.pathname.split("/").filter(Boolean)[0]||"";
    if(id){
-
     return {
      type:"iframe",
      url:"https://www.youtube-nocookie.com/embed/"+
@@ -611,14 +877,8 @@ function getVideoSource(value){
   }
 
   if(host==="vimeo.com"||host==="player.vimeo.com"){
-
-   const id=parsed.pathname
-    .split("/")
-    .filter(Boolean)
-    .pop();
-
-   if(id && /^\d+$/.test(id)){
-
+   id=parsed.pathname.split("/").filter(Boolean).pop()||"";
+   if(/^\d+$/.test(id)){
     return {
      type:"iframe",
      url:"https://player.vimeo.com/video/"+id
@@ -626,10 +886,7 @@ function getVideoSource(value){
    }
   }
 
-  return {
-   type:"video",
-   url:url
-  };
+  return {type:"video",url};
 
  }catch(e){
   return null;
@@ -637,93 +894,308 @@ function getVideoSource(value){
 }
 
 function renderVideo(lesson){
-
- const box=$("videoBox");
- box.replaceChildren();
+ const frame=$("videoFrame");
+ frame.replaceChildren();
 
  const source=getVideoSource(lesson.videoUrl);
 
  if(!source){
-
-  const placeholder=document.createElement("div");
-  placeholder.className="video-placeholder";
-
-  const strong=document.createElement("strong");
-  strong.textContent="▶";
-
-  placeholder.append(
-   strong,
-   document.createTextNode(
-    "इस Lesson का Video अभी उपलब्ध नहीं है।"
-   )
-  );
-
-  box.append(placeholder);
+  const empty=document.createElement("div");
+  empty.className="video-empty";
+  empty.textContent="इस Lesson का Video अभी उपलब्ध नहीं है।";
+  frame.append(empty);
   return;
  }
 
  if(source.type==="iframe"){
-
   const iframe=document.createElement("iframe");
-
   iframe.src=source.url;
-  iframe.title=lesson.title||"SELECTION ASTRA Video";
-
+  iframe.title=lesson.title||"Course Video";
   iframe.allow=
    "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-
   iframe.allowFullscreen=true;
   iframe.referrerPolicy="strict-origin-when-cross-origin";
+  frame.append(iframe);
 
-  box.append(iframe);
-
-  $("youtubeButton").href=safeUrl(lesson.videoUrl);
-  $("youtubeButton").classList.remove("hidden");
+  $("sourceButton").href=safeUrl(lesson.videoUrl);
+  $("sourceButton").classList.remove("hidden");
 
  }else{
-
   const video=document.createElement("video");
-
   video.controls=true;
   video.playsInline=true;
   video.preload="metadata";
   video.src=source.url;
-
-  box.append(video);
+  frame.append(video);
  }
+}
+
+function createLessonButton(lesson,index){
+ const button=document.createElement("button");
+ button.type="button";
+ button.className="lesson-item";
+ button.dataset.index=index;
+
+ const number=document.createElement("div");
+ number.className="lesson-num";
+ number.textContent=String(index+1).padStart(2,"0");
+
+ const info=document.createElement("div");
+ info.className="lesson-info";
+
+ const title=document.createElement("strong");
+ title.textContent=lesson.title||"Untitled Lesson";
+
+ const sub=document.createElement("small");
+ sub.textContent=lesson.description||"Video Lesson";
+
+ info.append(title,sub);
+
+ const arrow=document.createElement("span");
+ arrow.className="lesson-arrow";
+ arrow.textContent="›";
+
+ button.append(number,info,arrow);
+
+ button.addEventListener("click",()=>{
+  selectLesson(index,true);
+ });
+
+ return button;
+}
+
+function renderLessonLists(){
+ $("lessonList").replaceChildren();
+ $("mobileLessonList").replaceChildren();
+
+ lessons.forEach((lesson,index)=>{
+  $("lessonList").append(createLessonButton(lesson,index));
+  $("mobileLessonList").append(createLessonButton(lesson,index));
+ });
+
+ updateActiveLesson();
+}
+
+function updateActiveLesson(){
+ document.querySelectorAll(".lesson-item").forEach(button=>{
+  button.classList.toggle(
+   "active",
+   Number(button.dataset.index)===currentIndex
+  );
+ });
 }
 
 function renderPDF(lesson){
-
  const pdf=safeUrl(lesson.pdfUrl);
+
+ $("pdfButton").classList.toggle("hidden",!pdf);
 
  if(pdf){
   $("pdfButton").href=pdf;
-  $("pdfButton").classList.remove("hidden");
  }
 }
 
-function showStudentComments(){
+function selectLesson(index,updateUrl){
+ const lesson=lessons[index];
+ if(!lesson)return;
 
- if(!token){
-  $("loginNotice").classList.remove("hidden");
+ currentIndex=index;
+
+ $("moduleTag").textContent=
+  "LESSON "+String(index+1).padStart(2,"0")+
+  " / "+String(lessons.length).padStart(2,"0");
+
+ $("lessonTitle").textContent=lesson.title||"Untitled Lesson";
+ $("lessonDescription").textContent=lesson.description||"";
+
+ renderVideo(lesson);
+ renderPDF(lesson);
+ updateActiveLesson();
+
+ if(updateUrl&&lesson._id){
+  const url=new URL(location.href);
+  url.searchParams.set("lessonId",lesson._id);
+  history.replaceState({}, "",url.href);
+ }
+
+ loadComments();
+}
+
+function setCourseDetails(){
+ $("courseSideTitle").textContent=course.title||"Course Curriculum";
+ $("lessonCount").textContent=lessons.length+" LESSONS";
+ $("overviewTitle").textContent=course.title||"About this Course";
+ $("overviewDescription").textContent=course.description||"इस Course का विवरण उपलब्ध नहीं है।";
+ $("examName").textContent=course.exam||"General";
+ $("overviewCount").textContent=lessons.length;
+ $("priceLabel").textContent=
+  Number(course.price||0)===0
+  ?"FREE":"PAID";
+}
+
+async function checkAdminAccess(){
+ if(!token)return false;
+
+ try{
+  const response=await fetch(
+   API_BASE+"/api/admin/courses/"+
+   encodeURIComponent(courseId)+
+   "/lessons/"+encodeURIComponent(lessonId)+
+   "/comments",
+   {
+    headers:{
+     "Authorization":"Bearer "+token
+    }
+   }
+  );
+
+  if(response.ok){
+   const data=await response.json();
+   window.initialAdminComments=Array.isArray(data.comments)
+    ?data.comments:[];
+   return true;
+  }
+
+  if(response.status===401){
+   userAuthenticated=false;
+  }
+
+  return false;
+
+ }catch(e){
+  return false;
+ }
+}
+
+function renderAdminComment(comment){
+ const item=document.createElement("article");
+ item.className="admin-comment";
+
+ const head=document.createElement("div");
+ head.className="comment-head";
+
+ const avatar=document.createElement("img");
+ avatar.className="avatar";
+ avatar.alt="Student";
+
+ const name=comment.userId?.name||"Student";
+ const photo=comment.userId?.profilePhoto||"";
+
+ if(
+  photo.startsWith("https://")||
+  photo.startsWith("http://")||
+  photo.startsWith("data:image/")
+ ){
+  avatar.src=photo;
+ }else{
+  avatar.alt=name.charAt(0).toUpperCase();
+ }
+
+ const info=document.createElement("div");
+
+ const userName=document.createElement("div");
+ userName.className="comment-name";
+ userName.textContent=name;
+
+ const date=document.createElement("div");
+ date.className="comment-date";
+
+ const parsedDate=new Date(comment.createdAt);
+ date.textContent=isNaN(parsedDate.getTime())
+  ?""
+  :parsedDate.toLocaleString("en-IN");
+
+ info.append(userName,date);
+ head.append(avatar,info);
+
+ const message=document.createElement("div");
+ message.className="comment-text";
+ message.textContent=comment.message||"";
+
+ item.append(head,message);
+ return item;
+}
+
+async function loadComments(){
+ $("studentDoubt").classList.add("hidden");
+ $("adminDoubts").classList.add("hidden");
+ $("guestDoubt").classList.add("hidden");
+
+ if(isAdmin){
+  $("adminDoubts").classList.remove("hidden");
+  $("doubtHeading").textContent="Student Doubt Inbox";
+  $("doubtNotice").textContent=
+   "केवल Admin/Teacher के लिए। यहाँ विद्यार्थियों के सवाल दिखाई देंगे।";
+
+  await fetchAdminComments();
   return;
  }
 
- $("studentSection").classList.remove("hidden");
+ $("doubtHeading").textContent="Ask Your Doubt";
+ $("doubtNotice").textContent=
+  "आपका सवाल केवल Teacher/Admin देख सकता है। दूसरे Students आपके सवाल नहीं देख सकते।";
+
+ if(userAuthenticated){
+  $("studentDoubt").classList.remove("hidden");
+ }else{
+  $("guestDoubt").classList.remove("hidden");
+ }
+}
+
+async function fetchAdminComments(){
+ $("adminStatus").classList.remove("hidden");
+ $("adminStatus").textContent="Questions लोड हो रहे हैं...";
+ $("adminCommentList").replaceChildren();
+
+ try{
+  const response=await fetch(
+   API_BASE+"/api/admin/courses/"+
+   encodeURIComponent(courseId)+
+   "/lessons/"+encodeURIComponent(lessons[currentIndex]._id)+
+   "/comments",
+   {
+    headers:{
+     "Authorization":"Bearer "+token
+    }
+   }
+  );
+
+  const data=await response.json();
+
+  if(!response.ok){
+   throw new Error(data.error||"Questions Load नहीं हुए।");
+  }
+
+  const comments=Array.isArray(data.comments)
+   ?data.comments:[];
+
+  $("adminStatus").classList.toggle("hidden",comments.length>0);
+
+  if(!comments.length){
+   $("adminStatus").textContent=
+    "अभी इस Lesson पर कोई Student Doubt नहीं आया है।";
+   return;
+  }
+
+  comments.forEach(comment=>{
+   $("adminCommentList").append(
+    renderAdminComment(comment)
+   );
+  });
+
+ }catch(error){
+  $("adminStatus").classList.remove("hidden");
+  $("adminStatus").textContent=error.message;
+ }
 }
 
 async function sendComment(){
-
- const message=$("commentInput").value.trim();
+ const input=$("commentInput");
+ const message=input.value.trim();
+ const button=$("sendButton");
 
  if(!message){
-  $("commentStatus").textContent="पहले अपना Comment लिखें।";
-  return;
- }
-
- if(message.length>1000){
-  $("commentStatus").textContent="Comment बहुत बड़ा है।";
+  $("commentStatus").textContent="पहले अपना सवाल लिखें।";
   return;
  }
 
@@ -732,19 +1204,14 @@ async function sendComment(){
   return;
  }
 
- const button=$("submitComment");
-
  button.disabled=true;
  button.textContent="SENDING...";
 
- $("commentStatus").textContent="Comment भेजा जा रहा है...";
-
  try{
-
   const response=await fetch(
-   API_BASE+
-   "/api/courses/"+encodeURIComponent(courseId)+
-   "/lessons/"+encodeURIComponent(lessonId)+
+   API_BASE+"/api/courses/"+
+   encodeURIComponent(courseId)+
+   "/lessons/"+encodeURIComponent(lessons[currentIndex]._id)+
    "/comments",
    {
     method:"POST",
@@ -762,195 +1229,32 @@ async function sendComment(){
    throw new Error(data.error||"Comment भेजा नहीं जा सका।");
   }
 
-  $("commentInput").value="";
+  input.value="";
   $("charCount").textContent="0 / 1000";
-
   $("commentStatus").textContent=
-   "✓ आपका Comment Teacher को भेज दिया गया है।";
+   "✓ आपका सवाल Teacher को भेज दिया गया है।";
 
  }catch(error){
-
-  $("commentStatus").textContent=
-   error.message||"Network Error.";
-
+  $("commentStatus").textContent=error.message;
  }finally{
-
   button.disabled=false;
-  button.textContent="SEND COMMENT →";
+  button.textContent="SEND TO TEACHER →";
  }
 }
 
-function formatDate(value){
+$("commentInput").addEventListener("input",function(){
+ $("charCount").textContent=this.value.length+" / 1000";
+});
 
- const date=new Date(value);
-
- if(isNaN(date.getTime()))return "";
-
- return date.toLocaleString("en-IN",{
-  dateStyle:"medium",
-  timeStyle:"short"
- });
-}
-
-function addAdminComment(comment){
-
- const item=document.createElement("div");
- item.className="comment-item";
-
- const user=document.createElement("div");
- user.className="comment-user";
-
- const avatar=document.createElement("img");
- avatar.className="avatar";
- avatar.alt="Student";
-
- const name=comment.userId?.name||"Student";
-
- const photo=comment.userId?.profilePhoto||"";
-
- if(
-  photo.startsWith("https://")||
-  photo.startsWith("http://")||
-  photo.startsWith("data:image/")
- ){
-  avatar.src=photo;
- }else{
-  avatar.removeAttribute("src");
-  avatar.alt=name.charAt(0).toUpperCase();
-  avatar.style.display="grid";
- }
-
- const userInfo=document.createElement("div");
-
- const userName=document.createElement("div");
- userName.className="user-name";
- userName.textContent=name;
-
- const date=document.createElement("div");
- date.className="comment-date";
- date.textContent=formatDate(comment.createdAt);
-
- userInfo.append(userName,date);
- user.append(avatar,userInfo);
-
- const message=document.createElement("div");
- message.className="comment-message";
- message.textContent=comment.message||"";
-
- item.append(user,message);
-
- $("commentList").append(item);
-}
-
-async function loadAdminComments(){
-
- $("adminSection").classList.remove("hidden");
-
- try{
-
-  const response=await fetch(
-   API_BASE+
-   "/api/admin/courses/"+encodeURIComponent(courseId)+
-   "/lessons/"+encodeURIComponent(lessonId)+
-   "/comments",
-   {
-    headers:{
-     "Authorization":"Bearer "+token
-    }
-   }
-  );
-
-  const data=await response.json();
-
-  if(!response.ok){
-   throw new Error(data.error||"Comments Load नहीं हुए।");
-  }
-
-  const comments=Array.isArray(data.comments)
-   ?data.comments:[ ];
-
-  $("adminStatus").classList.add("hidden");
-  $("commentList").replaceChildren();
-
-  if(comments.length===0){
-   $("adminStatus").classList.remove("hidden");
-   $("adminStatus").textContent=
-    "अभी इस Lesson पर कोई Comment नहीं आया है।";
-   return;
-  }
-
-  comments.forEach(addAdminComment);
-
- }catch(error){
-
-  $("adminStatus").classList.remove("hidden");
-  $("adminStatus").textContent=
-   error.message||"Comments Load नहीं हुए।";
- }
-}
-
-function renderLesson(course,lesson,index){
-
- currentCourse=course;
- currentLesson=lesson;
-
- $("lessonNumber").textContent=
-  "LESSON "+String(index+1).padStart(2,"0")+
-  " • SELECTION ASTRA";
-
- $("lessonTitle").textContent=
-  lesson.title||"Untitled Lesson";
-
- $("lessonDescription").textContent=
-  lesson.description||"";
-
- renderVideo(lesson);
- renderPDF(lesson);
-
- const isAdmin=currentUser?.role==="admin";
-
- // Paid courses stay locked for students until
- // server-side purchase verification is implemented.
- if(Number(course.price||0)>0 && !isAdmin){
-
-  $("content").classList.add("hidden");
-  $("locked").classList.remove("hidden");
-
-  $("lockMessage").textContent=
-   "यह Premium Course है। Payment और Server Purchase Verification चालू होने के बाद ही इसे खोला जा सकेगा।";
-
-  return;
- }
-
- $("loading").classList.add("hidden");
- $("error").classList.add("hidden");
- $("locked").classList.add("hidden");
- $("content").classList.remove("hidden");
-
- if(isAdmin){
-
-  $("studentSection").classList.add("hidden");
-  $("loginNotice").classList.add("hidden");
-
-  loadAdminComments();
-
- }else{
-
-  showStudentComments();
- }
-}
+$("sendButton").addEventListener("click",sendComment);
 
 async function loadPlayer(){
-
  if(!courseId||!lessonId){
   showError("Course ID या Lesson ID नहीं मिला।");
   return;
  }
 
  try{
-
-  currentUser=getUser();
-
   const response=await fetch(
    API_BASE+"/api/courses/"+encodeURIComponent(courseId)
   );
@@ -961,46 +1265,48 @@ async function loadPlayer(){
    throw new Error(data.error||"Course Load नहीं हुआ।");
   }
 
-  const course=data.course;
+  course=data.course;
 
   if(!course){
    throw new Error("Course नहीं मिला।");
   }
 
-  const lessons=Array.isArray(course.lessons)
-   ?course.lessons:[];
+  lessons=Array.isArray(course.lessons)?course.lessons:[];
 
   const index=lessons.findIndex(
-   item=>String(item._id)===String(lessonId)
+   lesson=>String(lesson._id)===String(lessonId)
   );
 
-  if(index===-1){
+  if(index<0){
    throw new Error("Lesson नहीं मिला।");
   }
 
-  renderLesson(course,lessons[index],index);
+  // Admin status is checked by the protected server API.
+  isAdmin=await checkAdminAccess();
+
+  // Paid access is not enabled until purchase verification exists.
+  if(Number(course.price||0)>0&&!isAdmin){
+   $("loading").classList.add("hidden");
+   $("locked").classList.remove("hidden");
+   $("lockMessage").textContent=
+    "यह Paid Course है। अभी Online Purchase Verification सक्रिय नहीं है। Payment और Access Verification जुड़ने के बाद ही यह Class खुलेगी।";
+   return;
+  }
+
+  setCourseDetails();
+  renderLessonLists();
+
+  $("loading").classList.add("hidden");
+  $("content").classList.remove("hidden");
+
+  selectLesson(index,false);
 
  }catch(error){
-
-  showError(
-   error.message||"Video Load नहीं हुआ।"
-  );
+  showError(error.message||"Network Error. कृपया दोबारा कोशिश करें।");
  }
 }
 
-$("commentInput").addEventListener("input",function(){
-
- $("charCount").textContent=
-  this.value.length+" / 1000";
-});
-
-$("submitComment").addEventListener(
- "click",
- sendComment
-);
-
 (function(){
-
  const theme=localStorage.getItem("selectionAstraTheme");
 
  if(
@@ -1012,9 +1318,7 @@ $("submitComment").addEventListener(
  }
 
  window.addEventListener("storage",function(e){
-
   if(e.key==="selectionAstraTheme"){
-
    document.body.classList.toggle(
     "dark-mode",
     e.newValue==="dark"||
@@ -1023,7 +1327,6 @@ $("submitComment").addEventListener(
    );
   }
  });
-
 })();
 
 loadPlayer();
