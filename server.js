@@ -8,10 +8,11 @@ const helmet = require("helmet");
 const rateLimit = require("express-rate-limit");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
-const nodemailer = require("nodemailer");
 const crypto = require("crypto");
 
 const app = express();
+app.set("trust proxy", 1);
+
 const PORT = Number(process.env.PORT || 3000);
 const JWT_SECRET = process.env.JWT_SECRET;
 const MONGODB_URI = process.env.MONGODB_URI;
@@ -36,7 +37,11 @@ app.use(cors({
       .map(value => value.trim())
       .filter(Boolean);
 
-    if (!origin || allowed.includes(origin) || (!PRODUCTION && allowed.length === 0)) {
+    if (
+      !origin ||
+      allowed.includes(origin) ||
+      (!PRODUCTION && allowed.length === 0)
+    ) {
       return callback(null, true);
     }
 
@@ -57,6 +62,7 @@ const otpLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 5
 });
+
 
 /* =========================
    DATABASE MODELS
@@ -125,7 +131,7 @@ const userSchema = new mongoose.Schema({
     type: String,
     default: "",
     maxlength: 600000
-  },
+  }
 
 }, { timestamps: true });
 
@@ -459,61 +465,6 @@ function requireAdmin(req, res, next) {
 
 
 /* =========================
-   EMAIL SERVICE
-========================= */
-
-async function sendVerificationEmail(email, code) {
-  const {
-    SMTP_HOST,
-    SMTP_PORT,
-    SMTP_USER,
-    SMTP_PASS,
-    SMTP_FROM
-  } = process.env;
-
-  if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS) {
-    throw new Error("Gmail SMTP settings are missing.");
-  }
-
-  const port = Number(SMTP_PORT);
-
-  const transporter = nodemailer.createTransport({
-    host: SMTP_HOST,
-    port,
-    secure: port === 465,
-    auth: {
-      user: SMTP_USER,
-      pass: SMTP_PASS
-    }
-  });
-
-  try {
-    await transporter.sendMail({
-      from: SMTP_FROM || SMTP_USER,
-      to: email,
-      subject: "SELECTION ASTRA - Email Verification",
-      text: `Your verification code is ${code}. It expires in 10 minutes.`,
-      html: `
-        <div style="font-family:Arial,sans-serif">
-          <h2>SELECTION ASTRA</h2>
-          <p>Your email verification code is:</p>
-          <h1 style="letter-spacing:5px">${code}</h1>
-          <p>This code expires in 10 minutes.</p>
-        </div>
-      `
-    });
-
-    console.log("Verification email sent successfully.");
-    return true;
-
-  } catch (error) {
-    console.error("Gmail SMTP email error:", error.message);
-    throw new Error("Could not send verification email.");
-  }
-}
-
-
-/* =========================
    HEALTH CHECK
 ========================= */
 
@@ -521,7 +472,6 @@ app.get("/api/health", (req, res) => {
   res.json({
     status: "ok",
     app: "SELECTION ASTRA",
-
     mongodb:
       mongoose.connection.readyState === 1
         ? "connected"
@@ -531,7 +481,7 @@ app.get("/api/health", (req, res) => {
 
 
 /* =========================
-   EMAIL OTP
+   DEMO OTP
 ========================= */
 
 app.post(
@@ -567,17 +517,12 @@ app.post(
       expiresAt: new Date(Date.now() + 10 * 60 * 1000)
     });
 
-    const delivered = await sendVerificationEmail(email, code);
-
-    const result = {
-      message: "Verification code sent. Check your email."
-    };
-
-    if (!delivered && !PRODUCTION) {
-      result.developmentCode = code;
-    }
-
-    res.json(result);
+    res.json({
+      success: true,
+      message: "Demo verification code generated.",
+      demoCode: code,
+      expiresIn: 600
+    });
   })
 );
 
@@ -592,6 +537,12 @@ app.post(
       .toLowerCase();
 
     const code = String(req.body.code || "").trim();
+
+    if (!validEmail(email) || !/^\d{6}$/.test(code)) {
+      return res.status(400).json({
+        error: "Enter a valid email and 6-digit code."
+      });
+    }
 
     const otp = await EmailOTP.findOne({ email })
       .sort({ createdAt: -1 });
@@ -620,7 +571,7 @@ app.post(
 
     res.json({
       verified: true,
-      message: "Email verified."
+      message: "Demo verification successful."
     });
   })
 );
@@ -686,7 +637,7 @@ app.post(
 
     if (!verifiedOtp) {
       return res.status(403).json({
-        error: "Verify your email before signup."
+        error: "Complete demo verification before signup."
       });
     }
 
@@ -705,7 +656,7 @@ app.post(
       state: String(body.state || ""),
       city: String(body.city || ""),
       pinCode: String(body.pinCode || ""),
-      emailVerified: true,
+      emailVerified: false,
       passwordHash
     });
 
@@ -836,14 +787,13 @@ app.patch(
    UPDATE PROFILE PHOTO
 ========================= */
 
-
 app.patch(
   "/api/profile/photo",
   requireAuth,
   asyncRoute(async (req, res) => {
+
     const photo = req.body.profilePhoto;
 
-    // Remove photo and restore default logo
     if (photo === "") {
       req.user.profilePhoto = "";
       await req.user.save();
