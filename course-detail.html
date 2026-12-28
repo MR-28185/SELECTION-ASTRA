@@ -172,7 +172,7 @@ const $=id=>document.getElementById(id);
 function safeUrl(value){
  try{
   const url=new URL(String(value||""));
-  if(url.protocol!=="https: " && url.protocol!=="http:"){
+  if(url.protocol!=="https:" && url.protocol!=="http:"){
    return "";
   }
   return url.href;
