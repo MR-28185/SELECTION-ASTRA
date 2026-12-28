@@ -1017,6 +1017,133 @@ app.get(
   })
 );
 
+/* =========================
+   VIDEO COMMENTS
+   STUDENT: ADD ONLY
+   ADMIN/TEACHER: VIEW ONLY
+========================= */
+
+// Student adds a comment
+
+app.post(
+  "/api/courses/:courseId/lessons/:lessonId/comments",
+  requireAuth,
+  commentLimiter,
+  asyncRoute(async (req, res) => {
+
+    const { courseId, lessonId } = req.params;
+
+    if (
+      !mongoose.isValidObjectId(courseId) ||
+      !mongoose.isValidObjectId(lessonId)
+    ) {
+      return res.status(400).json({
+        error: "Invalid course or lesson ID."
+      });
+    }
+
+    if (req.user.role !== "student") {
+      return res.status(403).json({
+        error: "Only students can submit comments."
+      });
+    }
+
+    const message = String(
+      req.body.message || ""
+    ).trim();
+
+    if (!message || message.length > 1000) {
+      return res.status(400).json({
+        error: "Comment must be 1–1000 characters."
+      });
+    }
+
+    const course = await Course.findOne({
+      _id: courseId,
+      published: true
+    }).select("lessons");
+
+    if (!course) {
+      return res.status(404).json({
+        error: "Course not found."
+      });
+    }
+
+    const lessonExists = course.lessons.some(
+      lesson => String(lesson._id) === lessonId
+    );
+
+    if (!lessonExists) {
+      return res.status(404).json({
+        error: "Lesson not found."
+      });
+    }
+
+    const comment = await VideoComment.create({
+      courseId,
+      lessonId,
+      userId: req.user._id,
+      message
+    });
+
+    res.status(201).json({
+      success: true,
+      message: "Comment submitted successfully."
+    });
+  })
+);
+
+
+// Only Admin/Teacher can view comments
+
+app.get(
+  "/api/admin/courses/:courseId/lessons/:lessonId/comments",
+  requireAuth,
+  requireAdmin,
+  asyncRoute(async (req, res) => {
+
+    const { courseId, lessonId } = req.params;
+
+    if (
+      !mongoose.isValidObjectId(courseId) ||
+      !mongoose.isValidObjectId(lessonId)
+    ) {
+      return res.status(400).json({
+        error: "Invalid course or lesson ID."
+      });
+    }
+
+    const course = await Course.findById(courseId)
+      .select("lessons");
+
+    if (!course) {
+      return res.status(404).json({
+        error: "Course not found."
+      });
+    }
+
+    const lessonExists = course.lessons.some(
+      lesson => String(lesson._id) === lessonId
+    );
+
+    if (!lessonExists) {
+      return res.status(404).json({
+        error: "Lesson not found."
+      });
+    }
+
+    const comments = await VideoComment.find({
+      courseId,
+      lessonId
+    })
+      .populate("userId", "name email profilePhoto")
+      .sort({ createdAt: -1 })
+      .limit(500);
+
+    res.json({ comments });
+  })
+);
+
 
 /* =========================
    STUDENT CHAT
