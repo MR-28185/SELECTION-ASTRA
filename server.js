@@ -1232,6 +1232,19 @@ app.delete(
 );
 
 
+app.get(
+  "/api/admin/courses",
+  requireAuth,
+  requireAdmin,
+  asyncRoute(async (req, res) => {
+    const courses = await Course.find({})
+      .sort({ createdAt: -1 });
+
+    res.json({ courses });
+  })
+);
+
+
 /* =========================
    ADMIN TEST MANAGEMENT
 ========================= */
