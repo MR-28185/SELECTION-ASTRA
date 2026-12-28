@@ -4,107 +4,371 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#111827">
+<meta name="theme-color" content="#090d16">
 <title>All Courses | SELECTION ASTRA</title>
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-:root{--bg:#f4f5f8;--card:#fff;--text:#172033;--muted:#7b8495;--line:#e8eaf0;--navy:#111827;--gold:#d5a83e;--gold2:#f0cc72;--soft:#fff5dc;--shadow:0 5px 18px #17203310}
-body{background:var(--bg);color:var(--text);padding-bottom:25px;transition:.2s}
-body.dark-mode{--bg:#090d16;--card:#111827;--text:#f3f4f6;--muted:#a2aabd;--line:#273247;--navy:#080d18;--gold:#e3b94f;--gold2:#f5d77e;--soft:#302817;--shadow:0 5px 18px #0003}
-header{height:62px;background:var(--navy);color:white;display:flex;align-items:center;padding:0 16px;gap:14px;border-bottom:2px solid var(--gold);position:sticky;top:0;z-index:5}
-.back{font-size:28px;color:var(--gold2);text-decoration:none}
+:root{
+ --bg:#f4f5f8;--card:#fff;--text:#172033;--muted:#7b8495;
+ --line:#e8eaf0;--gold:#d5a83e;--gold2:#f0cc72;
+ --navy:#111827;--soft:#fff5dc;
+}
+body{
+ background:var(--bg);color:var(--text);
+ min-height:100vh;padding-bottom:30px;transition:.2s;
+}
+body.dark-mode{
+ --bg:#090d16;--card:#111827;--text:#f3f4f6;
+ --muted:#a2aabd;--line:#273247;--navy:#080d18;
+ --gold:#e3b94f;--gold2:#f5d77e;--soft:#302817;
+}
+header{
+ height:62px;background:var(--navy);color:white;
+ display:flex;align-items:center;padding:0 16px;gap:14px;
+ border-bottom:2px solid var(--gold);
+ position:sticky;top:0;z-index:10;
+}
+.back{font-size:29px;color:var(--gold2);text-decoration:none}
 .logo{font-size:18px;font-weight:900;letter-spacing:.4px}
 .logo span{color:var(--gold2)}
-.container{max-width:650px;margin:auto;padding:18px 15px}
-.heading{font-size:23px;font-weight:800}
-.sub{font-size:12px;color:var(--muted);margin:6px 0 18px}
-.feature{background:linear-gradient(120deg,#111827,#253550,#8d6a28);border:1px solid var(--gold);border-radius:15px;padding:21px;color:white;margin-bottom:20px;position:relative;overflow:hidden}
-.feature:after{content:"✦";position:absolute;right:17px;top:5px;font-size:90px;color:#ffffff16}
-.feature small{font-size:10px;color:#f3cf76;letter-spacing:1.5px;font-weight:bold}
-.feature h2{font-size:24px;line-height:1.25;margin:12px 0 7px}
-.feature p{font-size:12px;color:#e5e7eb;line-height:1.6}
-.gold-line{height:3px;width:55px;background:var(--gold2);margin-top:15px;border-radius:5px}
-.course-card{background:var(--card);border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:var(--shadow)}
-
-.thumbnail{
- height:175px;
- background:
- linear-gradient(#0002,#0002),
- url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTZ33W0z2nnNL46tTMRnl8OknmbeoYjK-MlYt9_m15Dg&s=10');
- background-size:cover;
- background-position:center;
- display:flex;
- flex-direction:column;
- justify-content:center;
- align-items:center;
- color:white;
- position:relative;
- overflow:hidden;
+.container{max-width:760px;margin:auto;padding:20px 15px}
+.hero{
+ background:linear-gradient(120deg,#111827,#253550,#8d6a28);
+ border:1px solid var(--gold);border-radius:17px;
+ padding:23px 20px;color:white;margin-bottom:22px;
+ position:relative;overflow:hidden;
 }
-.thumbnail:before{content:"";position:absolute;inset:10px;border:1px solid #e8c15b99;border-radius:9px}
-.thumbnail:after{content:"✦";position:absolute;right:24px;top:10px;font-size:75px;color:#ffffff20}
-.thumb-tag{position:absolute;top:19px;left:20px;background:#e5b94e;color:#172033;padding:5px 9px;border-radius:20px;font-size:9px;font-weight:bold}
-.thumb-title{font-size:30px;font-weight:900;letter-spacing:2px;color:#f3cf76;z-index:1}
-.thumb-sub{font-size:10px;letter-spacing:2px;margin-top:9px;z-index:1}
-.details{padding:16px}
-.label{display:inline-block;background:var(--soft);color:#a47b25;padding:6px 10px;border-radius:20px;font-size:10px;font-weight:bold}
-body.dark-mode .label{color:#f1ce78}
-.details h3{font-size:18px;margin:12px 0 7px}
-.details p{font-size:12px;color:var(--muted);line-height:1.6}
-.meta{display:flex;gap:17px;flex-wrap:wrap;margin:14px 0;color:var(--muted);font-size:11px}
-.btn{display:block;text-align:center;text-decoration:none;background:linear-gradient(100deg,#b88927,#edc65f);color:#172033;padding:13px;border-radius:9px;font-size:12px;font-weight:900;letter-spacing:.6px}
-.footer{text-align:center;color:var(--muted);font-size:10px;margin-top:23px}
+.hero:after{
+ content:"✦";position:absolute;right:15px;top:0;
+ font-size:100px;color:#ffffff15;
+}
+.hero small{font-size:10px;color:#f3cf76;letter-spacing:1.5px;font-weight:bold}
+.hero h1{font-size:25px;line-height:1.3;margin:13px 0 8px}
+.hero p{font-size:12px;color:#e5e7eb;line-height:1.7;max-width:440px}
+.gold-line{height:3px;width:55px;background:var(--gold2);margin-top:16px;border-radius:5px}
+
+.section-head{
+ display:flex;align-items:center;justify-content:space-between;
+ gap:10px;margin:22px 0 13px;
+}
+.section-head h2{font-size:19px}
+.count{font-size:11px;color:var(--gold);font-weight:bold}
+
+.search-box{
+ display:flex;align-items:center;gap:10px;
+ background:var(--card);border:1px solid var(--line);
+ border-radius:12px;padding:0 14px;margin-bottom:12px;
+}
+.search-box span{font-size:18px;color:var(--muted)}
+.search-box input{
+ width:100%;height:48px;border:0;outline:0;
+ background:transparent;color:var(--text);font-size:13px;
+}
+.filters{display:flex;gap:9px;margin-bottom:18px}
+.filters select{
+ flex:1;min-width:0;height:43px;padding:0 10px;
+ border:1px solid var(--line);border-radius:10px;
+ background:var(--card);color:var(--text);font-size:12px;
+ outline:none;
+}
+.course-grid{display:grid;grid-template-columns:1fr;gap:15px}
+.course-card{
+ background:var(--card);border:1px solid var(--line);
+ border-radius:16px;overflow:hidden;
+ box-shadow:0 5px 18px #0000000b;
+}
+.course-image{
+ height:175px;background:linear-gradient(135deg,#172033,#344765,#9b762e);
+ position:relative;display:flex;align-items:center;
+ justify-content:center;overflow:hidden;
+}
+.course-image img{width:100%;height:100%;object-fit:cover;display:block}
+.image-placeholder{
+ color:#f3cf76;text-align:center;font-weight:900;
+ font-size:22px;letter-spacing:1.5px;padding:15px;
+}
+.image-placeholder small{
+ display:block;font-size:10px;letter-spacing:2px;
+ margin-top:8px;color:#fff;
+}
+.course-badge{
+ position:absolute;top:13px;left:13px;
+ background:#e5b94e;color:#172033;
+ padding:6px 10px;border-radius:20px;
+ font-size:9px;font-weight:900;
+}
+.price-badge{
+ position:absolute;top:13px;right:13px;
+ background:#111827e8;color:#f5d77e;
+ padding:7px 10px;border-radius:20px;
+ font-size:10px;font-weight:900;
+}
+.course-info{padding:16px}
+.course-category{
+ display:inline-block;background:var(--soft);
+ color:#a47b25;padding:6px 10px;
+ border-radius:20px;font-size:10px;font-weight:bold;
+}
+body.dark-mode .course-category{color:#f1ce78}
+.course-info h3{font-size:17px;margin:11px 0 7px;line-height:1.4}
+.course-info p{
+ font-size:12px;color:var(--muted);line-height:1.6;
+ min-height:38px;
+}
+.course-meta{
+ display:flex;gap:14px;flex-wrap:wrap;
+ margin:14px 0;color:var(--muted);font-size:11px;
+}
+.view-btn{
+ display:block;width:100%;text-align:center;
+ text-decoration:none;border:0;border-radius:10px;
+ padding:13px;background:linear-gradient(100deg,#b88927,#edc65f);
+ color:#172033;font-size:12px;font-weight:900;
+ letter-spacing:.5px;
+}
+.status{
+ text-align:center;padding:35px 15px;
+ background:var(--card);border:1px dashed var(--line);
+ border-radius:14px;color:var(--muted);
+ font-size:13px;line-height:1.8;
+}
+.status strong{display:block;color:var(--text);font-size:16px;margin-bottom:7px}
+.footer{text-align:center;color:var(--muted);font-size:10px;margin-top:28px}
+@media(min-width:600px){
+ .course-grid{grid-template-columns:1fr 1fr}
+ .hero{padding:28px}
+}
 </style>
 </head>
+
 <body>
 <header>
-<a class="back" href="index.html">‹</a>
-<div class="logo">SELECTION <span>ASTRA</span></div>
+ <a class="back" href="index.html">‹</a>
+ <div class="logo">SELECTION <span>ASTRA</span></div>
 </header>
 
 <main class="container">
-<div class="heading">All Courses</div>
-<div class="sub">Choose your course and start learning.</div>
 
-<div class="feature">
-<small>✦ SELECTION ASTRA LEARNING</small>
-<h2>Learn Today.<br>Achieve Tomorrow.</h2>
-<p>अपनी परीक्षा की तैयारी को एक नई दिशा दें।</p>
-<div class="gold-line"></div>
-</div>
+ <section class="hero">
+  <small>✦ SELECTION ASTRA LEARNING</small>
+  <h1>Learn Today.<br>Achieve Tomorrow.</h1>
+  <p>अपनी परीक्षा की तैयारी को एक नई दिशा दें। सही Course चुनें और अपनी Learning Journey शुरू करें।</p>
+  <div class="gold-line"></div>
+ </section>
 
-<div class="course-card">
-<div class="thumbnail">
-<span class="thumb-tag">FEATURED COURSE</span>
-<div class="thumb-title">REASONING</div>
-<div class="thumb-sub">LEARN • PRACTICE • IMPROVE</div>
-</div>
+ <div class="section-head">
+  <h2>Explore Courses</h2>
+  <span class="count" id="courseCount">LOADING...</span>
+ </div>
 
-<div class="details">
-<span class="label">REASONING COURSE</span>
-<h3>Reasoning Complete Course</h3>
-<p>रीजनिंग के महत्वपूर्ण टॉपिक्स को आसान तरीके से सीखें और अपनी तैयारी बेहतर बनाएं।</p>
-<div class="meta">
-<span>▶ 2 Demo Videos</span>
-<span>📚 Learning</span>
-</div>
-<a class="btn" href="course-detail.html">VIEW COURSE →</a>
-</div>
-</div>
+ <div class="search-box">
+  <span>⌕</span>
+  <input id="searchInput" type="search" placeholder="Search course name or exam...">
+ </div>
 
-<div class="footer">© SELECTION ASTRA | Study Smart. Learn More. Grow More.</div>
+ <div class="filters">
+  <select id="examFilter">
+   <option value="">All Categories</option>
+  </select>
+  <select id="priceFilter">
+   <option value="">All Courses</option>
+   <option value="free">Free Courses</option>
+   <option value="paid">Paid Courses</option>
+  </select>
+ </div>
+
+ <div class="course-grid" id="courseGrid">
+  <div class="status">
+   <strong>Loading Courses...</strong>
+   कृपया थोड़ी देर प्रतीक्षा करें।
+  </div>
+ </div>
+
+ <div class="footer">
+  © SELECTION ASTRA | Study Smart. Learn More. Grow More.
+ </div>
 </main>
 
 <script>
-(function(){
- const t=localStorage.getItem("selectionAstraTheme");
- if(t==="dark"||t==="true"||t==="1")document.body.classList.add("dark-mode");
- window.addEventListener("storage",function(e){
-  if(e.key==="selectionAstraTheme"){
-   document.body.classList.toggle("dark-mode",e.newValue==="dark"||e.newValue==="true"||e.newValue==="1");
-  }
+const API_BASE = "https://selection-astra-api.onrender.com";
+
+let allCourses = [];
+
+const grid = document.getElementById("courseGrid");
+const searchInput = document.getElementById("searchInput");
+const examFilter = document.getElementById("examFilter");
+const priceFilter = document.getElementById("priceFilter");
+const courseCount = document.getElementById("courseCount");
+
+function escapeHTML(value){
+ return String(value ?? "").replace(/[&<>"']/g,function(char){
+  return {
+   "&":"&amp;","<":"&lt;",">":"&gt;",
+   '"':"&quot;","'":"&#039;"
+  }[char];
  });
-})();
+}
+
+function safeImage(url){
+ try{
+  const parsed = new URL(url);
+  return ["https:","http:"].includes(parsed.protocol)
+   ? parsed.href : "";
+ }catch{
+  return "";
+ }
+}
+
+function showStatus(title,message){
+ grid.innerHTML = `
+  <div class="status" style="grid-column:1/-1">
+   <strong>${escapeHTML(title)}</strong>
+   ${escapeHTML(message)}
+  </div>`;
+}
+
+function formatPrice(price){
+ const amount = Number(price || 0);
+ return amount <= 0 ? "FREE" : "₹" + amount;
+}
+
+function makeCourseCard(course){
+ const id = escapeHTML(course._id || "");
+ const title = escapeHTML(course.title || "Untitled Course");
+ const exam = escapeHTML(course.exam || "General");
+ const description = escapeHTML(
+  course.description || "इस Course में अपनी तैयारी शुरू करें।"
+ );
+ const image = safeImage(course.thumbnail || "");
+ const lessons = Array.isArray(course.lessons)
+  ? course.lessons.length : 0;
+ const price = Number(course.price || 0);
+
+ return `
+ <article class="course-card">
+  <div class="course-image">
+   ${image
+    ? `<img src="${escapeHTML(image)}" alt="${title}"
+        onerror="this.remove()">`
+    : `<div class="image-placeholder">
+        ${exam.toUpperCase()}
+        <small>SELECTION ASTRA</small>
+       </div>`
+   }
+   <span class="course-badge">AVAILABLE COURSE</span>
+   <span class="price-badge">${formatPrice(price)}</span>
+  </div>
+  <div class="course-info">
+   <span class="course-category">${exam}</span>
+   <h3>${title}</h3>
+   <p>${description}</p>
+   <div class="course-meta">
+    <span>▶ ${lessons} Lessons</span>
+    <span>📚 ${exam}</span>
+   </div>
+   <a class="view-btn" href="course-detail.html?id=${encodeURIComponent(id)}">
+    VIEW COURSE →
+   </a>
+  </div>
+ </article>`;
+}
+
+function renderCourses(){
+ const search = searchInput.value.trim().toLowerCase();
+ const exam = examFilter.value;
+ const price = priceFilter.value;
+
+ const filtered = allCourses.filter(course=>{
+  const title = String(course.title || "").toLowerCase();
+  const description = String(course.description || "").toLowerCase();
+  const category = String(course.exam || "General");
+
+  const matchesSearch =
+   title.includes(search) ||
+   description.includes(search) ||
+   category.toLowerCase().includes(search);
+
+  const matchesExam = !exam || category === exam;
+
+  const amount = Number(course.price || 0);
+  const matchesPrice =
+   !price ||
+   (price === "free" && amount <= 0) ||
+   (price === "paid" && amount > 0);
+
+  return matchesSearch && matchesExam && matchesPrice;
+ });
+
+ courseCount.textContent = filtered.length + " COURSES";
+
+ if(!filtered.length){
+  showStatus(
+   allCourses.length ? "No Matching Courses" : "No Courses Available",
+   allCourses.length
+    ? "आपकी Search या Filter से कोई Course नहीं मिला।"
+    : "अभी कोई Published Course उपलब्ध नहीं है। नए Courses Admin से जोड़े जा सकते हैं।"
+  );
+  return;
+ }
+
+ grid.innerHTML = filtered.map(makeCourseCard).join("");
+}
+
+function loadExamOptions(){
+ const exams = [...new Set(
+  allCourses.map(course=>String(course.exam || "General"))
+ )].sort();
+
+ examFilter.innerHTML =
+  '<option value="">All Categories</option>' +
+  exams.map(exam=>
+   `<option value="${escapeHTML(exam)}">${escapeHTML(exam)}</option>`
+  ).join("");
+}
+
+async function loadCourses(){
+ try{
+  const response = await fetch(API_BASE + "/api/courses");
+  const data = await response.json();
+
+  if(!response.ok){
+   throw new Error(data.error || "Courses load नहीं हो पाए।");
+  }
+
+  allCourses = Array.isArray(data.courses) ? data.courses : [];
+  loadExamOptions();
+  renderCourses();
+
+ }catch(error){
+  console.error("Course loading error:",error);
+  courseCount.textContent = "ERROR";
+  showStatus(
+   "Courses Load नहीं हुए",
+   "Internet या Server की समस्या हो सकती है। Refresh करके दोबारा कोशिश करें।"
+  );
+ }
+}
+
+searchInput.addEventListener("input",renderCourses);
+examFilter.addEventListener("change",renderCourses);
+priceFilter.addEventListener("change",renderCourses);
+
+function applyTheme(){
+ const theme = localStorage.getItem("selectionAstraTheme");
+ document.body.classList.toggle(
+  "dark-mode",
+  theme === "dark" || theme === "true" || theme === "1"
+ );
+}
+
+applyTheme();
+
+window.addEventListener("storage",function(event){
+ if(event.key === "selectionAstraTheme") applyTheme();
+});
+
+loadCourses();
 </script>
 </body>
 </html>
