@@ -3,92 +3,387 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111827">
-<title>Reasoning Course | SELECTION ASTRA</title>
+<title>Course Details | SELECTION ASTRA</title>
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-:root{--bg:#f4f5f8;--card:#fff;--text:#172033;--muted:#7b8495;--line:#e8eaf0;--navy:#111827;--gold:#d5a83e;--soft:#fff5dc;--shadow:0 4px 16px #17203310}
-body{background:var(--bg);color:var(--text);padding-bottom:25px}
-body.dark-mode{--bg:#090d16;--card:#111827;--text:#f3f4f6;--muted:#a2aabd;--line:#273247;--navy:#080d18;--gold:#e3b94f;--soft:#302817;--shadow:0 4px 16px #0003}
-header{height:62px;background:var(--navy);color:white;display:flex;align-items:center;padding:0 16px;gap:14px;border-bottom:2px solid var(--gold)}
+:root{
+ --bg:#f4f5f8;--card:#fff;--text:#172033;
+ --muted:#7b8495;--line:#e8eaf0;
+ --navy:#111827;--gold:#d5a83e;--soft:#fff5dc;
+}
+body{background:var(--bg);color:var(--text);padding-bottom:35px}
+body.dark-mode{
+ --bg:#090d16;--card:#111827;--text:#f3f4f6;
+ --muted:#a2aabd;--line:#273247;
+ --navy:#080d18;--gold:#e3b94f;--soft:#302817;
+}
+header{
+ height:62px;background:var(--navy);color:white;
+ display:flex;align-items:center;padding:0 16px;
+ gap:14px;border-bottom:2px solid var(--gold);
+}
 .back{font-size:28px;color:#f3cf76;text-decoration:none}
-.logo{font-size:18px;font-weight:900}
+.logo{font-size:17px;font-weight:900}
 .logo span{color:#f3cf76}
-.container{max-width:650px;margin:auto;padding:16px}
-.hero{background:linear-gradient(120deg,#111827,#293e61,#9b762e);border:1px solid var(--gold);border-radius:15px;padding:22px;color:white}
+.container{max-width:750px;margin:auto;padding:16px}
+.hero{
+ background:linear-gradient(120deg,#111827,#293e61,#9b762e);
+ border:1px solid var(--gold);border-radius:16px;
+ padding:22px;color:white;
+}
 .hero small{font-size:10px;color:#f3cf76;letter-spacing:1px}
 .hero h1{font-size:23px;margin:13px 0 8px}
-.hero p{font-size:12px;color:#e5e7eb;line-height:1.6}
+.hero p{font-size:12px;color:#e5e7eb;line-height:1.7}
 .stats{display:flex;gap:9px;margin-top:17px;flex-wrap:wrap}
-.stat{background:#ffffff20;border:1px solid #ffffff30;padding:9px 12px;border-radius:8px;font-size:11px}
-.section-title{font-size:19px;font-weight:800;margin:23px 0 5px}
+.stat{
+ background:#ffffff20;border:1px solid #ffffff30;
+ padding:9px 12px;border-radius:8px;font-size:11px;
+}
+.section-title{font-size:18px;font-weight:800;margin:23px 0 6px}
 .section-sub{font-size:12px;color:var(--muted);margin-bottom:14px}
-.lesson{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px;margin-bottom:12px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow)}
-.play{width:52px;height:52px;flex-shrink:0;border-radius:11px;background:linear-gradient(135deg,#a77b25,#edc65f);display:grid;place-items:center;color:#172033;font-size:19px}
+.player-box{
+ background:#000;border-radius:14px;overflow:hidden;
+ margin-top:15px;aspect-ratio:16/9;
+ display:grid;place-items:center;
+}
+.player-box video,.player-box iframe{
+ width:100%;height:100%;border:0;background:#000;
+}
+.player-placeholder{
+ color:#ddd;text-align:center;padding:20px;font-size:13px;
+ line-height:1.7;
+}
+.player-placeholder strong{display:block;font-size:24px;margin-bottom:8px}
+.current-title{font-size:16px;font-weight:800;margin-top:14px}
+.current-description{
+ color:var(--muted);font-size:12px;line-height:1.7;margin-top:7px;
+}
+.lesson{
+ background:var(--card);border:1px solid var(--line);
+ border-radius:13px;padding:13px;margin-bottom:11px;
+ display:flex;align-items:center;gap:12px;
+}
+.lesson.active{border-color:var(--gold);background:var(--soft)}
+.play{
+ width:43px;height:43px;flex-shrink:0;border-radius:11px;
+ background:linear-gradient(135deg,#a77b25,#edc65f);
+ display:grid;place-items:center;color:#172033;font-size:17px;
+}
 .lesson-info{flex:1;min-width:0}
 .lesson-info small{color:#bd902e;font-size:10px;font-weight:bold}
-.lesson-info h3{font-size:14px;margin:6px 0}
-.lesson-info p{font-size:11px;color:var(--muted)}
-.watch{border:0;background:var(--soft);color:#a47b25;border-radius:8px;padding:9px 10px;font-weight:bold;font-size:10px}
+.lesson-info h3{font-size:13px;margin:6px 0;overflow-wrap:anywhere}
+.lesson-info p{font-size:11px;color:var(--muted);line-height:1.5}
+.watch{
+ border:0;background:var(--soft);color:#a47b25;
+ border-radius:8px;padding:10px;font-weight:bold;font-size:10px;
+}
 body.dark-mode .watch{color:#f1ce78}
-.note{background:var(--card);border:1px solid var(--line);padding:13px;border-radius:11px;color:var(--muted);font-size:12px;line-height:1.6;margin-top:17px}
+.pdf-btn{
+ display:inline-block;text-decoration:none;
+ background:#9b2c2c;color:white;padding:11px 15px;
+ border-radius:9px;font-size:12px;font-weight:bold;margin-top:13px;
+}
+.note{
+ background:var(--card);border:1px solid var(--line);
+ padding:13px;border-radius:11px;color:var(--muted);
+ font-size:12px;line-height:1.7;margin-top:18px;
+}
+.state{
+ text-align:center;padding:35px 15px;
+ background:var(--card);border:1px solid var(--line);
+ border-radius:14px;color:var(--muted);font-size:13px;
+}
+.hidden{display:none!important}
+@media(min-width:600px){.container{padding:22px}}
 </style>
 </head>
+
 <body>
+
 <header>
 <a class="back" href="course.html">‹</a>
 <div class="logo">SELECTION <span>ASTRA</span></div>
 </header>
 
 <main class="container">
-<div class="hero">
-<small>✦ SELECTION ASTRA • FEATURED COURSE</small>
-<h1>Reasoning Complete Course</h1>
-<p>रीजनिंग के महत्वपूर्ण टॉपिक्स को आसान तरीके से सीखें और अपनी तैयारी बेहतर बनाएं।</p>
+
+<div id="loading" class="state">Course Loading...</div>
+
+<div id="error" class="state hidden"></div>
+
+<div id="content" class="hidden">
+
+<section class="hero">
+<small>✦ SELECTION ASTRA • COURSE</small>
+<h1 id="courseTitle"></h1>
+<p id="courseDescription"></p>
+
 <div class="stats">
-<div class="stat">▶ 2 Lessons</div>
-<div class="stat">📚 Reasoning</div>
+<div class="stat" id="lessonCount">📚 0 Lessons</div>
+<div class="stat" id="examName">🎯 General</div>
+<div class="stat" id="coursePrice">FREE</div>
+</div>
+</section>
+
+<div class="section-title">▶ Video Player</div>
+
+<div class="player-box" id="player">
+<div class="player-placeholder">
+<strong>▶</strong>
+Lesson चुनें और पढ़ाई शुरू करें।
 </div>
 </div>
 
-<div class="section-title">Course Content</div>
-<div class="section-sub">इस कोर्स के Demo Video Lessons</div>
-
-<div class="lesson">
-<div class="play">▶</div>
-<div class="lesson-info">
-<small>LESSON 01</small>
-<h3>Introduction to Reasoning</h3>
-<p>Demo Video • Coming Soon</p>
-</div>
-<button class="watch" onclick="demo()">WATCH</button>
+<div class="current-title" id="currentTitle">
+कोई Lesson Selected नहीं है
 </div>
 
-<div class="lesson">
-<div class="play">▶</div>
-<div class="lesson-info">
-<small>LESSON 02</small>
-<h3>Number Analogy</h3>
-<p>Demo Video • Coming Soon</p>
-</div>
-<button class="watch" onclick="demo()">WATCH</button>
-</div>
+<div class="current-description" id="currentDescription"></div>
+
+<a id="pdfButton" class="pdf-btn hidden"
+target="_blank" rel="noopener">
+📄 Open PDF Notes
+</a>
+
+<div class="section-title">📚 Course Content</div>
+<div class="section-sub">अपने Lessons चुनकर पढ़ाई शुरू करें।</div>
+
+<div id="lessonList"></div>
 
 <div class="note">
-<strong>Demo Version:</strong> अभी ये दोनों Demo Lessons हैं। असली वीडियो लिंक बाद में जोड़े जा सकते हैं।
+<strong>SELECTION ASTRA</strong><br>
+Admin द्वारा जोड़े गए Video Lessons और PDF Notes यहाँ दिखाई देंगे।
+</div>
+
 </div>
 </main>
 
 <script>
-function demo(){alert("Demo video अभी उपलब्ध नहीं है। वीडियो लिंक बाद में जोड़ा जाएगा।")}
+const API_BASE="https://selection-astra-api.onrender.com";
+
+const params=new URLSearchParams(location.search);
+const courseId=params.get("id");
+
+const $=id=>document.getElementById(id);
+
+function safeUrl(value){
+ try{
+  const url=new URL(String(value||""));
+  if(url.protocol!=="https: " && url.protocol!=="http:"){
+   return "";
+  }
+  return url.href;
+ }catch(error){
+  return "";
+ }
+}
+
+function getVideoSource(value){
+ const url=safeUrl(value);
+ if(!url)return null;
+
+ try{
+  const parsed=new URL(url);
+  const host=parsed.hostname.replace(/^www\./,"");
+
+  if(host==="youtube.com"||host==="m.youtube.com"){
+   const id=parsed.searchParams.get("v");
+   if(id)return {
+    type:"iframe",
+    url:"https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id)
+   };
+
+   const match=parsed.pathname.match(/^\/(embed|shorts)\/([^/]+)/);
+   if(match)return {
+    type:"iframe",
+    url:"https://www.youtube-nocookie.com/embed/"+encodeURIComponent(match[2])
+   };
+  }
+
+  if(host==="youtu.be"){
+   const id=parsed.pathname.slice(1);
+   if(id)return {
+    type:"iframe",
+    url:"https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id)
+   };
+  }
+
+  if(host==="vimeo.com"){
+   const id=parsed.pathname.split("/").filter(Boolean).pop();
+   if(id && /^\d+$/.test(id))return {
+    type:"iframe",
+    url:"https://player.vimeo.com/video/"+id
+   };
+  }
+
+  return {type:"video",url};
+
+ }catch(error){
+  return null;
+ }
+}
+
+function showError(message){
+ $("loading").classList.add("hidden");
+ $("content").classList.add("hidden");
+ $("error").classList.remove("hidden");
+ $("error").textContent=message;
+}
+
+function playLesson(lesson,index){
+ document.querySelectorAll(".lesson").forEach((item,i)=>{
+  item.classList.toggle("active",i===index);
+ });
+
+ $("currentTitle").textContent=lesson.title||"Untitled Lesson";
+ $("currentDescription").textContent=lesson.description||"";
+
+ $("player").innerHTML="";
+
+ const source=getVideoSource(lesson.videoUrl);
+
+ if(source && source.type==="iframe"){
+  const iframe=document.createElement("iframe");
+  iframe.src=source.url;
+  iframe.title=lesson.title||"Course Video";
+  iframe.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+  iframe.allowFullscreen=true;
+  $("player").append(iframe);
+
+ }else if(source && source.type==="video"){
+  const video=document.createElement("video");
+  video.controls=true;
+  video.playsInline=true;
+  video.preload="metadata";
+  video.src=source.url;
+  $("player").append(video);
+
+ }else{
+  const placeholder=document.createElement("div");
+  placeholder.className="player-placeholder";
+  placeholder.innerHTML="<strong>▶</strong>इस Lesson का Video अभी उपलब्ध नहीं है।";
+  $("player").append(placeholder);
+ }
+
+ const pdf=safeUrl(lesson.pdfUrl);
+
+ if(pdf){
+  $("pdfButton").href=pdf;
+  $("pdfButton").classList.remove("hidden");
+ }else{
+  $("pdfButton").removeAttribute("href");
+  $("pdfButton").classList.add("hidden");
+ }
+}
+
+function renderCourse(course){
+ $("courseTitle").textContent=course.title||"Untitled Course";
+ $("courseDescription").textContent=course.description||"";
+ $("lessonCount").textContent="📚 "+(course.lessons||[]).length+" Lessons";
+ $("examName").textContent="🎯 "+(course.exam||"General");
+
+ const price=Number(course.price||0);
+ $("coursePrice").textContent=price===0
+  ?"FREE":"₹"+price.toLocaleString("en-IN");
+
+ const lessons=Array.isArray(course.lessons)?course.lessons:[];
+ $("lessonList").innerHTML="";
+
+ if(lessons.length===0){
+  const empty=document.createElement("div");
+  empty.className="state";
+  empty.textContent="इस Course में अभी कोई Lesson नहीं जोड़ा गया है।";
+  $("lessonList").append(empty);
+ }else{
+  lessons.forEach((lesson,index)=>{
+   const card=document.createElement("div");
+   card.className="lesson";
+
+   const icon=document.createElement("div");
+   icon.className="play";
+   icon.textContent="▶";
+
+   const info=document.createElement("div");
+   info.className="lesson-info";
+
+   const number=document.createElement("small");
+   number.textContent="LESSON "+String(index+1).padStart(2,"0");
+
+   const title=document.createElement("h3");
+   title.textContent=lesson.title||"Untitled Lesson";
+
+   const description=document.createElement("p");
+   description.textContent=lesson.description||"Video Lesson";
+
+   info.append(number,title,description);
+
+   const button=document.createElement("button");
+   button.className="watch";
+   button.textContent="OPEN";
+   button.type="button";
+   button.onclick=()=>playLesson(lesson,index);
+
+   card.append(icon,info,button);
+   $("lessonList").append(card);
+  });
+
+  playLesson(lessons[0],0);
+ }
+
+ $("loading").classList.add("hidden");
+ $("error").classList.add("hidden");
+ $("content").classList.remove("hidden");
+}
+
+async function loadCourse(){
+ if(!courseId){
+  showError("Course ID नहीं मिला। वापस Courses Page पर जाएँ।");
+  return;
+ }
+
+ try{
+  const response=await fetch(
+   API_BASE+"/api/courses/"+encodeURIComponent(courseId)
+  );
+
+  const data=await response.json();
+
+  if(!response.ok){
+   throw new Error(data.error||"Course Load नहीं हुआ।");
+  }
+
+  if(!data.course){
+   throw new Error("Course नहीं मिला।");
+  }
+
+  renderCourse(data.course);
+
+ }catch(error){
+  showError(error.message||"Network Error. कृपया दोबारा कोशिश करें।");
+ }
+}
+
 (function(){
- const t=localStorage.getItem("selectionAstraTheme");
- if(t==="dark"||t==="true"||t==="1")document.body.classList.add("dark-mode");
+ const theme=localStorage.getItem("selectionAstraTheme");
+ if(theme==="dark"||theme==="true"||theme==="1"){
+  document.body.classList.add("dark-mode");
+ }
+
  window.addEventListener("storage",function(e){
-  if(e.key==="selectionAstraTheme")document.body.classList.toggle("dark-mode",e.newValue==="dark"||e.newValue==="true"||e.newValue==="1");
+  if(e.key==="selectionAstraTheme"){
+   document.body.classList.toggle(
+    "dark-mode",
+    e.newValue==="dark"||e.newValue==="true"||e.newValue==="1"
+   );
+  }
  });
 })();
+
+loadCourse();
 </script>
+
 </body>
 </html>
