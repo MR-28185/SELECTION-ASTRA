@@ -63,6 +63,14 @@ const otpLimiter = rateLimit({
   limit: 5
 });
 
+const commentLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 20,
+  message: {
+    error: "Too many comments. Please try again later."
+  }
+});
+
 
 /* =========================
    DATABASE MODELS
@@ -369,6 +377,45 @@ const Attempt = mongoose.model("Attempt", attemptSchema);
 const ChatMessage = mongoose.model("ChatMessage", chatSchema);
 const Notification = mongoose.model("Notification", notificationSchema);
 
+/* =========================
+   VIDEO COMMENT MODEL
+========================= */
+
+const videoCommentSchema = new mongoose.Schema({
+  courseId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "Course",
+    required: true,
+    index: true
+  },
+  lessonId: {
+    type: mongoose.Schema.Types.ObjectId,
+    required: true,
+    index: true
+  },
+  userId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "User",
+    required: true
+  },
+  message: {
+    type: String,
+    required: true,
+    trim: true,
+    maxlength: 1000
+  }
+}, { timestamps: true });
+
+videoCommentSchema.index({
+  courseId: 1,
+  lessonId: 1,
+  createdAt: -1
+});
+
+const VideoComment = mongoose.model(
+  "VideoComment",
+  videoCommentSchema
+);
 
 /* =========================
    COMMON FUNCTIONS
