@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -34,7 +33,10 @@ input:focus{border-color:#bd9134;box-shadow:0 0 0 3px #bd91341a}
 .message.success{display:block;background:#edf9f0;color:#18743a}
 .otp-box{display:none;background:#faf7ef;border:1px solid #eee0bd;padding:15px;border-radius:12px;margin-top:15px}
 .otp-box p{font-size:12px;color:#777;line-height:1.5;margin-bottom:12px}
-.back{border:0;background:none;color:#98701e;font-weight:700;font-size:12px;margin-bottom:18px;cursor:pointer}
+.demo-code{background:#fff;border:1px dashed #bd9134;border-radius:10px;padding:13px;text-align:center;margin:12px 0}
+.demo-code small{display:block;color:#777;font-size:11px;margin-bottom:7px}
+.demo-code strong{font-size:27px;letter-spacing:8px;color:#9b711b}
+.demo-warning{font-size:11px;color:#a16b15;margin-top:9px;line-height:1.5}
 .footer{text-align:center;font-size:10px;color:#aaa;margin-top:20px}
 .hidden{display:none!important}
 </style>
@@ -43,344 +45,330 @@ input:focus{border-color:#bd9134;box-shadow:0 0 0 3px #bd91341a}
 <body>
 <div class="container">
 
-  <div class="brand">
-    <img class="logo"
-    src="https://i.postimg.cc/L5Sh8DwC/file-0000000094e49211ab201033173f73dd.png"
-    alt="SELECTION ASTRA">
-    <h1>SELECTION ASTRA</h1>
-    <p>Study Smart. Learn More. Grow More.</p>
-  </div>
+<div class="brand">
+<img class="logo"
+src="https://i.postimg.cc/L5Sh8DwC/file-0000000094e49211ab201033173f73dd.png"
+alt="SELECTION ASTRA">
+<h1>SELECTION ASTRA</h1>
+<p>Study Smart. Learn More. Grow More.</p>
+</div>
 
-  <div class="card">
+<div class="card">
 
-    <div class="tabs">
-      <button id="loginTab" class="active" onclick="showLogin()">Login</button>
-      <button id="registerTab" onclick="showRegister()">Create Account</button>
-    </div>
+<div class="tabs">
+<button id="loginTab" class="active" onclick="showLogin()">Login</button>
+<button id="registerTab" onclick="showRegister()">Create Account</button>
+</div>
 
-    <div id="message" class="message"></div>
+<div id="message" class="message"></div>
 
-    <!-- LOGIN SECTION -->
-    <section id="loginSection">
-      <h2>Welcome Back!</h2>
-      <p class="subtitle">Login to continue your learning journey.</p>
+<section id="loginSection">
+<h2>Welcome Back!</h2>
+<p class="subtitle">Login to continue your learning journey.</p>
 
-      <form id="loginForm">
-  <div class="field">
-    <label>Email Address or Mobile Number</label>
-    <input id="loginEmail" type="text"
-    placeholder="Enter email or mobile number"
-    autocomplete="username"
-    autocapitalize="off" required>
-  </div>
+<form id="loginForm">
 
-  <div class="field">
-    <label>Password</label>
-    <input id="loginPassword" type="password"
-    placeholder="Enter password"
-    autocomplete="current-password" required>
-  </div>
+<div class="field">
+<label>Email Address or Mobile Number</label>
+<input id="loginEmail" type="text"
+placeholder="Enter email or mobile number"
+autocomplete="username" autocapitalize="off" required>
+</div>
 
-  <button class="primary" id="loginButton">
-    Login to Account
-  </button>
+<div class="field">
+<label>Password</label>
+<input id="loginPassword" type="password"
+placeholder="Enter password"
+autocomplete="current-password" required>
+</div>
+
+<button class="primary" id="loginButton">Login to Account</button>
 </form>
 
-      <div class="switch">
-        Don't have an account?
-        <span onclick="showRegister()">Create Account</span>
-      </div>
-    </section>
+<div class="switch">
+Don't have an account?
+<span onclick="showRegister()">Create Account</span>
+</div>
+</section>
 
-    <!-- REGISTER SECTION -->
-    <section id="registerSection" class="hidden">
-      <h2>Create Your Account</h2>
-      <p class="subtitle">Enter your details to join SELECTION ASTRA.</p>
+<section id="registerSection" class="hidden">
+<h2>Create Your Account</h2>
+<p class="subtitle">Enter your details to join SELECTION ASTRA.</p>
 
-      <form id="registerForm">
+<form id="registerForm">
 
-        <div class="field">
-          <label>Full Name</label>
-          <input id="fullName" type="text"
-          placeholder="Enter your full name" autocomplete="name" required>
-        </div>
+<div class="field">
+<label>Full Name</label>
+<input id="fullName" type="text"
+placeholder="Enter your full name" autocomplete="name" required>
+</div>
 
-        <div class="field">
-          <label>Email Address</label>
-          <input id="registerEmail" type="email"
-          placeholder="Enter your email" autocomplete="email" required>
-        </div>
+<div class="field">
+<label>Email Address</label>
+<input id="registerEmail" type="email"
+placeholder="Enter your email" autocomplete="email" required>
+</div>
 
-        <div class="field">
-          <label>Mobile Number</label>
-          <input id="mobile" type="tel" inputmode="numeric"
-          maxlength="10" placeholder="10-digit mobile number" required>
-        </div>
+<div class="field">
+<label>Mobile Number</label>
+<input id="mobile" type="tel" inputmode="numeric"
+maxlength="10" placeholder="10-digit mobile number" required>
+</div>
 
-        <div class="field">
-          <label>State</label>
-          <input id="state" type="text"
-          placeholder="Enter your State" autocomplete="address-level1" required>
-        </div>
+<div class="field">
+<label>State</label>
+<input id="state" type="text"
+placeholder="Enter your State" autocomplete="address-level1" required>
+</div>
 
-        <div class="field">
-          <label>City</label>
-          <input id="city" type="text"
-          placeholder="Enter your City" autocomplete="address-level2" required>
-        </div>
+<div class="field">
+<label>City</label>
+<input id="city" type="text"
+placeholder="Enter your City" autocomplete="address-level2" required>
+</div>
 
-        <div class="field">
-          <label>Password</label>
-          <input id="password" type="password"
-          placeholder="Create password (minimum 8 characters)"
-          autocomplete="new-password" required>
-        </div>
+<div class="field">
+<label>Password</label>
+<input id="password" type="password"
+placeholder="Create password (minimum 8 characters)"
+autocomplete="new-password" required>
+</div>
 
-        <div class="field">
-          <label>Confirm Password</label>
-          <input id="confirmPassword" type="password"
-          placeholder="Enter password again"
-          autocomplete="new-password" required>
-        </div>
+<div class="field">
+<label>Confirm Password</label>
+<input id="confirmPassword" type="password"
+placeholder="Enter password again"
+autocomplete="new-password" required>
+</div>
 
-        <button class="primary" id="sendOtpButton">
-          Verify Email & Continue
-        </button>
-      </form>
+<button class="primary" id="sendOtpButton">
+Generate OTP
+</button>
+</form>
 
-      <div class="otp-box" id="otpBox">
-        <p>Verification code has been requested for your email. Enter the 6-digit OTP received in your inbox.</p>
+<div class="otp-box" id="otpBox">
+<p>Your Verification Code is ready. Enter this 6-digit code below.</p>
 
-        <div class="field">
-          <label>Email OTP</label>
-          <input id="otpCode" type="text" inputmode="numeric"
-          maxlength="6" placeholder="Enter 6-digit OTP">
-        </div>
+<div class="demo-code">
+<small>YOUR OTP</small>
+<strong id="demoCodeDisplay">------</strong>
+</div>
 
-        <button class="primary" id="verifyOtpButton">
-          Verify OTP & Create Account
-        </button>
-      </div>
+<p class="demo-warning">
+ only: This code is displayed on this screen. It is not sent to your email. It expires in 10 minutes.
+</p>
 
-      <div class="switch">
-        Already have an account?
-        <span onclick="showLogin()">Login</span>
-      </div>
-    </section>
+<div class="field" style="margin-top:15px">
+<label>Enter 6-digit OTP</label>
+<input id="otpCode" type="text" inputmode="numeric"
+maxlength="6" placeholder="Enter 6-digit OTP"
+autocomplete="one-time-code">
+</div>
 
-  </div>
+<button class="primary" id="verifyOtpButton">
+Verify OTP & Create Account
+</button>
+</div>
 
-  <div class="footer">© SELECTION ASTRA • All Rights Reserved</div>
+<div class="switch">
+Already have an account?
+<span onclick="showLogin()">Login</span>
+</div>
+
+</section>
+</div>
+
+<div class="footer">© SELECTION ASTRA • All Rights Reserved</div>
 </div>
 
 <script>
-const API = "https://selection-astra-api.onrender.com";
-const TOKEN_KEY = "sa_auth_token";
-const USER_KEY = "sa_auth_user";
+const API="https://selection-astra-api.onrender.com";
+const TOKEN_KEY="sa_auth_token";
+const USER_KEY="sa_auth_user";
 
-let pendingSignup = null;
-
-const $ = id => document.getElementById(id);
+let pendingSignup=null;
+const $=id=>document.getElementById(id);
 
 function showMessage(text,type="error"){
-  const box=$("message");
-  box.textContent=text;
-  box.className="message "+type;
+const box=$("message");
+box.textContent=text;
+box.className="message "+type;
 }
 
 function clearMessage(){
-  $("message").className="message";
-  $("message").textContent="";
+$("message").className="message";
+$("message").textContent="";
 }
 
 function showLogin(){
-  clearMessage();
-  $("loginSection").classList.remove("hidden");
-  $("registerSection").classList.add("hidden");
-  $("loginTab").classList.add("active");
-  $("registerTab").classList.remove("active");
+clearMessage();
+$("loginSection").classList.remove("hidden");
+$("registerSection").classList.add("hidden");
+$("loginTab").classList.add("active");
+$("registerTab").classList.remove("active");
 }
 
 function showRegister(){
-  clearMessage();
-  $("loginSection").classList.add("hidden");
-  $("registerSection").classList.remove("hidden");
-  $("loginTab").classList.remove("active");
-  $("registerTab").classList.add("active");
+clearMessage();
+$("loginSection").classList.add("hidden");
+$("registerSection").classList.remove("hidden");
+$("loginTab").classList.remove("active");
+$("registerTab").classList.add("active");
 }
 
 async function apiRequest(path,data){
-  const response=await fetch(API+path,{
-    method:"POST",
-    headers:{"Content-Type":"application/json"},
-    body:JSON.stringify(data)
-  });
+const response=await fetch(API+path,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(data)
+});
 
-  const result=await response.json().catch(()=>({}));
-  if(!response.ok){
-    throw new Error(result.error||"Something went wrong.");
-  }
-  return result;
+const result=await response.json().catch(()=>({}));
+
+if(!response.ok){
+throw new Error(result.error||"Something went wrong.");
+}
+return result;
 }
 
 function saveSession(result){
-  localStorage.setItem(TOKEN_KEY,result.token);
-  localStorage.setItem(USER_KEY,JSON.stringify(result.user));
-  window.location.replace("index.html");
+localStorage.setItem(TOKEN_KEY,result.token);
+localStorage.setItem(USER_KEY,JSON.stringify(result.user));
+window.location.replace("index.html");
 }
 
-// CHECK EXISTING SESSION
+// EXISTING SESSION
 (async function checkSession(){
-  const token=localStorage.getItem(TOKEN_KEY);
-  if(!token)return;
+const token=localStorage.getItem(TOKEN_KEY);
+if(!token)return;
 
-  try{
-    const response=await fetch(`${API}/api/auth/me`,{
-      headers:{Authorization:"Bearer "+token}
-    });
+try{
+const response=await fetch(`${API}/api/auth/me`,{
+headers:{Authorization:"Bearer "+token}
+});
 
-    if(response.ok){
-      window.location.replace("index.html");
-    }else{
-      localStorage.removeItem(TOKEN_KEY);
-      localStorage.removeItem(USER_KEY);
-    }
-  }catch(error){
-    showMessage("Unable to connect. Please try again.");
-  }
+if(response.ok){
+window.location.replace("index.html");
+}else{
+localStorage.removeItem(TOKEN_KEY);
+localStorage.removeItem(USER_KEY);
+}
+}catch(error){
+showMessage("Unable to connect. Please try again.");
+}
 })();
 
 // LOGIN
 $("loginForm").addEventListener("submit",async function(e){
-  e.preventDefault();
-  clearMessage();
+e.preventDefault();
+clearMessage();
 
-  const button=$("loginButton");
-  button.disabled=true;
-  button.textContent="Please wait...";
+const button=$("loginButton");
+button.disabled=true;
+button.textContent="Please wait...";
 
-  try{
-    const result=await apiRequest("/api/auth/login",{
-      loginId:$("loginEmail").value.trim().toLowerCase(),
-      password:$("loginPassword").value
-    });
-
-    saveSession(result);
-
-  }catch(error){
-    showMessage(error.message);
-  }finally{
-    button.disabled=false;
-    button.textContent="Login to Account";
-  }
+try{
+const result=await apiRequest("/api/auth/login",{
+loginId:$("loginEmail").value.trim().toLowerCase(),
+password:$("loginPassword").value
+});
+saveSession(result);
+}catch(error){
+showMessage(error.message);
+}finally{
+button.disabled=false;
+button.textContent="Login to Account";
+}
 });
 
-// SEND EMAIL OTP
+// GENERATE DEMO OTP
 $("registerForm").addEventListener("submit",async function(e){
-  e.preventDefault();
-  clearMessage();
+e.preventDefault();
+clearMessage();
 
-  const name=$("fullName").value.trim();
-  const email=$("registerEmail").value.trim().toLowerCase();
-  const mobile=$("mobile").value.trim();
-  const state=$("state").value.trim();
-  const city=$("city").value.trim();
-  const password=$("password").value;
-  const confirm=$("confirmPassword").value;
+const name=$("fullName").value.trim();
+const email=$("registerEmail").value.trim().toLowerCase();
+const mobile=$("mobile").value.trim();
+const state=$("state").value.trim();
+const city=$("city").value.trim();
+const password=$("password").value;
+const confirm=$("confirmPassword").value;
 
-  if(name.length<2)
-    return showMessage("Please enter your full name.");
+if(name.length<2)return showMessage("Please enter your full name.");
+if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return showMessage("Enter a valid email address.");
+if(!/^[6-9]\d{9}$/.test(mobile))return showMessage("Enter a valid 10-digit mobile number.");
+if(!state)return showMessage("Please enter your State.");
+if(!city)return showMessage("Please enter your City.");
+if(password.length<8)return showMessage("Password must be at least 8 characters.");
+if(password!==confirm)return showMessage("Passwords do not match.");
 
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
-    return showMessage("Enter a valid email address.");
+const button=$("sendOtpButton");
+button.disabled=true;
+button.textContent="Generating OTP...";
 
-  if(!/^[6-9]\d{9}$/.test(mobile))
-    return showMessage("Enter a valid 10-digit mobile number.");
+try{
+const result=await apiRequest("/api/auth/email/send-otp",{email});
 
-  if(!state)
-    return showMessage("Please enter your State.");
+if(!result.demoCode){
+throw new Error("Demo OTP was not returned by the server. Check backend deployment.");
+}
 
-  if(!city)
-    return showMessage("Please enter your City.");
+pendingSignup={name,email,mobile,state,city,password};
 
-  if(password.length<8)
-    return showMessage("Password must be at least 8 characters.");
+$("demoCodeDisplay").textContent=result.demoCode;
+$("otpBox").style.display="block";
+$("otpCode").value="";
+$("otpCode").focus();
 
-  if(password!==confirm)
-    return showMessage("Passwords do not match.");
+showMessage("Demo OTP generated successfully. Enter the code shown below.","success");
+button.textContent="OTP Generated";
 
-  const button=$("sendOtpButton");
-  button.disabled=true;
-  button.textContent="Sending OTP...";
-
-  try{
-    await apiRequest("/api/auth/email/send-otp",{email});
-
-    pendingSignup={
-      name,
-      email,
-      mobile,
-      state,
-      city,
-      password
-    };
-
-    $("otpBox").style.display="block";
-    $("otpCode").focus();
-
-    showMessage("OTP sent. Please check your email inbox and spam folder.","success");
-
-    button.textContent="OTP Sent";
-
-  }catch(error){
-    showMessage(error.message);
-    button.disabled=false;
-    button.textContent="Verify Email & Continue";
-  }
+}catch(error){
+showMessage(error.message);
+button.disabled=false;
+button.textContent="Generate Demo OTP";
+}
 });
 
 // VERIFY OTP AND REGISTER
 $("verifyOtpButton").addEventListener("click",async function(){
-  clearMessage();
+clearMessage();
 
-  if(!pendingSignup){
-    return showMessage("Please request a new OTP.");
-  }
+if(!pendingSignup)return showMessage("Please generate a new Demo OTP.");
 
-  const code=$("otpCode").value.trim();
+const code=$("otpCode").value.trim();
+if(!/^\d{6}$/.test(code))return showMessage("Enter the 6-digit OTP.");
 
-  if(!/^\d{6}$/.test(code)){
-    return showMessage("Enter the 6-digit OTP.");
-  }
+const button=$("verifyOtpButton");
+button.disabled=true;
+button.textContent="Verifying...";
 
-  const button=$("verifyOtpButton");
-  button.disabled=true;
-  button.textContent="Verifying...";
+try{
+await apiRequest("/api/auth/email/verify-otp",{
+email:pendingSignup.email,
+code
+});
 
-  try{
-    await apiRequest("/api/auth/email/verify-otp",{
-      email:pendingSignup.email,
-      code
-    });
+showMessage("OTP verified. Creating your account...","success");
 
-    const result=await apiRequest("/api/auth/register",{
-      name:pendingSignup.name,
-      email:pendingSignup.email,
-      mobile:pendingSignup.mobile,
-      state:pendingSignup.state,
-      city:pendingSignup.city,
-      password:pendingSignup.password
-    });
+const result=await apiRequest("/api/auth/register",{
+name:pendingSignup.name,
+email:pendingSignup.email,
+mobile:pendingSignup.mobile,
+state:pendingSignup.state,
+city:pendingSignup.city,
+password:pendingSignup.password
+});
 
-    showMessage("Account created successfully!","success");
-    saveSession(result);
+showMessage("Account created successfully!","success");
+saveSession(result);
 
-  }catch(error){
-    showMessage(error.message);
-  }finally{
-    button.disabled=false;
-    button.textContent="Verify OTP & Create Account";
-  }
+}catch(error){
+showMessage(error.message);
+}finally{
+button.disabled=false;
+button.textContent="Verify OTP & Create Account";
+}
 });
 </script>
 </body>
